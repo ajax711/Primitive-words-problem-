@@ -24,30 +24,25 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-A nonempty word is primitive if it is not a proper power.
-Petersen proved that the language of primitive words over an alphabet with at least two letters is not unambiguous context-free.
-We show that it admits no context-free grammar with a uniform finite bound on the number of derivation trees of a word.
-More precisely, for $M\geq 1$, every context-free grammar generating the primitive words in the regular language $a(ab^+)^M a(ab^+)^M$ has a word with at least $\lceil(M+1)/2\rceil$ derivation trees.
-The proof uses the classical characterization of bounded finite-ambiguity languages by covers with stratified simple linear sets.
-A noncrossing rank lemma shows that, near a generic point of the diagonal and on a suitable sublattice, each relevant linear set becomes a strict half-space in the transverse coordinates.
-A covering argument then forces increasing overlap.
-The result does not decide whether the language of primitive words is context-free.
+A nonempty word is primitive if it is not a power of a shorter word.
+Whether the language of primitive words over an alphabet with at least two letters is context-free is a longstanding open problem.
+Petersen proved that this language is not unambiguous context-free.
+We strengthen this result by showing that it admits no context-free grammar with a fixed finite bound on the number of derivation trees of each word.
+We develop a geometric approach to ambiguity lower bounds for bounded languages, using the classical characterization of finite ambiguity by stratified linear covers.
+This gives lower bounds for a family of regular intersections of the primitive-word language.
+These bounds tend to infinity with the number of blocks.
 \end{abstract}
 
 \section{Introduction}
-A word is \emph{primitive} if it cannot be written as $u^r$ with $r\geq 2$.
-Let $\Q_A$ denote the language of nonempty primitive words over a finite alphabet $A$.
-The context-freeness of $\Q_A$, for $|A|\geq 2$, is a longstanding open problem in formal-language theory; surveys and recent work continue to distinguish this question from the known impossibility of unambiguous generation~\cite{Lischke2011,Amarilli2026}.
-The distinction matters because ambiguity concerns the number of descriptions of a word, rather than membership alone.
+Let $A$ be a finite alphabet and let $A^+$ denote the set of nonempty words over $A$.
+A word $u\in A^+$ is \emph{primitive} if $u=v^r$, with $v\in A^+$ and $r\geq1$, implies $r=1$.
+We write $\Q_A$ for the language of primitive words over $A$.
+The question whether $\Q_A$ is context-free, for $|A|\geq2$, has been studied since the early 1990s and remains open~\cite{Lischke2011,Amarilli2026}.
 
 Petersen proved that $\Q_A$ is not an unambiguous context-free language~\cite{Petersen1994,Petersen1996}.
-The 1996 article is the journal version of the 1994 conference paper.
 Koechlin subsequently gave another proof using a bounded intersection and generating functions~\cite[Proposition 17]{Koechlin2022}.
-These results rule out one derivation tree per word, but do not by themselves rule out a fixed bound of two, three, or any other finite number of trees.
-
-We exclude every such bound.
-Throughout, \emph{finitely ambiguous} means that one constant bounds the number of derivation trees of \emph{every} word.
-It does not mean merely that each word has finitely many trees.
+We show that $\Q_A$ admits no finitely ambiguous context-free grammar.
+Here finite ambiguity means a uniform finite bound on the number of derivation trees of a word.
 
 \begin{theorem}\label{thm:main}
 Let $A$ be a finite alphabet with at least two letters.
@@ -67,28 +62,29 @@ The number of occurrences of $a$ in this slice is $2M+2$.
 Thus, an assumed ambiguity bound $k\geq1$ is contradicted by the single slice with $M=2k$.
 The lower bound is not asserted to be the exact ambiguity degree of every slice.
 
-\paragraph{Proof idea.}
-The two initial adjacent occurrences of $a$ mark the starts of two halves of a slice word.
-A proper power in $R_M$ must be a square, so the primitive words correspond exactly to pairs of distinct positive integer vectors $(x,y)$.
-The classical bounded-language characterization translates a grammar with ambiguity at most $k$ into a finite cover of these vectors by simple stratified linear sets, with overlap at most $k$~\cite{GinsburgUllian1966,Rosenberg1970,Koechlin2022}.
-Stratification requires periods to involve at most two coordinates, with noncrossing supports.
-The coordinate pairs expressing $x_i=y_i$ cross pairwise in the order $x_1,\ldots,x_M,y_1,\ldots,y_M$.
+\paragraph*{Proof idea.}
+We develop a geometric approach to proving ambiguity lower bounds for bounded languages.
+The argument turns the classical stratification constraints on periods into a quantitative lower bound on ambiguity.
+In $R_M$, a word is a proper power precisely when its two halves agree.
+Thus $L_M$ corresponds to pairs of distinct positive integer vectors $(x,y)$.
+The classical bounded-language characterization associates a grammar of ambiguity at most $k$ with a finite cover of these vectors by simple stratified linear sets, of multiplicity at most $k$~\cite{GinsburgUllian1966,Rosenberg1970,Koechlin2022}.
+We show that any such cover has multiplicity at least $\lceil(M+1)/2\rceil$.
 
-The central step exploits this conflict.
-If noncrossing nonnegative periods span the diagonal subspace, their rank is at least $2M-1$.
-Consequently, near a generic positive diagonal direction, a simple linear set that avoids the diagonal has at most one active transverse inequality.
-Passing to a common sublattice removes congruence obstructions, and the surviving sets become strict half-spaces through the origin in $\R^M$.
-Covering all nonzero directions requires at least $M+1$ such half-spaces.
-At a pair of opposite generic directions, their overlap counts sum to the number of half-spaces, proving the bound.
+The restriction on the supports of stratified periods gives the required lower bound.
+Their noncrossing order implies that periods spanning the diagonal subspace have rank at least $2M-1$.
+Near a suitable diagonal direction, and after a common integer scaling, each contributing linear set is described by one strict linear inequality in $y-x$.
+At least $M+1$ such inequalities are needed to cover all nonzero directions.
+Counting them at two opposite directions proves the bound.
 
-\paragraph{Relation to earlier work.}
-The structural characterization of finitely ambiguous bounded languages is classical; we use the formulation recalled by Koechlin~\cite[p.~41:16]{Koechlin2022}, with explicit care about the exponent encoding.
-Koechlin proves non-unambiguity of primitive words using a three-block slice and discusses higher ambiguity degrees as a direction for further work.
-Our argument instead uses a family of slices of increasing dimension and a geometric overlap lower bound.
-The mathematical contribution presented here is this quantitative obstruction, rather than a new semilinear characterization.
-If $\Q_A$ is context-free, the main theorem implies that every grammar for it has unbounded ambiguity; it supplies neither a grammar for $\Q_A$ nor a proof of non-context-freeness.
+\paragraph*{Relation to earlier work.}
+We use the classical finite-ambiguity characterization of bounded languages in the form recalled by Koechlin~\cite[p.~41:16]{Koechlin2022}.
+Petersen's proof uses the nonalgebraicity of a generating series, as described by Koechlin~\cite[p.~41:12]{Koechlin2022}.
+Koechlin's generating-function proof of non-unambiguity uses a three-block intersection.
+Other restrictions are known: primitive words cannot be generated by a linear grammar, a result attributed to Horv\'ath in Lischke's survey~\cite[Theorem 24]{Lischke2011}.
+Here a family of intersections with increasing numbers of blocks gives unbounded ambiguity lower bounds through the geometry of stratified linear covers.
+The result leaves the context-freeness of $\Q_A$ open.
 
-\section{Preliminaries and the bounded-language interface}
+\section{Preliminaries}
 We use $\N=\{0,1,2,\ldots\}$ and write $\N_{>0}$ for the positive integers.
 Derivation trees are finite ordered trees labeled by grammar rules; distinct copies of an identical production are not different rules.
 For a context-free grammar $G$, let $\amb_G(w)\in\N\cup\{\infty\}$ be the number of its derivation trees with yield $w$.
@@ -134,29 +130,20 @@ Then
 is a finite union of simple stratified linear sets with multiplicity at most $k$.
 \end{lemma}
 \begin{proof}
-Introduce distinct letters $A_1,B_1,\ldots,A_n,B_n$ and the letter homomorphism $h$ given by $h(A_i)=a$ and $h(B_i)=b$.
-Put
+Take distinct letters $A_1,B_1,\ldots,A_n,B_n$, let $h(A_i)=a$ and $h(B_i)=b$, and put
 \[
  T=A_1B_1^*\cdots A_nB_n^*,\qquad \widetilde L=h^{-1}(L)\cap T.
 \]
-Every word $ab^{z_1}\cdots ab^{z_n}$ has exactly one preimage in $T$, namely $A_1B_1^{z_1}\cdots A_nB_n^{z_n}$.
-Moreover, for any fixed lifted word, replacing each terminal occurrence in an original derivation tree by the corresponding lifted letter is unique.
-A grammar for $h^{-1}(L)$ can be obtained by allowing all inverse letter choices at terminal occurrences in each rule.
-For a fixed lifted yield, its trees correspond bijectively to the original trees for its image under $h$.
-Intersection with the deterministic automaton for $T$ preserves this count: each subtree has uniquely determined entry and exit states in the accepting run.
-Thus $\widetilde L$ has a $k$-ambiguous grammar.
+Each word $ab^{z_1}\cdots ab^{z_n}$ has the unique lift $A_1B_1^{z_1}\cdots A_nB_n^{z_n}$ in $T$.
+For a fixed lifted yield, terminal relabeling gives a bijection between its derivation trees and those of its image under $h$.
+The deterministic product for intersection with $T$ also preserves tree counts, since its state annotations are uniquely determined by the yield.
+Hence $\widetilde L$ admits a $k$-ambiguous grammar.
 
-Apply Theorem~\ref{thm:classical} in the order $A_1,B_1,\ldots,A_n,B_n$.
-Every resulting linear set lies in the exponent set of $\widetilde L$, where all $A_i$ coordinates equal one.
-Its periods therefore vanish on those coordinates.
-Deleting them preserves independence, supports, and their noncrossing order.
-It also preserves cover multiplicity, because the deleted coordinates are fixed.
-The resulting family covers exactly $E_n(L)$.
+Apply Theorem~\ref{thm:classical} to $\widetilde L$ in the displayed letter order.
+All $A_i$ coordinates in its exponent set equal one, so every period vanishes there.
+Deleting these fixed coordinates preserves linear independence, the noncrossing order of supports, and cover multiplicity.
+This gives the claimed cover of $E_n(L)$.
 \end{proof}
-
-For completeness, these tree-count observations do not assume that the input grammar is unambiguous or in a particular normal form.
-For a general production, state annotations may be put at every position on its right-hand side; the deterministic run fixes them uniquely on a completed tree.
-For the empty word, the same entry and exit state are used.
 
 \section{A regular slice of primitive words}
 Every word of $R_M$ has a unique expression
@@ -193,7 +180,7 @@ Every member of this cover is disjoint from $W$.
 
 \section{Noncrossing supports force almost full rank}
 We next isolate the linear-algebraic obstruction.
-All coordinates are ordered as $x_1,\ldots,x_M,y_1,\ldots,y_M$.
+We put the $x$ coordinates first and the $y$ coordinates second.
 In this order, two distinct matched pairs $\{i,M+i\}$ and $\{j,M+j\}$ cross, as illustrated in Figure~\ref{fig:geometry}.
 
 \begin{figure}[t]
@@ -205,10 +192,10 @@ In this order, two distinct matched pairs $\{i,M+i\}$ and $\{j,M+j\}$ cross, as 
 \draw[thick,blue!65!black] (2,0) .. controls (2,2.1) and (5,2.1) .. (5,0);
 \node at (2.5,-.95) {Matched pairs cross};
 \begin{scope}[xshift=8.7cm,yshift=.6cm]
-\fill[blue!9] (-1.4,-.9)--(1.4,-.9)--(1.4,1.2)--(-1.4,-.5)--cycle;
+\fill[blue!9] (-1.4,-.5133)--(1.4,.5133)--(1.4,1.2)--(-1.4,1.2)--cycle;
 \draw[gray,->] (-1.6,0)--(1.6,0) node[right] {$\delta_1$};
 \draw[gray,->] (0,-1.25)--(0,1.5) node[above] {$\delta_2$};
-\draw[thick] (-1.5,-.55)--(1.5,.55);
+\draw[thick,dashed] (-1.5,-.55)--(1.5,.55);
 \fill (0,0) circle (2pt);
 \fill (.6,.9) circle (2pt) node[right] {$\delta$};
 \fill (-.6,-.9) circle (2pt) node[left] {$-\delta$};
@@ -284,7 +271,7 @@ Choose $\omega\in\Z_{>0}^M$ outside the boundaries of all these cones.
 Such a choice exists because each boundary is contained in finitely many proper linear subspaces; a lower-dimensional cone is its own boundary.
 Thus either $\omega\notin C_\alpha$ or $\omega\in\operatorname{int}C_\alpha$ for every $\alpha$.
 
-\paragraph{Periods positive in the diagonal direction.}
+\paragraph*{Periods positive in the diagonal direction.}
 Suppose $\omega\in\operatorname{int}C_\alpha$.
 Then $W\subseteq U_\alpha$.
 Since $V_\alpha$ is independent, each $v\in V_\alpha$ has a coefficient functional $n_v:U_\alpha\to\R$ characterized by $z=\sum_v n_v(z)v$.
@@ -303,7 +290,7 @@ The rank bound therefore gives
 \end{equation}
 In particular, $\dim U_\alpha$ is either $2M-1$ or $2M$.
 
-\paragraph{A common arithmetic scale.}
+\paragraph*{A common arithmetic scale.}
 For every index, let
 \[
  \Lambda_\alpha=U_\alpha\cap\Z^{2M},\qquad
@@ -333,7 +320,7 @@ $z\in F\Z^{2M}\cap(c_\alpha+U_\alpha)$ satisfies
 Indeed, $z-z_1\in F\Lambda_\alpha\subseteq\Z V_\alpha$, since $I_\alpha\Lambda_\alpha\subseteq\Z V_\alpha$.
 Adding $z_1-c_\alpha\in\N V_\alpha$ proves the observation.
 
-\paragraph{Classification near the diagonal.}
+\paragraph*{Classification near the diagonal.}
 For $\delta\in\Z^M$ and $t\in F\Z_{>0}$, set
 \begin{equation}\label{eq:P}
  P(t,\delta)=(t\omega,t\omega+F\delta).
@@ -391,7 +378,7 @@ Together with~\eqref{eq:F}, this turns~\eqref{eq:threshold} into
  \quad\Longleftrightarrow\quad \psi_\alpha(\delta)>0.
 \end{equation}
 
-\paragraph{Counting half-spaces.}
+\paragraph*{Counting half-spaces.}
 Let $H$ be the indexed family of remaining indices in the last case.
 Its definition uses the existence of any sample point, so it is independent of $R$.
 Taking a common threshold over the finite cover, and increasing it beyond $FR$, yields for every nonzero integral $\delta$ in the window
@@ -458,8 +445,8 @@ The formalization states the binary theorem for cycle-free context-free grammars
 It develops a direct grammar-to-cover argument rather than importing the classical bounded-language characterization used here.
 The source includes the regular slice, normal-form conversion, structural representation, noncrossing rank argument, and geometric obstruction.
 
-The repository reports a build with Lean 4.36.0 and Mathlib v4.36.0 and an axiom report containing only \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}.
-The preparation of this draft inspected the definitions and source but did not independently rerun that pinned build, because the required toolchain was unavailable in the drafting environment.
+During preparation of this draft, the development was rebuilt successfully with Lean 4.36.0 and Mathlib v4.36.0 on November 20, 2026.
+A fresh axiom query for the main formal theorem returned only \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}.
 The extension to larger alphabets and the unrestricted grammar statement are justified by the written reductions above; they are not claimed as the exact statement of the archived Lean theorem.
 Computational searches are supporting checks, not premises of the proof.
 
@@ -470,14 +457,16 @@ Resolving that question would require additional information about arbitrary con
 
 \section*{Use of generative AI}
 The author reports using Claude Opus 5.5 in medium mode during the mathematical discovery process.
-The work proceeded through guided, iterative interaction: an initial request to resolve the whole conjecture did not succeed, and the author subsequently decomposed the problem and indicated prior results on which to build.
+The work proceeded through guided, iterative interaction across approximately twenty sessions of about thirty minutes each.
+After an initial broad attempt did not succeed, the author decomposed the problem, indicated prior results on which to build, reviewed intermediate work, and directed subsequent steps.
 AI assistance contributed to mathematical exploration and proof development; the retained repository also contains AI-assisted proof audits, computational checks, and Lean formalization work.
 Codex assisted with the literature review, mathematical exposition, bibliography preparation, and typesetting of this manuscript draft.
 
-Complete original conversation transcripts and exact discovery prompts were not retained in the repository.
+Complete interaction transcripts and exact discovery prompts are not included in the current repository; the author reports retaining multiple original chats separately.
 The available reports and proof sources document part of the development, but later prompts concerning the remaining context-freeness problem are not the original discovery prompts.
 The present statement records the reported human guidance and the available artifacts; it does not claim autonomous discovery or a completed independent human verification of every argument.
 The scope of the final author review and approval remains to be confirmed before submission.
 
+\clearpage
 \bibliography{references}
 \end{document}

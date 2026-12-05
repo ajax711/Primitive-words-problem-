@@ -89,3 +89,8 @@ An honest AI-use appendix can state that AI assistance contributed to mathematic
 
 ### Gaps
 Original discovery prompts and complete transcripts are absent from the inspected repository. Exact models, configurations, orchestration software, token totals, and human intervention are not documented by the inspected files. Do not infer these from Claude commit metadata or from the current Codex session.
+
+
+## Final update, November 20, 2026
+
+This update supersedes earlier provisional gaps: the author confirms approximately twenty Claude Opus 5.5 medium-mode sessions of about thirty minutes each, with review of intermediate work and guidance on how to continue. Original chats are reported to exist separately; complete transcripts are not included in the repository, so they should not be described as lost. The pinned Lean 4.36.0/Mathlib v4.36.0 build was freshly rerun successfully (6410 jobs), and a fresh axiom query returned only propext, Classical.choice, and Quot.sound. The exact binary cycle-free theorem remains the formalization boundary. See the finished manuscript and README for final wording.

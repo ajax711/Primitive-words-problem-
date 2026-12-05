@@ -1,0 +1,574 @@
+\documentclass[10pt,aspectratio=169]{beamer}
+\usetheme{default}
+\usecolortheme{seahorse}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}[frame number]
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,patterns,calc}
+\usepackage{xcolor}
+
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\amb}{\mathrm{amb}}
+\newcommand{\NE}{\mathrm{NE}}
+\newcommand{\supp}{\mathrm{supp}}
+\newcommand{\spn}{\mathrm{span}}
+\newcommand{\cone}{\mathrm{cone}}
+\definecolor{ex}{RGB}{0,110,60}
+\definecolor{used}{RGB}{150,40,0}
+\newenvironment{runex}{\begin{block}{\color{ex}Running example}}{\end{block}}
+\newenvironment{usedres}[1]{\begin{alertblock}{Result used as a black box: #1}}{\end{alertblock}}
+
+\title{Primitive Words Are Not Finitely Ambiguous}
+\subtitle{A primer, from the definitions to the last inequality}
+\date{}
+
+\begin{document}
+
+\begin{frame}
+\titlepage
+\small Prerequisite: you know what a context-free grammar (CFG) and a derivation tree are.
+Everything else is built here. Source of truth: \texttt{finitely-ambiguous/PROOF.md} (Lean-checked).
+\end{frame}
+
+%=====================================================================
+\section{The problem}
+
+\begin{frame}{Primitive words}
+Alphabet $\Sigma=\{a,b\}$. A word $w$ is \textbf{primitive} if it is \emph{not} a proper power:
+\[ w \neq u^k \quad\text{for every word } u \text{ and every } k\ge 2. \]
+\begin{columns}[T]
+\column{0.5\textwidth}
+\textbf{Not primitive}
+\begin{itemize}
+\item $abab=(ab)^2$
+\item $aaa=a^3$
+\item $aababb\,aababb=(aababb)^2$
+\end{itemize}
+\column{0.5\textwidth}
+\textbf{Primitive}
+\begin{itemize}
+\item $a$, \ $ab$, \ $aab$, \ $abb$
+\item $abaab$ (length 5 is prime, and it is not $a^5$ or $b^5$)
+\item $aababb\,aababbb$
+\end{itemize}
+\end{columns}
+\vspace{1em}
+$Q$ := the set of all primitive words over $\{a,b\}$.
+\begin{block}{Open problem (Dömösi--Horváth--Ito, 1991)}
+Is $Q$ context-free?
+\end{block}
+Almost every word is primitive, and all known tools (pumping, Ogden, interchange, closure properties)
+fail to settle it.
+\end{frame}
+
+\begin{frame}{Ambiguity}
+For a CFG $G$ and a word $w$: \ $\amb_G(w)$ := number of derivation trees of $w$ in $G$.
+\begin{itemize}
+\item $G$ is \textbf{unambiguous} if $\amb_G(w)\le 1$ for all $w$.
+\item $G$ is \textbf{$k$-ambiguous} if $\amb_G(w)\le k$ for all $w$.
+\item $G$ is \textbf{finitely ambiguous} if it is $k$-ambiguous for some fixed $k$.
+\end{itemize}
+We assume $G$ is \textbf{cycle-free}: no derivation $A\Rightarrow^+ A$. (Otherwise one can loop $A\Rightarrow A\Rightarrow A\cdots$ and
+every word using $A$ has infinitely many trees, which is a trivial kind of ambiguity.)
+
+\medskip
+\textbf{Example.} $S\to SS\mid a$ gives $aaa$ two trees: $(aa)a$ and $a(aa)$. Here $\amb(a^n)=$ Catalan$(n-1)$, unbounded.
+
+\begin{block}{Theorem (the one we prove)}
+No cycle-free CFG $G$ with $L(G)=Q$ is finitely ambiguous. Equivalently: for every such $G$ and every $k$,
+some primitive word has more than $k$ derivation trees.
+\end{block}
+So \emph{if} $Q$ is context-free, every grammar for it is badly ambiguous. (Petersen already showed: not unambiguous.)
+\end{frame}
+
+\begin{frame}{The plan: a word problem becomes a geometry problem}
+Suppose $G$ is $k$-ambiguous with $L(G)=Q$. We derive a contradiction in six steps.
+\begin{enumerate}
+\item \textbf{Slice.} Restrict to a regular set $R_m$ of words inside which ``primitive'' means
+  ``first half $\ne$ second half'', i.e.\ $x\ne y$ for two integer vectors.
+\item \textbf{Clean-up.} Make the grammar CNF and restrict it to $R_m$, without increasing any tree count.
+\item \textbf{Words $\to$ vectors $\to$ linear sets.} Encode a word by its vector of block lengths.
+  The tree count becomes a \emph{sum of indicator functions of linear sets} $c+\N v_1+\cdots+\N v_r$
+  whose periods are \emph{non-crossing}.
+\item \textbf{Crossing costs dimension (Lemma X).} The pairs $\{x_i,y_i\}$ all cross each other, so a
+  linear set that can slide along the diagonal $x=y$ must be almost full-dimensional.
+\item \textbf{Near the diagonal each linear set is a half-space.}
+\item \textbf{Counting half-spaces.} Covering $\Z^M\setminus\{0\}$ by open half-spaces needs $\ge M+1$ of them,
+  so some word lies in $\ge (M+1)/2$ of them, i.e.\ has $\ge(M+1)/2$ trees. Take $M$ large: $>k$.
+\end{enumerate}
+One running example ($M=2$) is carried through all steps.
+\end{frame}
+
+%=====================================================================
+\section{Step 1: the slice}
+
+\begin{frame}{Words as block vectors}
+Every word in $(ab^*)^n$ (starts with $a$, has exactly $n$ letters $a$) is uniquely
+\[ w = a\,b^{e_1}\;a\,b^{e_2}\;\cdots\;a\,b^{e_n},\qquad \exp(w):=(e_1,\dots,e_n)\in\N^n . \]
+Block $i$ = the $b$'s read after the $i$-th $a$.
+
+\medskip
+\textbf{Example.} $w=aababbaababbb = a\cdot ab\cdot abb\cdot a\cdot ab\cdot abbb$ has $n=6$ and $\exp(w)=(0,1,2,0,1,3)$.
+
+\medskip
+This is the bridge from words to $\N^n$: a set of words in $(ab^*)^n$ is the same thing as a set of
+integer vectors. Concatenating more $b$'s into block $i$ = adding the unit vector $e_i$.
+\end{frame}
+
+\begin{frame}{The slice $R_m$}
+Fix $m\ge 2$, put $M=m-1$ and
+\[ R_m = a\,(ab^+)^{M}\; a\,(ab^+)^{M} \qquad(\text{a regular language}). \]
+A word of $R_m$ is
+\[ a\;\underbrace{ab^{x_1}\cdots ab^{x_M}}_{\text{first half}}\;a\;\underbrace{ab^{y_1}\cdots ab^{y_M}}_{\text{second half}},\qquad x_i,y_i\ge1, \]
+with $\exp(w)=(0,x_1,\dots,x_M,0,y_1,\dots,y_M)$. It contains exactly two factors $aa$ (``markers''): block 1 and block $m+1$ are the only empty blocks.
+\begin{runex}
+$m=3$, $M=2$. Words $a\,ab^{x_1}ab^{x_2}\,a\,ab^{y_1}ab^{y_2}$, a point $(x_1,x_2,y_1,y_2)\in\N_{\ge1}^4$.\\
+$x=(1,2),y=(1,3)$: \ $aababbaababbb$ \hfill $x=y=(1,2)$: \ $aababb\,aababb$.
+\end{runex}
+\end{frame}
+
+\begin{frame}{Lemma 1 (slice lemma): in $R_m$, primitive $\iff x\ne y$}
+\textbf{Lemma 1.} $w\in R_m$ is primitive iff $(x_1,\dots,x_M)\ne(y_1,\dots,y_M)$.
+
+\begin{proof}[Proof]
+($\Leftarrow$ contrapositive) If $x=y$ then $w=u^2$ with $u=a\,ab^{x_1}\cdots ab^{x_M}$. Not primitive.
+
+($\Rightarrow$ contrapositive) Let $w=u^k$, $k\ge2$. $u$ starts with $a$ (since $w$ does), so $u$ has
+$n/k$ letters $a$ and $\exp(w)$ is $\exp(u)$ repeated $k$ times. Hence $\exp(w)$ is unchanged by the
+cyclic shift by $s=n/k$ positions, $0<s<n$. The shift maps zero entries to zero entries. The zero
+entries are exactly positions $1$ and $m+1$, so it maps $1\mapsto m+1$: $s=m$, $k=2$. Invariance
+under shift by $m$ says exactly $x=y$.
+\end{proof}
+\begin{runex}
+$aababbaababbb$: $x=(1,2)\ne y=(1,3)$ $\Rightarrow$ primitive. \quad
+$aababbaababb$: $x=y$ $\Rightarrow$ $=(aababb)^2$.\\
+A cube $u^3$ would need 3 markers $aa$ (one per copy of $u$), but every word in $R_3$ has 2.
+\end{runex}
+\textbf{So:} $\exp(Q\cap R_m)$, dropping the two constant zeros, is
+$\displaystyle \NE_M:=\{(x,y)\in\N_{\ge1}^M\times\N_{\ge1}^M : x\neq y\}$. \ (\emph{``Not Equal''.})
+\end{frame}
+
+\begin{frame}{The picture for $M=1$ (Cartesian plane)}
+\begin{columns}
+\column{0.45\textwidth}
+$M=1$: words $a\,ab^{x}\,a\,ab^{y}$, points $(x,y)\in\N_{\ge1}^2$.
+
+\smallskip
+Primitive $\iff$ the point is \emph{off the diagonal} $x=y$.
+
+\smallskip
+The diagonal $\Delta=\{x=y\}$ is the set of squares $u^2$.
+
+\smallskip
+A grammar must ``produce'' every off-diagonal point and no diagonal point.
+\column{0.5\textwidth}
+\begin{tikzpicture}[scale=0.55]
+\draw[->] (0,0)--(7.5,0) node[right]{$x$};
+\draw[->] (0,0)--(0,7.5) node[above]{$y$};
+\foreach \i in {1,...,7}{\foreach \j in {1,...,7}{
+  \ifnum\i=\j \fill[red] (\i,\j) circle (3pt);
+  \else\ifnum\i<\j \fill[blue] (\i,\j) circle (3pt);
+  \else \fill[ex] (\i,\j) circle (3pt); \fi\fi}}
+\draw[red,thick] (0.5,0.5)--(7.3,7.3) node[right]{$\Delta$ (squares)};
+\node[blue] at (2,7.9) {$x<y$};
+\node[ex] at (7.3,2) {$x>y$};
+\end{tikzpicture}
+\end{columns}
+For $M=1$ two unambiguous linear sets do it: $\{x<y\}=(1,2)+\N(1,1)+\N(0,1)$ and its mirror. The difficulty
+only appears when $M\ge2$, because of \emph{crossing}.
+\end{frame}
+
+%=====================================================================
+\section{Step 2: clean-up reductions}
+
+\begin{frame}{Two reductions that never increase tree counts}
+\begin{usedres}{CNF conversion (Lemma 1.1)}
+A cycle-free CFG $G$ can be converted to Chomsky normal form $G''$ (rules $A\to BC$, $A\to a$) with
+$L(G'')=L(G)\setminus\{\varepsilon\}$ and $\amb_{G''}(w)\le\amb_G(w)$ for every $w$.
+\end{usedres}
+\textbf{Why plausible.} Each standard step (remove $\varepsilon$-rules, unit rules, split long rules)
+maps each new tree to an old tree injectively. Cycle-freeness is what makes unit-rule removal safe.
+\emph{Example:} $S\to aBc$ becomes $S\to A X$, $X\to BC$, $A\to a$, $C\to c$: one tree $\mapsto$ one tree.
+
+\begin{usedres}{Product with a DFA (Lemma 1.2)}
+For a CNF grammar $G$ and a complete DFA $D$, the \emph{triple construction}: nonterminals $(p,A,q)$
+meaning ``$A$ derives a word taking $D$ from $p$ to $q$''. Then for $w\in L(D)$ the trees of $w$ are in
+bijection with $G$'s trees, and for $w\notin L(D)$ there are none.
+\end{usedres}
+\emph{Example:} $D$ = ``even number of $a$'s'' with states $0,1$. Rule $S\to AB$ becomes
+$(0,S,0)\to(0,A,1)(1,B,0)\mid(0,A,0)(0,B,0)$. A tree of $G$ fixes the DFA state at every leaf, so it lifts in exactly one way.
+\end{frame}
+
+\begin{frame}{What we have after Step 2}
+Apply the DFA product twice: with the DFA of $R_m$, and with the DFA $D_n$ of $(ab^*)^n$ (states $0..n$ = ``how many $a$'s
+read so far''). Remove useless nonterminals.
+
+\begin{block}{Consequence}
+If $Q$ has a $k$-ambiguous grammar, then for \emph{every} $m$ the language $Q\cap R_m$ has a CNF grammar $G_m$,
+still $k$-ambiguous (same $k$!), in which every nonterminal is $(s,A,t)$: it derives words that start in block $s$
+and end in block $t$.
+\end{block}
+The annotation matters: a nonterminal ``knows'' which blocks of the word it spans. This is what lets us talk about
+``a pump that adds $b$'s to block $s$ and block $t$''.
+\begin{runex}
+Instead of the hypothetical $G_3$, we will use a concrete grammar $G_{\rm ex}$ for $Q\cap R_3$
+(next slides). It is 2-ambiguous. The theorem says that for large $m$, no $G_m$ can be 2-ambiguous; $G_{\rm ex}$ shows how
+ambiguity is forced already for $M=2$.
+\end{runex}
+\end{frame}
+
+%=====================================================================
+\section{Step 3: from grammars to linear sets}
+
+\begin{frame}{The running-example grammar $G_{\rm ex}$ for $\NE_2$}
+Coordinates in word order: $x_1<x_2<y_1<y_2$. ``$x\ne y$'' $=$ ``$x_1<y_1$ or $x_1>y_1$ or $x_2<y_2$ or $x_2>y_2$''.
+\[
+S\to S_{1<}\mid S_{1>}\mid S_{2<}\mid S_{2>},\qquad B\to bB\mid b \ \ (B\text{ derives }b^+).
+\]
+\begin{columns}[T]
+\column{0.5\textwidth}
+\textbf{The part for $x_1<y_1$:}
+\begin{align*}
+S_{1<}&\to a\,a\,X\,a\,B\\
+X&\to b\,X\,b\ \mid\ b\,Z\,b\\
+Z&\to a\,B\,a\,a\,B
+\end{align*}
+\column{0.5\textwidth}
+$X\Rightarrow^* b^{p}\,(a\,b^{x_2}\,a\,a\,b^{j})\,b^{p}$, $p,j\ge1$.\\
+Word: $a\cdot ab^{p}\cdot ab^{x_2}\cdot a\cdot ab^{j+p}\cdot ab^{y_2}$.\\
+So $x_1=p$, $y_1=p+j>x_1$. \checkmark
+\end{columns}
+\medskip
+$S_{1>}$ is the same with the extra $b$'s on the left; $S_{2<},S_{2>}$ compare block $x_2$ with $y_2$ the same way.
+
+\medskip
+\textbf{Ambiguity.} $aababbaababbb$: $x=(1,2),y=(1,3)$, only $x_2<y_2$ holds: \textbf{1 tree}.\\
+$a\,ab\,abb\,a\,abb\,abbb$: $x=(1,2),y=(2,3)$: $x_1<y_1$ and $x_2<y_2$: \textbf{2 trees}.
+\end{frame}
+
+\begin{frame}{Pumps: where linear sets come from}
+In a long derivation some nonterminal repeats on a path: $X\Rightarrow^* \alpha\,X\,\beta$. Repeating that piece
+(``pumping'') inserts $\alpha$ and $\beta$ again.
+\begin{itemize}
+\item In $(ab^*)^n$ the number of $a$'s is fixed, so $\alpha,\beta$ contain \textbf{only $b$'s}.
+\item By the annotation, $\alpha$ lies in a fixed block $s$ and $\beta$ in a fixed block $t$.
+\item So one pump adds the vector $v=p\,e_s+q\,e_t$: support $\subseteq$ the \textbf{pair} $\{s,t\}$.
+\end{itemize}
+\begin{runex}
+$X\to bXb$ adds one $b$ to block $x_1$ and one to block $y_1$: $v=(1,0,1,0)$, pair $\{x_1,y_1\}$.\\
+$B\to bB$ adds one $b$ to whichever block that $B$ sits in: $v=e_{x_2}$, or $e_{y_1}$, or $e_{y_2}$.\\
+So the trees of $S_{1<}$ have exponent vectors exactly
+\[ L_{1<}=\underbrace{(1,1,2,1)}_{c}+\N(1,0,1,0)+\N e_{x_2}+\N e_{y_1}+\N e_{y_2}
+ =\{x\in\N_{\ge1}^4: y_1>x_1\}. \]
+\end{runex}
+A set $c+\N v_1+\cdots+\N v_r$ is called a \textbf{linear set}; $c$ is the base, $v_j$ the periods.
+\end{frame}
+
+\begin{frame}{Crossing and laminar pairs}
+Pairs of positions $\{s,t\}$, $\{s',t'\}$ \textbf{cross} if $s<s'<t<t'$ (or symmetrically). A family is \textbf{laminar}
+if no two members cross (sharing an endpoint, nesting, or being disjoint is fine). Draw them as arcs over a line:
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+\foreach \x/\l in {0/x_1,1.5/x_2,3/y_1,4.5/y_2}{\fill (\x,0) circle (2pt); \node[below] at (\x,0) {$\l$};}
+\draw[blue,thick] (0,0) .. controls (0,1.3) and (3,1.3) .. (3,0);
+\draw[red,thick] (1.5,0) .. controls (1.5,1.3) and (4.5,1.3) .. (4.5,0);
+\node at (2.25,-0.9) {$\{x_1,y_1\}$ and $\{x_2,y_2\}$ \textbf{cross}};
+\begin{scope}[xshift=7cm]
+\foreach \x/\l in {0/x_1,1.5/x_2,3/y_1,4.5/y_2}{\fill (\x,0) circle (2pt); \node[below] at (\x,0) {$\l$};}
+\draw[blue,thick] (0,0) .. controls (0,1.3) and (3,1.3) .. (3,0);
+\draw[ex,thick] (1.5,0) circle (0.25);
+\draw[ex,thick] (3,0) ++(0,0.25) circle (0.25);
+\draw[ex,thick] (4.5,0) circle (0.25);
+\node at (2.25,-0.9) {periods of $L_{1<}$: laminar};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+\textbf{Why trees give laminar families.} A pump at node $X$ spans blocks $s..t$ (the yield of $X$). Two pump nodes in a
+tree are either nested (one in the other's subtree: $[s',t']\subseteq[s,t]$) or disjoint (yields are disjoint factors). Intervals
+that are nested or disjoint never cross.
+
+\medskip
+\textbf{The key consequence.} For $M\ge2$ \emph{all} diagonal pairs cross: $x_i<x_j<y_i<y_j$ for $i<j$. So a
+single tree shape cannot pump ``along $x_1=y_1$'' and ``along $x_2=y_2$'' simultaneously.
+\end{frame}
+
+\begin{frame}[shrink=6]{The structure lemma (used as a black box)}
+\begin{usedres}{Structure lemma (Ginsburg--Ullian 1966 style; Lean: \texttt{CNFStructure.lean})}
+Let $G$ be a reduced, annotated, $k$-ambiguous CNF grammar with $L(G)\subseteq(ab^*)^n$. There are finitely many
+\emph{skeletons} $\sigma$, each with a base $c_\sigma\in\N^n$ and \textbf{linearly independent} periods
+$v_{\sigma,1},\dots,v_{\sigma,r_\sigma}$, such that
+\begin{enumerate}
+\item each $\supp(v_{\sigma,j})$ is inside a pair $\pi_{\sigma,j}$, and $\{\pi_{\sigma,j}\}_j$ is \textbf{laminar};
+\item for every $w\in(ab^*)^n$:\quad $\displaystyle \amb_G(w)=\sum_\sigma \mathbf 1\big[\exp(w)\in L_\sigma\big]$,\quad
+$L_\sigma=c_\sigma+\N v_{\sigma,1}+\cdots+\N v_{\sigma,r_\sigma}$.
+\end{enumerate}
+\end{usedres}
+\textbf{Read it as:} ``number of trees of a word = number of linear sets containing its vector''.
+Each skeleton is a tree shape with all loops cut out; $\sigma$ plus a count $q_j\ge0$ for each loop determines the tree.
+\begin{runex}
+$G_{\rm ex}$ has 4 skeletons with sets $L_{1<},L_{1>},L_{2<},L_{2>}$, and
+$\amb(x,y)=\mathbf 1[y_1>x_1]+\mathbf 1[y_1<x_1]+\mathbf 1[y_2>x_2]+\mathbf 1[y_2<x_2]$.
+At $x=(1,2),y=(2,3)$: $1+0+1+0=2$ trees, as counted by hand.
+\end{runex}
+\end{frame}
+
+\begin{frame}{Why finite ambiguity is needed in the structure lemma}
+Each item of the lemma fails for an ambiguous-enough grammar; finite ambiguity is what rules the failures out.
+\begin{itemize}
+\item \textbf{One loop per nonterminal.} If $X$ had two different loops $X\Rightarrow^* b^{p_1}Xb^{q_1}$ and
+  $X\Rightarrow^* b^{p_2}Xb^{q_2}$, then using them $N$ times each in all $\binom{2N}{N}$ orders gives the same word
+  ($b$'s commute), with distinct trees. Unbounded. So each loop structure is a simple ring.
+\item \textbf{Independence.} If the periods were dependent, e.g.\ $v_1=(1,1)$, $v_2=(2,2)$, then
+  $q_1v_1+q_2v_2$ hits the same vector for $(2,0)$ and $(0,1)$, and for $(2K,0),(2K-2,1),\dots,(0,K)$: $K+1$ trees of
+  one word. Unbounded. So the parametrisation $q\mapsto c+\sum q_jv_j$ is one-to-one, and the counting formula holds.
+\item \textbf{Finitely many skeletons:} with loops cut out, no nonterminal repeats on a path, so depth is bounded.
+\end{itemize}
+\medskip
+\textbf{From here on the problem is pure geometry:} grammars have disappeared.
+\end{frame}
+
+\begin{frame}{The translated problem}
+Suppose $G_m$ is $k$-ambiguous. Write $f(x,y):=\sum_\sigma \mathbf 1_{L_\sigma}(x,y)$. Then:
+\begin{enumerate}
+\item $1\le f\le k$ on $\NE_M$ \hfill (every primitive word has $1..k$ trees),
+\item $f=0$ on the diagonal $\Delta=\{x=y\}$ \hfill (squares have 0 trees),
+\item each $L_\sigma$ has independent periods supported on pairs, laminar w.r.t.\ $x_1<\dots<x_M<y_1<\dots<y_M$.
+\end{enumerate}
+Since $f\ge\mathbf 1_{L_\sigma}$, every $L_\sigma\subseteq\NE_M$: \ \textbf{no $L_\sigma$ touches the diagonal.}
+
+\begin{block}{Goal (purely about vectors)}
+Show that such a family forces $f\ge\lceil (M+1)/2\rceil$ somewhere. Then $M=2k$ gives $f\ge k+1$: contradiction.
+\end{block}
+Note: in the word problem ``a grammar must separate $x$ from $y$''; in the geometry problem ``linear sets with laminar
+periods must cover the complement of a diagonal''.
+\end{frame}
+
+%=====================================================================
+\section{Step 4: Lemma X}
+
+\begin{frame}{Linear algebra set-up}
+Work in $\R^{2M}$, coordinates $x_1..x_M,y_1..y_M$ (position $i\leftrightarrow x_i$, position $M+i\leftrightarrow y_i$).
+\[ W:=\spn\{e_i+e_{M+i}: i\le M\}=\{(u,u):u\in\R^M\}\quad\text{(the diagonal directions).} \]
+\textbf{Support graph} of a set $V$ of vectors with $|\supp v|\in\{1,2\}$: vertices $1..2M$; an edge $\{p,q\}$ for each
+$v$ with support $\{p,q\}$, a loop at $p$ for each $v$ with support $\{p\}$.
+\begin{runex}
+$V=$ periods of $L_{1<}$: edge $\{x_1,y_1\}$, loops at $x_2,y_1,y_2$. One component $\{x_1,y_1\}$ (with a loop), and $\{x_2\}$, $\{y_2\}$.
+\end{runex}
+\begin{usedres}{edge vectors of a tree are independent}
+If a connected component $C$ has a spanning tree, the tree's $|C|-1$ edge vectors (each with two positive entries) are
+linearly independent. So $\dim\spn V_C\ge|C|-1$. \emph{Example:} $(1,1,0),(0,2,3)$: path $1-2-3$, rank 2.
+\end{usedres}
+Call $C$ \textbf{full} if $\spn V_C=\R^C$ (dimension $|C|$), \textbf{deficient} if it is $|C|-1$.
+\end{frame}
+
+\begin{frame}{Lemma 4.1: components of a non-crossing graph do not interleave}
+\textbf{Lemma 4.1.} Vertices $1..N$ on a line, edges pairwise non-crossing. If $C_1\ne C_2$ are components, there are no
+$p<q<r<s$ with $p,r\in C_1$ and $q,s\in C_2$.
+\begin{proof}
+A path in $C_1$ from $p$ to $r$ must jump over $q\notin C_1$: some edge $\{a,b\}$ of $C_1$ has $a<q<b$. An edge of $C_2$
+leaving the interval $(a,b)$ would cross $\{a,b\}$, so $C_2\subseteq(a,b)$. Symmetrically ($r$ lies between $q,s\in C_2$),
+$C_1\subseteq(c,d)$ for an edge $\{c,d\}$ of $C_2$. But $c,d\in(a,b)$ so $a\notin(c,d)$, although $a\in C_1$. Contradiction.
+\end{proof}
+\begin{center}
+\begin{tikzpicture}[scale=0.8]
+\foreach \x/\l in {0/p,1.5/q,3/r,4.5/s}{\fill (\x,0) circle (2pt); \node[below] at (\x,0) {$\l$};}
+\draw[blue,thick] (0,0) .. controls (0,1.2) and (3,1.2) .. (3,0);
+\draw[red,thick,dashed] (1.5,0) .. controls (1.5,1.2) and (4.5,1.2) .. (4.5,0);
+\node[right] at (5,0.4) {connecting $q$ to $s$ must cross the blue arc somewhere};
+\end{tikzpicture}
+\end{center}
+\end{frame}
+
+\begin{frame}{Lemma X: a laminar family that can slide along the diagonal is big}
+\textbf{Lemma X.} $V\subset\R^{2M}$ finite, non-negative, supports of size 1 or 2, pairwise non-crossing. If
+$W\subseteq\spn V$, then $\dim\spn V\ge 2M-1$.
+\begin{proof}
+$\spn V=\bigoplus_C\spn V_C$ (components use disjoint coordinates). If $C$ is deficient, $\spn V_C=\lambda^\perp\cap\R^C$; a loop at $p$
+forces $\lambda_p=0$, an edge $ae_p+be_q$ ($a,b>0$) forces $\lambda_p=0\Leftrightarrow\lambda_q=0$, so $\lambda$ is nowhere 0 on $C$
+and \emph{no} $e_p$ ($p\in C$) is in $\spn V$.\\
+If $i$ and $M+i$ are in different components, $e_i+e_{M+i}\in\spn V$ splits as $e_i\in\spn V$. Hence every deficient component is a
+union of pairs $\{i,M+i\}$. Two such components, containing $\{i,M+i\}$ and $\{j,M+j\}$ with $i<j$, would interleave
+($i<j<M+i<M+j$), contradicting 4.1. So $\le1$ deficient component: $\dim\ge 2M-1$.
+\end{proof}
+\begin{runex}
+$V=\{(1,0,1,0),e_{x_2},e_{y_2}\}$: $W\subseteq\spn V$, dim $3=2M-1$; deficient component $\{x_1,y_1\}$ (a union of a pair).
+The ``cheap'' choice $\{(1,0,1,0),(0,1,0,1)\}$ spans $W$ in dimension 2, but its arcs \textbf{cross}: forbidden.
+\end{runex}
+\end{frame}
+
+%=====================================================================
+\section{Step 5: near the diagonal}
+
+\begin{frame}{Probing points just next to the diagonal}
+Choose a direction $\omega\in\Z_{\ge1}^M$ and a big integer $N$ (made precise later). Look at
+\[ P(t,\delta):=(\,t\omega,\ t\omega+N!\,\delta\,),\qquad t\in N!\,\Z_{>0}\ \text{huge},\ \ \delta\in\Z^M\ \text{small}. \]
+\begin{itemize}
+\item $\delta=0$: a diagonal point (a square word). $\delta\ne0$: a point of $\NE_M$ (a primitive word), so $f\ge1$.
+\item Picture: walk far out along the diagonal ray $t(\omega,\omega)$, then step sideways by the ``offset'' $N!\delta$.
+\item $N!$ is a common multiple of every denominator in sight, so lattice issues disappear.
+\end{itemize}
+\begin{runex}
+$\omega=(1,1)$, $\delta=(1,1)$: $P=(t,t,\,t+N!,t+N!)$, i.e.\ $x_1<y_1$ and $x_2<y_2$: 2 trees in $G_{\rm ex}$.\\
+$\delta=(1,-1)$: $x_1<y_1$, $x_2>y_2$: 2 trees. $\delta=(1,0)$: only $x_1<y_1$: 1 tree.
+\end{runex}
+\textbf{Claim of Step 5:} for $t$ large, each $L_\sigma$ either contains no $P(t,\delta)$, or contains exactly those with
+$\psi_\sigma(\delta)>0$ for a non-zero linear form $\psi_\sigma$. In the example: $\psi_{1<}=\delta_1$, $\psi_{1>}=-\delta_1$,
+$\psi_{2<}=\delta_2$, $\psi_{2>}=-\delta_2$.
+\end{frame}
+
+\begin{frame}{Two small facts used here}
+\begin{usedres}{Lattice fact}
+Let $I_\sigma$ = index of the lattice $\Z V_\sigma$ inside $\spn V_\sigma\cap\Z^{2M}$, and $I_\sigma\mid N!$. If $L_\sigma$
+contains one point $P_1\in N!\Z^{2M}$, then every $P\in N!\Z^{2M}\cap(c_\sigma+\spn V_\sigma)$ has $P-c_\sigma\in\Z V_\sigma$
+(integer, possibly negative, coordinates in the basis $V_\sigma$).
+\end{usedres}
+\emph{Example ($\R^1$):} $V=\{2\}$, $L=0+\N\cdot2$ (even numbers $\ge0$), index $I=2$. A point in $N!\Z$ is even, so
+$P-0\in2\Z=\Z V$. Membership in $L$ is then just ``coordinate $\ge0$''.
+\emph{Why:} $P-P_1\in N!(\spn V\cap\Z^{2M})\subseteq\Z V$ and $P_1-c\in\N V$.
+
+\medskip
+So for our probe points: \ $P(t,\delta)\in L_\sigma\iff$ every coordinate $n_v(P-c_\sigma)\ge0$, where $n_v$ are the coordinate
+functionals of the basis $V_\sigma$.
+
+\begin{block}{Cone of a set}
+$\cone(V_\sigma)$ = non-negative real combinations of $V_\sigma$; \
+$C_\sigma:=\{u\in\R^M:(u,u)\in\cone(V_\sigma)\}$: the diagonal directions in which $L_\sigma$ extends to infinity.
+Choose $\omega$ \textbf{generic}: not on the boundary of any of the finitely many $C_\sigma$. So either $\omega\in\mathrm{int}\,C_\sigma$
+or $\omega\notin C_\sigma$.
+\end{block}
+\end{frame}
+
+\begin{frame}{Classifying the linear sets (1/2)}
+\textbf{Type 1: $\omega\notin C_\sigma$.} If $P(t_j,\delta)\in L_\sigma$ for $t_j\to\infty$, then
+$(P(t_j,\delta)-c_\sigma)/t_j\in\cone(V_\sigma)$ tends to $(\omega,\omega)$; the cone is closed, so $\omega\in C_\sigma$. Contradiction.
+\emph{Far out, $L_\sigma$ contains no probe point.} Example: $L=\{x_1\le 5\}$-type sets.
+
+\medskip
+\textbf{Otherwise $\omega\in\mathrm{int}\,C_\sigma$.} \emph{Positivity fact:} $(u,u)\in\cone V_\sigma$ for all $u$ near $\omega$, so
+$W\subseteq\spn V_\sigma$, and each coordinate $n_v$ restricted to $W$ is $\ge0$ near $(\omega,\omega)$, hence either
+\[ n_v\equiv0\text{ on }W\ \ (v\in V_{\sigma,1})\qquad\text{or}\qquad n_v(\omega,\omega)>0\ \ (v\in V_{\sigma,0}). \]
+$V_{\sigma,0}$ already spans $W$, so by \textbf{Lemma X} $|V_{\sigma,0}|\ge 2M-1$. As $|V_\sigma|\le 2M$: \
+either $\dim\spn V_\sigma=2M-1$ and $V_{\sigma,1}=\emptyset$, or $V_\sigma$ is a basis and $|V_{\sigma,1}|\le1$.
+\begin{runex}
+$L_{1<}$, basis $(1,0,1,0),e_{x_2},e_{y_1},e_{y_2}$. A point $(x_1,x_2,y_1,y_2)-c$ has coordinates
+$x_1-1,\ x_2-1,\ y_1-x_1-1,\ y_2-1$. On $W$ ($x=y=u$): $u_1-1,u_2-1,\,{-1},u_2-1$ (linear parts $u_1,u_2,0,u_2$).
+So $V_{1,1}=\{e_{y_1}\}$: the one coordinate blind to the diagonal is $y_1-x_1$.
+\end{runex}
+\end{frame}
+
+\begin{frame}{Classifying the linear sets (2/2)}
+\textbf{Type 2/3: $V_{\sigma,1}=\emptyset$.} Every coordinate grows along the diagonal. If $L_\sigma$ has any probe point, the
+lattice fact (and in type 2 a short computation with the normal vector $\lambda$, which satisfies $\lambda_i=-\lambda_{M+i}$)
+shows the \emph{diagonal} point $(t\omega,t\omega)$ has coordinates $t\,n_v(\omega,\omega)-n_v(c_\sigma)\ge0$ for $t$ large, so it is in
+$L_\sigma$. But $L_\sigma\cap\Delta=\emptyset$. \emph{So these sets contain no probe points.}
+
+\medskip
+\textbf{Type 4: $V_\sigma$ a basis, $V_{\sigma,1}=\{v^*\}$.} For $v\in V_{\sigma,0}$ the coordinate of $P(t,\delta)$ is
+$t\,n_v(\omega,\omega)+O(|\delta|)$: positive for $t$ large. The coordinate of $v^*$ does not see $t$:
+\[ n_{v^*}(P(t,\delta))=N!\,\psi_\sigma(\delta),\qquad \psi_\sigma(\delta):=n_{v^*}(0,\delta). \]
+So $P(t,\delta)\in L_\sigma\iff N!\,\psi_\sigma(\delta)\ge\gamma_\sigma:=n_{v^*}(c_\sigma)$. If $\gamma_\sigma\le0$, $\delta=0$ qualifies:
+diagonal point in $L_\sigma$, impossible. So $\gamma_\sigma>0$; $\psi_\sigma$ takes values in $\frac1{D_\sigma}\Z$ and $N!/D_\sigma>\gamma_\sigma$, hence
+\[ \boxed{\;P(t,\delta)\in L_\sigma\iff\psi_\sigma(\delta)>0\;}\qquad\text{an open half-space of offsets.} \]
+\begin{runex}
+$L_{1<}$: $n_{v^*}=y_1-x_1-1\ge0$, at $P(t,\delta)$: $N!\delta_1-1\ge0\iff\delta_1>0$. \ $\psi_{1<}(\delta)=\delta_1$. \checkmark
+\end{runex}
+\end{frame}
+
+\begin{frame}{The choice of $N$, made precise}
+Everything above depends only on the fixed grammar $G_m$, which has finitely many skeletons. Choose $N$ so that $N!$ is
+\begin{itemize}
+\item divisible by every lattice index $I_\sigma$ and every determinant $D_\sigma$ of a basis $V_\sigma$;
+\item larger than every $|\langle\lambda_\sigma,c_\sigma\rangle|$ (type 2) and every $D_\sigma\gamma_\sigma$ (type 4).
+\end{itemize}
+And for each radius $R$ choose $t_0(R)$ beyond every case-wise threshold and with $t_0(R)>N!R$ (so all coordinates of
+$P(t,\pm\delta)$ are $\ge1$ when $|\delta|_\infty\le R$).
+
+\medskip
+Let $\mathcal H$ := the type-4 skeletons that contain some probe point. Then for every $\delta\in\Z^M\setminus\{0\}$, with $t\ge t_0(|\delta|_\infty)$:
+\[ \boxed{\;1\ \le\ \#\{\sigma\in\mathcal H:\psi_\sigma(\delta)>0\}\ =\ f(P(t,\delta))\ \le\ k.\;} \]
+\textbf{The word problem has become:} \emph{finitely many open half-spaces $\{\psi_\sigma>0\}$ cover $\Z^M\setminus\{0\}$ with
+multiplicity $\le k$.}
+\end{frame}
+
+%=====================================================================
+\section{Step 6: counting half-spaces}
+
+\begin{frame}[shrink=8]{Covering $\Z^M\setminus\{0\}$ by open half-spaces}
+\begin{usedres}{Rational cones}
+A closed cone cut out by finitely many rational linear inequalities, if not $\{0\}$, contains a non-zero rational point, hence
+(after scaling) a non-zero integer point.
+\end{usedres}
+\textbf{Lemma.} If open half-spaces $\{\psi_\sigma>0\}$, $\sigma\in\mathcal H$ (rational $\psi_\sigma$), cover $\Z^M\setminus\{0\}$, then $|\mathcal H|\ge M+1$.
+\begin{proof}
+$K:=\bigcap_\sigma\{\psi_\sigma\le0\}$ contains no non-zero integer point (it would be uncovered), so $K=\{0\}$.
+If the $\psi_\sigma$ did not span $(\R^M)^*$, a common zero $v\ne0$ would lie in $K$. So they span, $|\mathcal H|\ge M$. If $|\mathcal H|=M$,
+they form a basis and $K$ contains the non-zero vector with $\psi_\sigma=-1$ for all $\sigma$. So $|\mathcal H|\ge M+1$.
+\end{proof}
+\begin{columns}
+\column{0.55\textwidth}
+\textbf{Example $M=2$.} The two half-planes $\delta_1>0$, $\delta_2>0$ miss $(-1,-1)$. Three suffice:
+$\delta_1>0,\ \delta_2>0,\ -\delta_1-\delta_2>0$. $G_{\rm ex}$ uses four.
+\column{0.4\textwidth}
+\begin{tikzpicture}[scale=0.5]
+\fill[blue!12] (0,-2.5) rectangle (2.5,2.5);
+\fill[red!12] (-2.5,0) rectangle (2.5,2.5);
+\draw[->](-2.6,0)--(2.7,0) node[right]{$\delta_1$};
+\draw[->](0,-2.6)--(0,2.7) node[above]{$\delta_2$};
+\fill (-1,-1) circle (3pt) node[below left]{missed};
+\end{tikzpicture}
+\end{columns}
+\end{frame}
+
+\begin{frame}[shrink=6]{The pairing trick: $\delta$ versus $-\delta$}
+Pick $\delta\in\Z^M$ with $\psi_\sigma(\delta)\ne0$ for every $\sigma\in\mathcal H$ (possible: finitely many hyperplanes cannot cover $\Z^M$).
+Each half-space contains \textbf{exactly one} of $\delta,-\delta$. Therefore
+\[ f(P(t,\delta))+f(P(t,-\delta))=|\mathcal H|\ \ge\ M+1, \]
+so one of the two primitive words has at least $\lceil (M+1)/2\rceil$ derivation trees.
+\begin{runex}
+$\mathcal H=\{\delta_1>0,\ -\delta_1>0,\ \delta_2>0,\ -\delta_2>0\}$, $|\mathcal H|=4\ge M+1=3$.\\
+$\delta=(1,2)$: half-spaces $\delta_1>0,\delta_2>0$: 2 trees. \ $-\delta=(-1,-2)$: the other two: 2 trees. Sum $=4$.\\
+Concretely ($t=N!=2$, $\omega=(1,1)$): $\delta$ gives $x=(2,2),y=(4,6)$, the word $a\,abb\,abb\,a\,abbbb\,abbbbbb$, with
+$x_1<y_1$ and $x_2<y_2$: 2 trees in $G_{\rm ex}$. \checkmark
+\end{runex}
+The general theorem says: \emph{whatever} grammar you write, the same squeeze happens, and the bound grows with $M$.
+\end{frame}
+
+\begin{frame}{Conclusion}
+\begin{block}{Theorem}
+For every $m$, every grammar for $Q\cap R_m$ (from a grammar for $Q$) has a word with $\ge\lceil m/2\rceil$ trees.
+Hence no cycle-free CFG for $Q$ is finitely ambiguous.
+\end{block}
+\begin{proof}
+Suppose $G$ is $k$-ambiguous with $L(G)=Q$. Take $m=2k+1$, $M=2k$. Steps 1--2 give a $k$-ambiguous CNF grammar $G_m$ for
+$Q\cap R_m$. Step 3 turns its tree count into $f=\sum_\sigma\mathbf 1_{L_\sigma}$. Steps 4--5 make every relevant $L_\sigma$ an open
+half-space near the diagonal. Step 6 gives a word with $\ge\lceil(M+1)/2\rceil=k+1$ trees. Contradiction; $k$ was arbitrary.
+\end{proof}
+\textbf{Sharpness remark.} The natural grammar ``$\exists i: x_i<y_i$ or $x_i>y_i$'' (our $G_{\rm ex}$ for general $M$) has
+ambiguity $\le M$, so the true answer for the slice is between $\lceil m/2\rceil$ and $m-1$.
+\end{frame}
+
+\begin{frame}{Recap: the three translations}
+\begin{tabular}{p{0.3\textwidth}p{0.62\textwidth}}
+\textbf{Word world} & \textbf{Vector world}\\\hline
+word of $(ab^*)^n$ & point $\exp(w)\in\N^n$ (block lengths)\\
+$w\in R_m$ primitive & $(x,y)$ off the diagonal, $x\ne y$\\
+square $u^2$ in $R_m$ & diagonal point $x=y$\\
+repeated nonterminal (pump) & period vector supported on a pair $\{s,t\}$\\
+tree nesting & pairs laminar (non-crossing)\\
+one tree shape (skeleton) & one linear set $c+\N v_1+\dots+\N v_r$\\
+number of trees & number of linear sets containing the point\\
+``compare $x_i$ with $y_i$'' & period along $e_i+e_{M+i}$; these all cross\\
+words near a square & probe points $P(t,\delta)$\\
+a skeleton seen near the diagonal & open half-space $\{\psi_\sigma>0\}$\\
+\end{tabular}
+
+\medskip
+\textbf{One-sentence proof.} A CFG cannot follow two crossing comparisons in one tree, so each tree certifies
+``$x\ne y$'' in only one direction (a half-space); covering all directions needs $M+1$ half-spaces, and $\pm\delta$ share them, so
+some word gets $(M+1)/2$ trees.
+\end{frame}
+
+\end{document}
