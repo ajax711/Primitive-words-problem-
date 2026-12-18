@@ -871,3 +871,11 @@ Theorem N1.
 - [written proof] reports/group-tests.md distinguishes the CL5 obstruction from group-based stack tests. A common code and minimum-rank factor force every finite Boolean family of regular normal-form tests in virtually free groups to agree on some 1y0y and an odd power thereof. General stack transitions remain open.
 - [written proof] reports/annotations.md rules out simultaneous masks for distinct strict-record rules, even with uniformly sublinear errors. Implicit use remains open.
 - [assessment] At a constant leading row an exact adjacent comparison fixes the coefficient ratio. An outer projection may then lose shifts supported on equal changes in the two coordinates. Open perturbation from wave A does not apply.
+
+## Restart wave C
+- [assessment] Strengthen F5 search using homogeneous lines at all possible star centers and full products of compatible chord sets. Test whether local noncrossing stars can be combined.
+- [assessment] Explore CL5 beyond group tests via common codes for general pushdown runs. Seek power-matching for grammars, allowing multiple start interfaces.
+- [assessment] Extend KK descent to zeros by preserving relative scales and choosing block signs separately.
+- [written proof] reports/zeros.md handles all vanishing leading coordinates via absolute projection, six-phase support enumeration and a product inequality. Minimal failing squarefree KK flags must begin with a positive constant.
+- [computational] reports/halfdisc.md and reports/rainbow.md F5 UNSAT at n=210 even for arbitrary alphabets. Two encodings, standalone LRAT replay on both binary and recoded arbitrary lists, hashes included. Binary interval solver also UNSAT at 330.
+- [assessment] A general PDA can erase arbitrary stack prefixes at a code join, so the common-code proof has no bounded cancellation guarantee. No full candidate.

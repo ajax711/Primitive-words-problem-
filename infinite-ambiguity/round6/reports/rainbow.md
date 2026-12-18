@@ -15,6 +15,7 @@ The accompanying [verifier](../scripts/thirty.py) uses zero-based indexing. For 
 |42|189|13|63|
 |60|210|19|62|
 |105|630|23|236|
+|210|1365|456|3545|
 
 Run `python scripts/rainbow.py binary 6 30 42 60 105` and replace binary by any for unrestricted letters. Uses python-sat 1.9.dev27. The variable on each chord records inequality. Require some mismatch per prime, and rotate a generator mismatch for the first prime to start at zero. In binary mode enforce XOR of endpoint bits and fix the first bit. At each model try all compatible tuples by recursive filtering. If one exists, forbid its simultaneous inequalities and all dihedral images. Otherwise form connected components of chords labelled equal. If any inequality is internal to one component, the equality path plus this inequality is inconsistent. Forbid it and its images. Otherwise component names are a counterexample (in binary mode use the original bits). Every added clause excludes the current model and holds for every genuine counterexample. No alphabet size bound beyond n is necessary.
 

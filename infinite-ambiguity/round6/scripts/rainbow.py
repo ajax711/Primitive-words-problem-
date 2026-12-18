@@ -2,7 +2,6 @@
 from itertools import combinations
 from functools import lru_cache
 import sys
-from pysat.solvers import Cadical195
 
 
 def primes(n):
@@ -16,6 +15,7 @@ def primes(n):
 
 
 def solve(n, binary):
+    from pysat.solvers import Cadical195
     ps = list(primes(n))
     ids = {}
     groups = []
