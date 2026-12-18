@@ -879,3 +879,12 @@ Theorem N1.
 - [written proof] reports/zeros.md handles all vanishing leading coordinates via absolute projection, six-phase support enumeration and a product inequality. Minimal failing squarefree KK flags must begin with a positive constant.
 - [computational] reports/halfdisc.md and reports/rainbow.md F5 UNSAT at n=210 even for arbitrary alphabets. Two encodings, standalone LRAT replay on both binary and recoded arbitrary lists, hashes included. Binary interval solver also UNSAT at 330.
 - [assessment] A general PDA can erase arbitrary stack prefixes at a code join, so the common-code proof has no bounded cancellation guarantee. No full candidate.
+
+## Restart wave D
+- [assessment] New CL5 cut test from r9_residue: homogeneous antidiagonal splits produce a coloring of tails by contexts and cores. Analyze the cross-length conflict graph by shortest periods.
+- [assessment] Construction for marked strings: exploit selection on translated comparison signs after cancelling adjacent masses. Seek a fixed n obstruction demanding repeated endpoint access.
+- [assessment] Continue larger-length noncrossing searches, distinguishing conflicts with distinct endpoints.
+- New evidence for R4 crossing.md R6: on varying balanced cuts centered at an antipodal mismatch a long periodic factor predicts at most two short partners. Hash actual partners independently and use aligned cube windows at comparable scales for the remaining case.
+- [written proof] reports/tail-graph.md covers all 1y0y by finitely many arbitrary products even with the cut fixed at the second marker. Greedy classes have no CF guarantee.
+- [audited report] **R4 crossing.md Conjecture R6 proved** in reports/products.md and products-audit.md. All primitive necklaces admit balanced cuts from finitely many power-free products of arbitrary languages. Simultaneous random colors across lengths separate periodic continuations, phases and aligned cube windows. Theorem 1 still requires CF factors.
+- [assessment] Shared-endpoint F5 and sparse adjacent comparisons do not yet transfer to multiple comparisons of marked strings. No §1D resolution.
