@@ -895,3 +895,11 @@ Theorem N1.
 - [assessment] Track finite witness searches at 330 and 420 and confirm certificate reproduction.
 - [written proof] reports/center.md separates arbitrary products from CF products for a prescribed mismatching center, even with bounded displacement. Three b's with spacings p+D,p,p+D force a cube by shortening the centered factor. The unrestricted theorem can choose another center.
 - [written proof] The periodic phase coloring J itself cannot be a Boolean combination of CF tests, by semilinearity on rotations of a^N b. No need for J is proved for other constructions.
+
+## Restart wave F
+- [assessment] Try eliminating the constant-row obstacle by a cyclic difference projection with constraints on exactly which directions can be lost. Revisit absolute-value projection only with a new cancellation criterion.
+- [assessment] Strengthen the arbitrary-product theorem to effective colors by finite dependence of bad events and uniform conditional estimates. A route to explicit grammar would need further constraints.
+- [assessment] Investigate the minimal cut information needed by CL5 beyond the fixed tail graph.
+- [written proof] reports/effective-products.md gives deterministic linear-space, single-exponential time factor tests and polynomial time with linear advice, via a small biased sample space for equality graphs. No pushdown implementation.
+- [assessment] Projection via paired differences can erase a prime when its shift changes both entries identically. A CL5 coloring by the greedy graph has no known CF realization.
+- [computational] Binary interval solver also UNSAT at 420. No certificate replay for this length.

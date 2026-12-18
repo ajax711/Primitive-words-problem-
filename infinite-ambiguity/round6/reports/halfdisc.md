@@ -34,3 +34,5 @@ verified empty clause 666137 after 412973 additions
 [Checker](../scripts/rup.cpp) negates each proposed clause and follows positive unit-propagation hints from earlier clauses to a contradiction. It ignores deletions because earlier clauses remain consequences, disallows negative hints, and requires a verified empty clause. Both traces passed. This checks the SAT inference, leaving the translation and checker implementation subject to ordinary code review. No Lean verification is claimed.
 
 [computational] Also UNSAT at 330 in the binary interval solver (100,483 conflicts, no separate trace checked here).
+
+[computational] Binary interval search at 420 returned UNSAT (413,048 conflicts, no separate trace checked).
