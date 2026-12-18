@@ -903,3 +903,12 @@ Theorem N1.
 - [written proof] reports/effective-products.md gives deterministic linear-space, single-exponential time factor tests and polynomial time with linear advice, via a small biased sample space for equality graphs. No pushdown implementation.
 - [assessment] Projection via paired differences can erase a prime when its shift changes both entries identically. A CL5 coloring by the greedy graph has no known CF realization.
 - [computational] Binary interval solver also UNSAT at 420. No certificate replay for this length.
+
+## Restart wave G
+- [assessment] Use reports/tail-graph.md and center.md to test CF restrictions on arbitrary cut products and possible constructive workarounds. Seek a constraint on repeated splits that distinguishes them from the two-factor theorem.
+- [assessment] Root: test higher arity of context rectangles. Does the arbitrary-product theorem survive the demand for a balanced three-way partition from every CNF tree?
+- [assessment] Strengthen center.md by Presburger translation in a cone, including the boundary where a second marker enters the centered arc.
+- [written proof] reports/shiftcenters.md extends center.md to a forbidden interval of radius cn for c > 0 depending on the family. Another marker admits a sound CF product.
+- [written proof] reports/shiftcenters.md enlarges forbidden radius to linear. reports/only-center.md forces this at **every** antipodal mismatch on T and, under coding for Q, permits regular nonsquare fallback languages.
+- [written proof] reports/altcolors.md gives an n/18−O(1) lower bound for combined square/cube window radii even with arbitrary designated positions and movable cuts.
+- [assessment] No balance argument forces a parse interval near these centers. A centroid split may have a singleton third component. The tail graph still permits each fixed prime exponent to be tested separately.

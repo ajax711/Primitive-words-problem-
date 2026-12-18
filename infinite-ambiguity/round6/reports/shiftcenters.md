@@ -1,0 +1,13 @@
+# A linear interval of forbidden centers
+
+**[written proof]** In [center.md](center.md) the allowable error can be taken to be a positive fraction of the length, depending on the family. For any finite family with Lᵢ Mᵢ ⊆ Q and Lᵢ semilinear on a^u b a^v, there are c > 0 and arbitrarily long even primitive words with a designated antipodal mismatch for which **every** balanced cut centered within circular distance cn of that mismatch fails. Only the Lᵢ need satisfy the semilinearity hypothesis, and if both sides do we can include swapped pairs too. Moreover, every b in these examples has an a opposite it.
+
+Write the two-variable membership tests as Boolean combinations of linear inequalities and congruences by Presburger elimination [published]. Fix d divisible by every modulus. In a sufficiently small fixed cone |u−v| ≤ η min(u,v) about the positive diagonal, each inequality αu+βv ≤ γ with α+β ≠ 0 has constant truth value once min(u,v) is sufficiently large. Indeed the error from replacing both coordinates by their minimum has magnitude at most (|α|+|β|)η min(u,v). The other inequalities are invariant under diagonal translation. Consequently two sufficiently deep points of this cone differing by a multiple of (d,d) have identical membership vectors.
+
+Take p large and even, D a multiple of d in [δp,2δp] with 0 < δ < min(1/20,η/10), and use
+```
+b a^{p+D−1} b a^{p−1} b a^{p+D−1}.
+```
+As in center.md, the unequal circular spacings exclude a cube and the count excludes every other exponent. All spacings are less than half the length. Center the cut within D/4 letters of the first b. With n = 3p+2D and t = floor(|X|/2), the maximum distance from this b to any letter of X is at most t+D/4 ≤ p+2D/3+D/4 < p+D. Thus X = a^u b a^v and |u−v| ≤ D/2+1. Both before and after subtracting (D,D) the minimum coordinate is at least n/6−2−5D/4 > p/3 for large p. Both points lie in the cone. The shorter piece is in the same Lᵢ, and concatenation with the unchanged Y gives a rotated cube. This excludes the entire indicated band, which contains the radius cn for c = δ/16.
+
+**[assessment]** The missing parse assertion would require forcing a node into this interval. Even requiring a balanced node on the path from the marked leaf fails for binary trees in general, since that leaf can be a child of the root. The words here admit sound products away from that band. For example take L = {a^u b a^u} and M = {a^v b a^r b a^s : v ≠ s}, with nonnegative exponents. These are CF and unequal spacings exclude cubes in LM. Centering at the second b with u = floor(p·3/4) works, since the residual neighboring runs differ by D. Thus the obstruction leaves arbitrary balanced cuts open.
