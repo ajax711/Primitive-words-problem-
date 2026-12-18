@@ -848,3 +848,17 @@ Theorem N1.
 
 ### Wave 2 synthesis
 [assessment] No §1D resolution. Both BIG and ULP fail the bounded-slice tests even though they avoid earlier obstructions. G_sp leaves grafting open. The strongest independently reviewed result and precise remaining lemma are in [FOLLOWUP.md](FOLLOWUP.md). The merged stop report remains a record of the earlier investigation.
+
+## Restart 2026-12-18 14:36:49 UTC · wave A
+[assessment] Baseline 1496888, including merged PRs and follow-up. Goal §1D.
+- Self-graft: exploit an adversarial word against all labellings via Ramsey patterns in a single tree (grafts.md).
+- Slice: exploit nonlocal content in 30 arbitrary marked strings, beyond two-primes.md.
+- KK: seek incompatible positive cone signs using flags.md with irrational leading coordinates.
+- Construction: seek a single online stack integrating two full piece lists (multicut.md).
+- Construction: CL5 separator via parity integration and nondeterministic local weights, beyond fold-regular tests.
+- Root: quantify the simultaneous equality constraints of primitive trees on unary gaps via a finite obstruction search. Seek a palette-independent argument.
+- [assessment] Root test F5 by lazy SAT with cyclically translated and reflected clauses, including arbitrary equality patterns via graph connectivity. A failure only blocks this sufficient laminar scheme.
+- [written proof] reports/independent.md extends the sparse nonadjacent witnesses to every n with ≥3 distinct primes. Primitive positive leading rows always fit.
+- [written proof] reports/descent.md reduces a squarefree minimal failing flag to a constant leading row or zeros via block projection and noncrossing transport.
+- [computed] reports/rainbow.md F5 no failure for n=6,30,42,60,105 including arbitrary lists. [written proof by finite enumeration] disjoint endpoints fail at 30.
+- [assessment] Interrupted exploratory tasks produced no full candidate. The one-graft and parity tests still lack an all-word argument.
