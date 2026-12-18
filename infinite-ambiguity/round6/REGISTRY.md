@@ -860,5 +860,14 @@ Theorem N1.
 - [assessment] Root test F5 by lazy SAT with cyclically translated and reflected clauses, including arbitrary equality patterns via graph connectivity. A failure only blocks this sufficient laminar scheme.
 - [written proof] reports/independent.md extends the sparse nonadjacent witnesses to every n with ≥3 distinct primes. Primitive positive leading rows always fit.
 - [written proof] reports/descent.md reduces a squarefree minimal failing flag to a constant leading row or zeros via block projection and noncrossing transport.
-- [computed] reports/rainbow.md F5 no failure for n=6,30,42,60,105 including arbitrary lists. [written proof by finite enumeration] disjoint endpoints fail at 30.
+- [computational] reports/rainbow.md F5 no failure for n=6,30,42,60,105 including arbitrary lists. [written proof] by finite enumeration disjoint endpoints fail at 30.
 - [assessment] Interrupted exploratory tasks produced no full candidate. The one-graft and parity tests still lack an all-word argument.
+
+## Restart wave B
+- [assessment] Construction beyond finite labels by simultaneous cut annotation, allowing vanishing error rates.
+- [assessment] Negative CL5 via compressed generators in free products and section restrictions. Explicitly track cyclic reduction.
+- [assessment] Negative KK search at tied scales via invariant partial matching and projected flags, using wave A descent.
+- New CL5 mechanism: pass to a common positive code with bounded free reduction in every nonelementary virtually free image, then match finite-state tests against an odd power.
+- [written proof] reports/group-tests.md distinguishes the CL5 obstruction from group-based stack tests. A common code and minimum-rank factor force every finite Boolean family of regular normal-form tests in virtually free groups to agree on some 1y0y and an odd power thereof. General stack transitions remain open.
+- [written proof] reports/annotations.md rules out simultaneous masks for distinct strict-record rules, even with uniformly sublinear errors. Implicit use remains open.
+- [assessment] At a constant leading row an exact adjacent comparison fixes the coefficient ratio. An outer projection may then lose shifts supported on equal changes in the two coordinates. Open perturbation from wave A does not apply.
