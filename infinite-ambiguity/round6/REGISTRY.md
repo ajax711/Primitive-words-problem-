@@ -888,3 +888,10 @@ Theorem N1.
 - [written proof] reports/tail-graph.md covers all 1y0y by finitely many arbitrary products even with the cut fixed at the second marker. Greedy classes have no CF guarantee.
 - [audited report] **R4 crossing.md Conjecture R6 proved** in reports/products.md and products-audit.md. All primitive necklaces admit balanced cuts from finitely many power-free products of arbitrary languages. Simultaneous random colors across lengths separate periodic continuations, phases and aligned cube windows. Theorem 1 still requires CF factors.
 - [assessment] Shared-endpoint F5 and sparse adjacent comparisons do not yet transfer to multiple comparisons of marked strings. No §1D resolution.
+
+## Restart wave E
+- [assessment] Test whether the new R6 coloring can have CF fibers. Use bounded semilinearity on sparse rotating phase words and windows, measuring how many centered cuts survive.
+- [assessment] Try to avoid the non-CF part of the adequate colors by allowing one rare product cut. Seek a necessary repeated-cut bound from a parse.
+- [assessment] Track finite witness searches at 330 and 420 and confirm certificate reproduction.
+- [written proof] reports/center.md separates arbitrary products from CF products for a prescribed mismatching center, even with bounded displacement. Three b's with spacings p+D,p,p+D force a cube by shortening the centered factor. The unrestricted theorem can choose another center.
+- [written proof] The periodic phase coloring J itself cannot be a Boolean combination of CF tests, by semilinearity on rotations of a^N b. No need for J is proved for other constructions.
