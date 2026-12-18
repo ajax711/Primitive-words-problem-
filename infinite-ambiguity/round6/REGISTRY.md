@@ -831,3 +831,20 @@ Theorem N1.
 - [written proof] [splice](reports/splice.md), [features](reports/features.md), [flags](reports/flags.md), [relabel](reports/relabel.md) give barriers and partial results, with limitations in each file.
 - [computational] [chords](scripts/chords.cpp) uses transitive equalities after failed partial assignments. Inconclusive at 30, 42, 60, 105, 210, 330, 420. No counterexample follows.
 - [audited report] [sparse](reports/sparse.md) establishes G_sp and full colour-loop Ogden. [Audit](reports/sparse-audit.md) found no fatal flaw. Arbitrary multi-source grafts remain outside this result.
+
+## Follow-up wave 2
+- [assessment] BIG: exploit a marked dominant gap with a parity filter, extending tower.md beyond the fixed rotation.
+- [assessment] CL5: use r9_residue's corrected graft closure with an adversarial sequence of missing powers and finite derivation fragments.
+- [assessment] Positive: allow multiple canonical cut schemes simultaneously, outside the single-scheme selector argument.
+- [assessment] Root: seek covers of the complement of the two-prime marked case via an exact count of exceptional prime directions and the finite-family collision construction.
+- [written proof] [BIG follow-up](reports/big-followup.md) resolves Lemma CF-BIG negatively on four positive runs. Mark the first ascent of (M,M,5M+1,M) on the drift cap. Deletion and doubling force rate 3:1, splitting the large piece. The doubled outputs are primitive so this does not exclude Q.
+- [assessment] Multi-cut refinement: common reset words make one local collision invisible to each test. A monochromatic combinatorial line can then fool Boolean combinations whose separate tests need not be sound.
+- [written proof] [multicut](reports/multicut.md) gives primitive/power pairs of identical length, Parikh vector, regular observations and all separate cyclic test answers. Hales–Jewett defeats finite Boolean combinations of noninjective weighted first-passage maps in both directions, or both balanced extrema. Joint full-list access remains open.
+- [assessment] Reopen r9_ufk Conjecture J by comparing the two fixed supports of lag-lcm mismatches. Repeated centered windows must translate an entire support.
+- [written proof] [grafts](reports/grafts.md) separates bounded-target cross-length and same-length closure. Producing (10)^q can require q distinct T-source lengths for arbitrary odd primes q. With no length cutoff, existence of a single T word forcing a power from every k-label tree for each k is equivalent to CL5. [assessment] No uniform termination argument.
+- [written proof] [ULP follow-up](reports/ulp-followup.md) rules out ULP and bounded maximum multiplicity via one period subtraction on eight or more runs. [computational] scripts/ulp-check.py verified 15576 deletions with the merged decoder.
+- [written proof] [Junction](reports/junction.md) proves the eventual form of r9_ufk's Conjecture J and bounded uniqueness witnesses for each fixed b-count in any CFL inside UF(k). No bound uniform over counts.
+- [written proof] [Selector](reports/selector.md) gives the optimal number of noninjective recodings at each tuple length. This uses unrestricted type tests.
+
+### Wave 2 synthesis
+[assessment] No §1D resolution. Both BIG and ULP fail the bounded-slice tests even though they avoid earlier obstructions. G_sp leaves grafting open. The strongest independently reviewed result and precise remaining lemma are in [FOLLOWUP.md](FOLLOWUP.md). The merged stop report remains a record of the earlier investigation.
