@@ -821,3 +821,13 @@ of round 8's headline conclusions.
 (false); the brief's designation of one cut rule as *the* correct one (both are, they are mirrors); and round 8's
 "constrain L(G) outside the recombination closure" (withdrawn). Plus `r8_density` §4's "it suffices" reduction, refuted by
 Theorem N1.
+
+## Parallel Round 6 work reconciled with merged rounds 6–9 (18 Dec)
+
+- Wave 1 approaches and witness ledger are preserved in [LOCAL_WAVE.md](LOCAL_WAVE.md). No §1D resolution.
+- [written proof] [two-primes](reports/two-primes.md) proves CF of the full marked two-prime family, including R6. The wraparound pair omitted from the linear list in r8_slice handles its example.
+- [written proof] [tower](reports/tower.md) disproves CF of the T-only tower on seven gaps. Odd parity transfers this to the mixed tower, contrary to the extrapolation in r7_utower.
+- [written proof] [merged follow-up](reports/merged-followup.md) resolves r9_ulp §3.4's realizability gap by assigning separate primes to separate collisions. A common collision is unnecessary.
+- [written proof] [splice](reports/splice.md), [features](reports/features.md), [flags](reports/flags.md), [relabel](reports/relabel.md) give barriers and partial results, with limitations in each file.
+- [computational] [chords](scripts/chords.cpp) uses transitive equalities after failed partial assignments. Inconclusive at 30, 42, 60, 105, 210, 330, 420. No counterexample follows.
+- [audited report] [sparse](reports/sparse.md) establishes G_sp and full colour-loop Ogden. [Audit](reports/sparse-audit.md) found no fatal flaw. Arbitrary multi-source grafts remain outside this result.
