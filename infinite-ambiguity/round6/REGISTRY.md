@@ -930,3 +930,10 @@ Theorem N1.
 - [written proof] At 210 under the proper-divisor hypothesis, a failing flag whose first nonconstant row h has no adjacent ties must have h of period 30 with all primitive order-30 Fourier coefficients zero. Neighboring difference signs have period dividing six. If signs have least period six, h has period six.
 - [computational] scripts/tied_kernels.py checked 12 pairs of cyclic blocking kernels and 15 intersections with block constants by exact modular rank. The proof does not depend on the script.
 - [assessment] Adjacent ties and residual periodic h with symmetry broken in later rows remain open. No non-CF slice follows.
+
+## Continuation · six-block projections
+- New mechanism: enforce order two by a local pair of comparisons while annihilating the order-three subspace in the full block. Combine these projections with the existing Fourier tests by rank over the nonconstant block modes.
+- Check the six-periodic branch against all three-block projections and a common partition into order-five and order-seven blockers. The order-two shift can interfere with at most one three-block phase.
+- [written proof with finite rank calculations] reports/six-elimination.md excludes least period six for an untied first nonconstant h at 210 under the proper-divisor hypothesis. Triple projection plus a free coefficient excludes period-three signs too.
+- [written proof with finite rank calculations] reports/alternating.md strengthens strict sign alternation to **h of least period two** via the order-five transition graph and ten-block projection. scripts/six_modes.py checks the two-blocker partitions and 900 paired ten-block matrices.
+- [assessment] Open cases include adjacent ties and a period-two h with symmetry broken in later rows. These are necessary conditions only. No §1D resolution claimed.
