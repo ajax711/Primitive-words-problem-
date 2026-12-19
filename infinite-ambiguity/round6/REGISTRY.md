@@ -917,3 +917,9 @@ Theorem N1.
 - [computational] reports/halfdisc.md now records successful binary LRAT replay at 330 and 420 (573,236 and 2,287,898 additions). The regenerated CNFs match both input hashes. No unrestricted-alphabet conclusion at these lengths.
 - [audited report] reports/products.md proves R4 Conjecture R6. [written proof] reports/only-center.md prevents a direct CF conversion preserving the mismatch-center guarantee. Neither forces the location of an arbitrary grammar's balanced node.
 - [assessment] RESTART_RESULTS.md collects proofs and examples and states one remaining lemma equivalent to Q not being CF. No §1D resolution claimed.
+
+## Continuation · median of three marked leaves
+- [assessment] Use the unique trivalent median in every CNF parse, instead of a selected balanced node. Apply independent arm pumps to three repeated cores with nearly equal spacers. Test singularity of the three-by-three gap map and the effect of arbitrary core contents.
+- [written proof] reports/median.md constrains every parse of three repeated length-m cores with nearly equal unary gaps of range R in a common grammar-dependent residue class. At the median of any three core marks, two different cuts are within O(m+R) of the cores, on opposite kinds of flank.
+- [written proof] A confined arm forces the third cut near a rational fraction from a fixed finite set. Otherwise an arm has equal-weight large pumps and unequal neighboring gaps. Explicit CF products attain both possibilities and show that the R term is needed.
+- [assessment] Unlike a chosen center, the median is mandatory. The allowed positions are still feasible on the three-marker slice. A contradiction would have to use additional constraints on the same parse or on related parses.
