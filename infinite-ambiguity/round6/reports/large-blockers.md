@@ -1,0 +1,7 @@
+# Alternating signs with two blockers at least seven
+
+**[Written proof, separate from the odd-count audit]** In the remaining alternating case of [kk-five-odd.md](kk-five-odd.md), the grid condition holds for p>q≥7. In particular any failure must have a pairing blocked by order three or five.
+
+Take r>s, so r≥5. Fix any generator s-chord. For any compatible generator r-chord, first translate the q-chord in steps 1/p, on a circle of circumference one. Each of the four fixed endpoints lies in at most ⌈p/q⌉ closed translated arcs of length 1/q. We have 4⌈p/q⌉≤4(p+6)/7<p since p≥11. Choose an arc missing all endpoints. Then translate the p-chord in steps 1/q. Each of the six endpoints excludes at most one translate, leaving a choice.
+
+It remains to show that starts of r-arcs missing both s-endpoints connect every grid. In a grid, regard each row as a translate of the p equally spaced positions, and pass between consecutive rows by steps 1/q. A column consists of q equally spaced positions. In each column at most 2⌈q/r⌉<q starts are forbidden by the two endpoints, since q≥7 and r≥5. Two consecutive rows have a common allowed column. Indeed for each endpoint the forbidden starts in the first row for either row's test lie in an interval of length at most 1/r+1/q≤12/35. Thus at most 2(12p/35+1)<p columns are excluded. The common columns connect all rows in a cycle and every column is joined to a row. This proves connectivity on every grid, so every s-start is good.

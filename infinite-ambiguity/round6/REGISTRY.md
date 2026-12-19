@@ -953,3 +953,5 @@ Theorem N1.
 ## Continuation · 2310
 - [written proof with finite cases, audit passed] reports/kk2310.md and reports/kk2310-audit.md cover every fixed count with radical dividing 2310. Two commuting differences turn mismatch arrays into sums of a row and a column. Connectivity on two successive grids forces a period if no compatible witnesses exist.
 - [checks] scripts/grid2310.cpp, scripts/six_support.py and scripts/odd_triples.py. The first grid alone misses 40710 starts in the (5,3) case. The second grid resolves them.
+- [written proof, audit passed] reports/kk-five-odd.md and reports/kk-five-odd-audit.md cover arbitrary odd counts with five distinct primes. Only strict alternation survives the reduction for even counts with five primes.
+- [written proof, unaudited] reports/large-blockers.md eliminates alternation when both pairing blockers are at least seven. The remaining grid condition is sufficient only.

@@ -1,0 +1,16 @@
+# Five prime factors away from strict alternation
+
+**[Written proof]** For every fixed odd positive n with at most five distinct prime factors, Q ∩ (ab*)ⁿ is context-free. More generally, for a failing squarefree count with five prime factors, after the leading-row reduction every failing primitive flag must have strictly alternating signs of its full adjacent differences. This forces an even count.
+
+By [kk-four.md](kk-four.md) we need only squarefree counts with five primes. All proper divisors above one are settled. Use [kk2310.md](kk2310.md) with the following checks on the dependence on prime sizes.
+
+* The easy transfers use lower bounds only. In the half-turn case d≥1155. The same compulsory-site proof applies, including the reduction of two remaining odd directions to one if a sign witness cannot avoid the exceptional site.
+* With two visible primes the support argument needs only d=6 or d≥10 and m≥30. The six-site calculation depends on the number of hidden primes alone, all odd there. For the diameter argument ⌈2q/r⌉≤q−2 for q≥7 and r≥3, or q=5 and r≥7, or q=3 and r≥7. The two exceptions were treated explicitly.
+* For two odd translating orders p<q and any remaining r, fix the r-generator chord. For p≥5 the translated p-arcs containing either endpoint number at most 2⌈q/p⌉<q. Choose one avoiding both. At most four q-arcs then hit any of the four endpoints since 1/q<1/p. For p=3 and r odd use the nesting argument of kk-four.md whenever 1/r+1/q<1/3. Otherwise {q,r}={5,7}, covered by odd_triples.py. For p=3 and r=2 first place the p-arc inside an open semicircle and the q-arc in the other, possible for q≥7 since 1/3+1/q<1/2. For q=5 use odd_triples.py again. Its order reduction depends only on the three orders, regardless of the other prime factors.
+* With just one visible odd prime the only remaining case is d=3, with three freely translating orders and one fixed order r. If all four are odd, place the three translated arcs consecutively in the open complement of the fixed arc. The sum of lengths and start spacings is at most 3/5+3/35<4/5, and the complement has length at least 4/5. If r=2, put the two smallest odd orders on one side and the largest on the other as before. The bounds decrease as the sorted odd primes increase from 5,7,11. If two is a translating order, use the inequalities for p<q and r in kk2310.md. For each of the three ranks of r among these odd primes the left sides are largest at the sorted triple 5,7,11.
+
+This exhausts the cases except d=2. A nonconstant cyclic sign list of period two must alternate strictly because its differences telescope to zero. Odd counts exclude this case.
+
+## Remaining sufficient combinatorial statement for five factors
+
+Let p,q,r,s be distinct odd primes and N=2pqrs. On the N-circle choose the two translated families of p- and q-chords as in the alternating section of kk2310.md, with p>q and odd phase b modulo N/p. Call an s-start good if the r-starts compatible with it and with some common compatible pair from those families connect every p-by-q grid as defined there. It would suffice that, for every phase, the good starts connect every such grid for at least one ordering of r,s. The proof needs only one ordering per phase. This condition is sufficient, and a disconnected graph alone would not demonstrate a failing primitive flag.

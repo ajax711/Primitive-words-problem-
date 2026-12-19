@@ -69,3 +69,9 @@ The [general proof](reports/kk-four.md) passed [independent audit](reports/kk-fo
 [Proof](reports/kk2310.md) · [Independent audit](reports/kk2310-audit.md)
 
 The result includes every fixed positive marker count using only prime factors from {2,3,5,7,11}. The first possible exception is now at least 2730. A new argument propagates equality along connected bipartite graphs twice, avoiding a search over gap lengths.
+
+## Arbitrary odd counts with five distinct prime factors
+
+[Extension](reports/kk-five-odd.md) · [Independent audit](reports/kk-five-odd-audit.md)
+
+All odd counts with at most five distinct prime factors are covered. For five factors the remaining case has strict alternation, so only even counts can fail. A [separate unaudited bound](reports/large-blockers.md) further requires a pairing blocker of order three or five. These conclusions concern fixed marker counts. The equivalent product lemma above is still open.
