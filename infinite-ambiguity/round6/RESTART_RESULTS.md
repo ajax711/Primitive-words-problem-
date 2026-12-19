@@ -43,3 +43,13 @@ Two new results address gaps left by the restart. Both are **[written proof]**, 
 * The signs of hᵢ−hᵢ₊₁ repeat with period dividing six. If the least sign period is six, h itself repeats a six-entry block.
 
 The argument varies the placement of two short comparisons. A prime whose variation disappears for all allowed projections imposes a linear constraint on each difference row. Several placements impose mutually incompatible constraints. The [finite check](scripts/tied_kernels.py) verifies the relevant intersections at 210, independently of the written calculations. Adjacent ties and surviving symmetries broken only in later rows have not been eliminated. Finding a flag that fits no safe basis would suffice to prove Q non-context-free. Conversely, success on this one slice would still leave the full problem open.
+
+## Further reduction at 210 markers
+
+**[Written proofs with finite case checks, not independently audited]** Under the same proper-divisor hypothesis, the first nonconstant row h of a failing flag at 210 **must have adjacent equal entries**. This supersedes the earlier list of possibilities without adjacent ties.
+
+1. [Six-block tests](reports/six-elimination.md) exclude least period six for an untied h. Applied to the earlier reduction, this removes least sign period six. A separate three-block argument excludes period-three signs.
+2. [Alternating rows](reports/alternating.md) reduces strict sign alternation to an actual two-valued alternation. [The rank checker](scripts/six_modes.py) tests the projection families over the field modulo 211.
+3. [Paired chords](reports/paired-chords.md) excludes strict sign alternation directly, so step 2 is an independent intermediate restriction and is unnecessary for this last implication. Failure of the two neighboring pairings would force two distinct prime differences to be invariant under each other's shifts. This gives enough freedom to choose three disjoint noncrossing odd-prime witnesses and two untouched adjacent pairs excluding the half-turn. The [case enumerator](scripts/paired_chords.py) checks all 3,150 configurations.
+
+There is also a restriction when adjacent entries of h coincide. Take the signs of the differences of the **entire tuples**, consulting later rows as needed. For a failure, that sign list must be invariant under the half-turn or under at least two distinct odd-prime directions. The unrestricted product lemma above remains open.
