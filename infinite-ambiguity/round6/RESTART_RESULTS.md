@@ -87,3 +87,5 @@ Every fixed positive n with at most five distinct prime divisors gives a context
 [Proof](reports/kk-six-odd.md) · [Independent audit](reports/kk-six-odd-audit.md)
 
 All odd positive marker counts with at most six distinct prime factors are covered. The new argument uses coverings of the unequal pairs in the sign list to find two suitable hidden directions. In particular any odd exception is at least 3·5·7·11·13·17·19 = 4849845. The overall bound remains 30030.
+
+[Even six-factor restrictions](reports/kk-six-even.md) are a separate written argument without independent audit. Among squarefree six-factor counts a failure must have sign period 2, a product of two primes other than the product 6, or an even product of three primes. The period-six check uses local translations on two layers and zero triple differences on the two remaining grids.

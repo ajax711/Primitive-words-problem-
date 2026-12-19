@@ -963,3 +963,4 @@ Theorem N1.
 ## Continuation · six odd primes
 - [written proof with finite cases, audit passed] reports/kk-six-odd.md and reports/kk-six-odd-audit.md. A covering pair of sites is unique unless a direction varies on just one line. Pairwise intersecting supports then force such a line, allowing a projection at a smaller divisor.
 - [checks] scripts/five_orders.cpp now checks two additional rows (6875 cases) for translating orders 11 and 3 or 5. The odd result alone leaves 30030 possible.
+- [written proof, unaudited] reports/kk-six-even.md reduces even six-factor failures to sign period 2, two visible primes except period 6, or three visible primes including 2. scripts/six_layers.py handles twelve assignments via vanishing triple differences and separate layers.
