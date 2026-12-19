@@ -68,5 +68,6 @@ struct Orders {
 
 int main() {
     return !(Orders<5,3>::check(2,0,1) && Orders<7,3>::check(1,4,4)
-             && Orders<7,5>::check(3,11,11));
+             && Orders<7,5>::check(3,11,11)
+             && Orders<11,3>::check(4,6,6) && Orders<11,5>::check(7,18,18));
 }

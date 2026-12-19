@@ -959,3 +959,7 @@ Theorem N1.
 ## Continuation · all five primes
 - [written proof with finite cases, audit passed] reports/kk-five.md and reports/kk-five-audit.md close the five-prime case. The audit includes large-blockers.md. Fix two nonzero grids first, then replace just six fractional parts by their ranks. scripts/five_orders.cpp covers 5500 cases independent of the two remaining prime sizes.
 - [limit] For six primes the alternating case leaves three additional grids after the two pairing blockers. The present two-grid proof does not settle it. Neither fixed counts nor the product theorem with arbitrary factors give a grammar for unrestricted Q.
+
+## Continuation · six odd primes
+- [written proof with finite cases, audit passed] reports/kk-six-odd.md and reports/kk-six-odd-audit.md. A covering pair of sites is unique unless a direction varies on just one line. Pairwise intersecting supports then force such a line, allowing a projection at a smaller divisor.
+- [checks] scripts/five_orders.cpp now checks two additional rows (6875 cases) for translating orders 11 and 3 or 5. The odd result alone leaves 30030 possible.

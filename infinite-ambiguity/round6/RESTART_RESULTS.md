@@ -81,3 +81,9 @@ All odd counts with at most five distinct prime factors are covered. For five fa
 [Five-prime theorem](reports/kk-five.md) · [Independent audit](reports/kk-five-audit.md) · [Order checker](scripts/five_orders.cpp)
 
 Every fixed positive n with at most five distinct prime divisors gives a context-free language Q ∩ (ab*)ⁿ. This settles the remaining alternating cases above. The smallest possible exceptional count is now 30030. The argument compresses the order of the endpoints on two fixed grids, covering unbounded prime sizes in 5500 finite cases plus direct estimates. It leaves the unrestricted problem and the equivalent product lemma open.
+
+## Six odd prime factors
+
+[Proof](reports/kk-six-odd.md) · [Independent audit](reports/kk-six-odd-audit.md)
+
+All odd positive marker counts with at most six distinct prime factors are covered. The new argument uses coverings of the unequal pairs in the sign list to find two suitable hidden directions. In particular any odd exception is at least 3·5·7·11·13·17·19 = 4849845. The overall bound remains 30030.
