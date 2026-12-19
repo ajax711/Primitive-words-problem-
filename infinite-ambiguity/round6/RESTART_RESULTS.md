@@ -30,3 +30,16 @@ This lemma is **equivalent** to Q not being context-free. If a family refutes th
 * [Noncrossing witnesses](reports/rainbow.md). The 30-position list in that report forces shared endpoints. [Interval search and proof replay](reports/halfdisc.md) check the less restrictive rule at specific lengths. These checks do not imply a grammar uniform in length.
 
 The [registry](REGISTRY.md) records the approach families, earlier merged results and where each route stopped. The restart begins at “Restart 2026-12-18”. The computational certificates are reproducible locally. Large generated traces are excluded from Git.
+
+## Further continuation, December 19
+
+Two new results address gaps left by the restart. Both are **[written proof]**, without independent audit. The exact remaining lemma above is unchanged.
+
+**Every parse has a constrained three-way split.** In [median.md](reports/median.md) the branch is obtained by marking one position in each of three copies of the same block U separated by long unary spacers. It exists in every CNF parse, whatever the locations of earlier balanced cuts. Under the congruence and length hypotheses there, at least two of its three cut points must be near the blocks. The proof uses independent substitutions in all three arms. If all left flanks or all right flanks were large, an invertible integer matrix would let the grammar equalize the spacers and generate a cube. The examples at the end of the report show why this new constraint alone cannot rule out every parse.
+
+**A restriction at 210 markers.** The slice here is Q ∩ (ab*)²¹⁰, with unbounded run lengths. This differs from the finite SAT checks on words of length 210. Assume the corresponding slices at all proper divisor counts greater than one are context-free. A failure at 210 would have a [flag](reports/flags.md) describing the run lengths at successive scales. By [zeros.md](reports/zeros.md) its initial nonzero row must be constant. Let h be its first nonconstant row. [Tied windows](reports/tied-windows.md) proves the following necessary conditions if every pair of cyclic neighbors in h is unequal.
+
+* h repeats a 30-entry block seven times. In that block all Fourier coefficients at primitive 30th roots vanish.
+* The signs of hᵢ−hᵢ₊₁ repeat with period dividing six. If the least sign period is six, h itself repeats a six-entry block.
+
+The argument varies the placement of two short comparisons. A prime whose variation disappears for all allowed projections imposes a linear constraint on each difference row. Several placements impose mutually incompatible constraints. The [finite check](scripts/tied_kernels.py) verifies the relevant intersections at 210, independently of the written calculations. Adjacent ties and surviving symmetries broken only in later rows have not been eliminated. Finding a flag that fits no safe basis would suffice to prove Q non-context-free. Conversely, success on this one slice would still leave the full problem open.
