@@ -941,3 +941,7 @@ Theorem N1.
 - [written proof with finite case split] reports/paired-chords.md eliminates strict alternation. scripts/paired_chords.py covers all 3,150 residue choices with at least four disjoint noncrossing choices each. Thus the first nonconstant h of a failing flag at 210 must contain adjacent ties, under the proper-divisor hypothesis.
 - [written proof] For full tuple signs, primitivity or a unique hidden odd prime suffices for a safe fit, even with zero differences. The remaining sign lists have half-turn symmetry or at least two odd prime symmetries.
 - [assessment] Adjacent ties and the outstanding sign symmetries have not been eliminated. The result is a restriction on witnesses, not a resolution of the slice.
+
+## Continuation · comparison signs
+- New technique: classify the possible supports of shift differences directly from the zero and nonzero signs on their neighboring edges. Test compatibility of the supports for different projections by commuting the two shifts.
+- [written proof, audit passed] reports/kk210.md and reports/kk210-audit.md settle all divisors of 210 above one positively, including ties. scripts/twin.py checks paired layers. Supersedes the previous open status for 210.

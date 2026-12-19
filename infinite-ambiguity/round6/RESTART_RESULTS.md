@@ -53,3 +53,9 @@ The argument varies the placement of two short comparisons. A prime whose variat
 3. [Paired chords](reports/paired-chords.md) excludes strict sign alternation directly, so step 2 is an independent intermediate restriction and is unnecessary for this last implication. Failure of the two neighboring pairings would force two distinct prime differences to be invariant under each other's shifts. This gives enough freedom to choose three disjoint noncrossing odd-prime witnesses and two untouched adjacent pairs excluding the half-turn. The [case enumerator](scripts/paired_chords.py) checks all 3,150 configurations.
 
 There is also a restriction when adjacent entries of h coincide. Take the signs of the differences of the **entire tuples**, consulting later rows as needed. For a failure, that sign list must be invariant under the half-turn or under at least two distinct odd-prime directions. The unrestricted product lemma above remains open.
+
+## The 210-marker case is closed
+
+[Proof](reports/kk210.md) · [Independent audit](reports/kk210-audit.md) · [Paired layers checker](scripts/twin.py)
+
+The full tuple signs, including ties, give a context-free slice for every divisor of 210 above one. The key in the half-turn case is that a nonzero coefficient in every projection obstruction forces a single exceptional sign site. This supersedes the earlier restrictions on failures. The general product lemma remains open.
