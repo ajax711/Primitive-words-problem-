@@ -923,3 +923,10 @@ Theorem N1.
 - [written proof] reports/median.md constrains every parse of three repeated length-m cores with nearly equal unary gaps of range R in a common grammar-dependent residue class. At the median of any three core marks, two different cuts are within O(m+R) of the cores, on opposite kinds of flank.
 - [written proof] A confined arm forces the third cut near a rational fraction from a fixed finite set. Otherwise an arm has equal-weight large pumps and unequal neighboring gaps. Explicit CF products attain both possibilities and show that the R term is needed.
 - [assessment] Unlike a chosen center, the median is mandatory. The allowed positions are still feasible on the three-marker slice. A contradiction would have to use additional constraints on the same parse or on related parses.
+
+## Continuation · tied KK flags
+- New evidence for descent after a constant row: vary the two equal-length windows in a prime block. A lower-scale direction erased by all allowed coefficients for one placement cannot block a different enlargement around the same anchors.
+- [written proof] reports/tied-windows.md eliminates two-window obstructions when there are more placements than other prime directions. One overlapping residue allows additional placements while the actual comparisons stay in separate blocks.
+- [written proof] At 210 under the proper-divisor hypothesis, a failing flag whose first nonconstant row h has no adjacent ties must have h of period 30 with all primitive order-30 Fourier coefficients zero. Neighboring difference signs have period dividing six. If signs have least period six, h has period six.
+- [computational] scripts/tied_kernels.py checked 12 pairs of cyclic blocking kernels and 15 intersections with block constants by exact modular rank. The proof does not depend on the script.
+- [assessment] Adjacent ties and residual periodic h with symmetry broken in later rows remain open. No non-CF slice follows.
