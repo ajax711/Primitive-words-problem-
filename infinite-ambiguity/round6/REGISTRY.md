@@ -945,3 +945,7 @@ Theorem N1.
 ## Continuation · comparison signs
 - New technique: classify the possible supports of shift differences directly from the zero and nonzero signs on their neighboring edges. Test compatibility of the supports for different projections by commuting the two shifts.
 - [written proof, audit passed] reports/kk210.md and reports/kk210-audit.md settle all divisors of 210 above one positively, including ties. scripts/twin.py checks paired layers. Supersedes the previous open status for 210.
+
+## Continuation · arbitrary prime sizes
+- [written proof, audit passed in reports/kk-four-audit.md] reports/kk-four.md extends the 210 theorem to all fixed counts with at most four distinct prime factors. A short chord meets at most two diameters, while parity classes in the neighboring layer force at least three. Positive block projections remove prime powers.
+- [limit] At five factors, a single visible prime may leave four hidden directions. The three-chord construction gives no fourth witness. Neither the regular slices nor their infinite union supply the required grammar for Q.

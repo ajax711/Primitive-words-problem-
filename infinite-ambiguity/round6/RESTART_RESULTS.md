@@ -59,3 +59,7 @@ There is also a restriction when adjacent entries of h coincide. Take the signs 
 [Proof](reports/kk210.md) · [Independent audit](reports/kk210-audit.md) · [Paired layers checker](scripts/twin.py)
 
 The full tuple signs, including ties, give a context-free slice for every divisor of 210 above one. The key in the half-turn case is that a nonzero coefficient in every projection obstruction forces a single exceptional sign site. This supersedes the earlier restrictions on failures. The general product lemma remains open.
+
+## Four distinct prime factors
+
+The [general proof](reports/kk-four.md) passed [independent audit](reports/kk-four-audit.md). It extends the result to every fixed positive n with at most four distinct prime factors, including repeated powers of those primes. A counterexample using Q ∩ (ab*)ⁿ would therefore need n ≥ 2310. This lower bound does not imply a counterexample exists. The exact remaining lemma and witnesses above still apply.
