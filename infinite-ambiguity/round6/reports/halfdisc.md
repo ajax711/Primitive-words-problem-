@@ -33,6 +33,24 @@ verified empty clause 666137 after 412973 additions
 
 [Checker](../scripts/rup.cpp) negates each proposed clause and follows positive unit-propagation hints from earlier clauses to a contradiction. It ignores deletions because earlier clauses remain consequences, disallows negative hints, and requires a verified empty clause. Both traces passed. This checks the SAT inference, leaving the translation and checker implementation subject to ordinary code review. No Lean verification is claimed.
 
-[computational] Also UNSAT at 330 in the binary interval solver (100,483 conflicts, no separate trace checked here).
+[computational] Also UNSAT at 330 in the binary interval solver (100,483 conflicts).
 
-[computational] Binary interval search at 420 returned UNSAT (413,048 conflicts, no separate trace checked).
+[computational] Binary interval search at 420 returned UNSAT (413,048 conflicts).
+
+## Additional binary replay [computational]
+
+On December 19 the checker successfully replayed the two larger binary traces from the previous session. Regenerating each DIMACS file from the committed generator gave the same hash as the file supplied to the checker. Run `bash scripts/replay.sh binary 330` or `bash scripts/replay.sh binary 420`. Allow several GiB for the latter. As above, each block lists the DIMACS hash first and the text LRAT hash second.
+
+```
+330 binary
+a36aead6761df469b566fa5206e59ddb46bc3da88d55604b1bca30dd72c87c22
+1330add536c057e1773b791077c1cf1ed0d9c8e189f3058ab80436e71e84c26b
+verified empty clause 1266077 after 573236 additions
+
+420 binary
+8282eada73580d4149a79dc4d592884645783b6018423cb47c43934232e628a8
+132c9346d27fb103b529b1d19c500afea26ea232e482c5acde60de3bd97e1273
+verified empty clause 3232694 after 2287898 additions
+```
+
+No completed unrestricted-alphabet result was recovered at 330 or 420. The binary certificates alone do not establish those cases.

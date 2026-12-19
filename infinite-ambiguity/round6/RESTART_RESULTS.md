@@ -1,0 +1,32 @@
+# Round 6 restart, December 18–19, 2026
+
+**The context-freeness of Q remains open.** This run proved the arbitrary-language product conjecture from the previous campaign and found a separation when a product must center its cut near a square mismatch. Neither result decides whether arbitrary cuts with context-free factors suffice.
+
+## Strongest result [audited report]
+
+Let Q consist of the nonempty binary strings that are not powers uᵉ with u nonempty and e ≥ 2. A balanced cut of a length-n circular word is a reading XY with n/3 < |X| ≤ 2n/3. For n ≥ 2, **finitely many pairs of arbitrary languages Lᵢ,Mᵢ suffice** so that
+
+* every word in every Lᵢ Mᵢ is primitive, even when the two factors come from different source lengths,
+* every primitive word has a balanced cut with X in Lᵢ and Y in Mᵢ for some i.
+
+This proves R6 of [crossing.md §2](../claude_round4-5_2026-11-18/reports/crossing.md). The [full proof](reports/products.md) and [independent audit](reports/products-audit.md) are part of this report. The letters a,b can be added separately. The empty string and longer unary words are excluded.
+
+The key is to move the two cut boundaries in opposite directions, leaving antipodal mismatches at the two centers. These mismatches exclude even exponents. For an odd power with root length d, if the longer piece has length at least 2d, it determines d by Fine–Wilf. It predicts at most two short partners, or the two pieces must have matching periodic extensions. Otherwise the only possible exponent is three, and the lengths are comparable. The proof compares aligned windows at two fractional positions in this case. As the cuts move, either there are many distinct windows to color or the windows have short periods and their phase words can be colored instead. Counting independent color constraints across cuts gives a failure probability below 2⁻³ⁿ for each sufficiently long word. Summation gives one finite coloring for every length. The proof treats the shorter exceptions by singleton products.
+
+[Written proof](reports/effective-products.md) gives a separate, unaudited strengthening. The same covering goal can be achieved with deterministic linear-space tests on each piece. This still leaves a gap to pushdown recognition.
+
+## Exact remaining lemma [conjecture]
+
+For **every** finite family of pairs of context-free binary languages Lᵢ,Mᵢ satisfying Lᵢ Mᵢ ⊆ Q for all i, there is some w in Q of length n ≥ 2 for which no rotation XY with n/3 < |X| ≤ 2n/3 has X in Lᵢ and Y in Mᵢ for a common i.
+
+This lemma is **equivalent** to Q not being context-free. If a family refutes the lemma, the cyclic closure of its finite union of products, with the two letters added, is Q and is context-free. Conversely a grammar for Q in Chomsky normal form supplies a pair for each nonterminal A. The first language consists of its yields and the second of zx for contexts xAz derived from the start. The latter is context-free by reversing the path of productions to A as in [crossing.md §1](../claude_round4-5_2026-11-18/reports/crossing.md). Substitution and rotation give soundness. Descending to a larger child while the current yield exceeds 2n/3 finds a balanced node. This proves the equivalence without any bound on ambiguity.
+
+## Witnesses and limits
+
+* [All mismatch centers](reports/only-center.md). On a circle of length 4d put b at −d,0,d and a elsewhere. The only antipodal mismatches are 0 and 2d. For any proposed finite CF product family and arbitrarily large suitable d, **all** balanced cuts near either mismatch fail, even within a fixed positive fraction of the length depending on the family. Presburger stability would otherwise admit a rotated cube. A cut at d can succeed. This last fact is the reason the example does not prove the remaining lemma.
+* [Phase labels](reports/center.md). Rotations of aᴺb rule out a Boolean combination of finitely many CF tests for the particular phase coloring. [Local tests](reports/altcolors.md) need combined square and cube radii at least n/18−O(1).
+* [CL5](reports/tail-graph.md). Finitely many arbitrary color classes D suffice to cover all 1y0y by the power-free products (1D)(0D). [Group tests](reports/group-tests.md) fail to separate some such word from its odd power. Neither result handles all CF classes.
+* [Bounded slices](reports/zeros.md). At a least failing squarefree length, a flag witnessing failure must begin, after zero rows, with a positive constant row. [Independent witnesses](reports/independent.md) and [block descent](reports/descent.md) explain the reduction. Exact comparisons in the tied case can erase a prime direction.
+* [Noncrossing witnesses](reports/rainbow.md). The 30-position list in that report forces shared endpoints. [Interval search and proof replay](reports/halfdisc.md) check the less restrictive rule at specific lengths. These checks do not imply a grammar uniform in length.
+
+The [registry](REGISTRY.md) records the approach families, earlier merged results and where each route stopped. The restart begins at “Restart 2026-12-18”. The computational certificates are reproducible locally. Large generated traces are excluded from Git.

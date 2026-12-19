@@ -912,3 +912,8 @@ Theorem N1.
 - [written proof] reports/shiftcenters.md enlarges forbidden radius to linear. reports/only-center.md forces this at **every** antipodal mismatch on T and, under coding for Q, permits regular nonsquare fallback languages.
 - [written proof] reports/altcolors.md gives an n/18−O(1) lower bound for combined square/cube window radii even with arbitrary designated positions and movable cuts.
 - [assessment] No balance argument forces a parse interval near these centers. A centroid split may have a singleton third component. The tail graph still permits each fixed prime exponent to be tested separately.
+
+## December 19 · continuation and proof replay
+- [computational] reports/halfdisc.md now records successful binary LRAT replay at 330 and 420 (573,236 and 2,287,898 additions). The regenerated CNFs match both input hashes. No unrestricted-alphabet conclusion at these lengths.
+- [audited report] reports/products.md proves R4 Conjecture R6. [written proof] reports/only-center.md prevents a direct CF conversion preserving the mismatch-center guarantee. Neither forces the location of an arbitrary grammar's balanced node.
+- [assessment] RESTART_RESULTS.md collects proofs and examples and states one remaining lemma equivalent to Q not being CF. No §1D resolution claimed.
