@@ -955,3 +955,7 @@ Theorem N1.
 - [checks] scripts/grid2310.cpp, scripts/six_support.py and scripts/odd_triples.py. The first grid alone misses 40710 starts in the (5,3) case. The second grid resolves them.
 - [written proof, audit passed] reports/kk-five-odd.md and reports/kk-five-odd-audit.md cover arbitrary odd counts with five distinct primes. Only strict alternation survives the reduction for even counts with five primes.
 - [written proof, unaudited] reports/large-blockers.md eliminates alternation when both pairing blockers are at least seven. The remaining grid condition is sufficient only.
+
+## Continuation · all five primes
+- [written proof with finite cases, audit passed] reports/kk-five.md and reports/kk-five-audit.md close the five-prime case. The audit includes large-blockers.md. Fix two nonzero grids first, then replace just six fractional parts by their ranks. scripts/five_orders.cpp covers 5500 cases independent of the two remaining prime sizes.
+- [limit] For six primes the alternating case leaves three additional grids after the two pairing blockers. The present two-grid proof does not settle it. Neither fixed counts nor the product theorem with arbitrary factors give a grammar for unrestricted Q.

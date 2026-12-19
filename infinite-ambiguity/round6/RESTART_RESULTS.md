@@ -75,3 +75,9 @@ The result includes every fixed positive marker count using only prime factors f
 [Extension](reports/kk-five-odd.md) · [Independent audit](reports/kk-five-odd-audit.md)
 
 All odd counts with at most five distinct prime factors are covered. For five factors the remaining case has strict alternation, so only even counts can fail. A [separate unaudited bound](reports/large-blockers.md) further requires a pairing blocker of order three or five. These conclusions concern fixed marker counts. The equivalent product lemma above is still open.
+
+## All counts with at most five distinct prime factors
+
+[Five-prime theorem](reports/kk-five.md) · [Independent audit](reports/kk-five-audit.md) · [Order checker](scripts/five_orders.cpp)
+
+Every fixed positive n with at most five distinct prime divisors gives a context-free language Q ∩ (ab*)ⁿ. This settles the remaining alternating cases above. The smallest possible exceptional count is now 30030. The argument compresses the order of the endpoints on two fixed grids, covering unbounded prime sizes in 5500 finite cases plus direct estimates. It leaves the unrestricted problem and the equivalent product lemma open.
