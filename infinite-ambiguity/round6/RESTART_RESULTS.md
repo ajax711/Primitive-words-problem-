@@ -63,3 +63,9 @@ The full tuple signs, including ties, give a context-free slice for every diviso
 ## Four distinct prime factors
 
 The [general proof](reports/kk-four.md) passed [independent audit](reports/kk-four-audit.md). It extends the result to every fixed positive n with at most four distinct prime factors, including repeated powers of those primes. A counterexample using Q ∩ (ab*)ⁿ would therefore need n ≥ 2310. This lower bound does not imply a counterexample exists. The exact remaining lemma and witnesses above still apply.
+
+## The 2310-marker case is closed
+
+[Proof](reports/kk2310.md) · [Independent audit](reports/kk2310-audit.md)
+
+The result includes every fixed positive marker count using only prime factors from {2,3,5,7,11}. The first possible exception is now at least 2730. A new argument propagates equality along connected bipartite graphs twice, avoiding a search over gap lengths.

@@ -949,3 +949,7 @@ Theorem N1.
 ## Continuation · arbitrary prime sizes
 - [written proof, audit passed in reports/kk-four-audit.md] reports/kk-four.md extends the 210 theorem to all fixed counts with at most four distinct prime factors. A short chord meets at most two diameters, while parity classes in the neighboring layer force at least three. Positive block projections remove prime powers.
 - [limit] At five factors, a single visible prime may leave four hidden directions. The three-chord construction gives no fourth witness. Neither the regular slices nor their infinite union supply the required grammar for Q.
+
+## Continuation · 2310
+- [written proof with finite cases, audit passed] reports/kk2310.md and reports/kk2310-audit.md cover every fixed count with radical dividing 2310. Two commuting differences turn mismatch arrays into sums of a row and a column. Connectivity on two successive grids forces a period if no compatible witnesses exist.
+- [checks] scripts/grid2310.cpp, scripts/six_support.py and scripts/odd_triples.py. The first grid alone misses 40710 starts in the (5,3) case. The second grid resolves them.
