@@ -964,3 +964,7 @@ Theorem N1.
 - [written proof with finite cases, audit passed] reports/kk-six-odd.md and reports/kk-six-odd-audit.md. A covering pair of sites is unique unless a direction varies on just one line. Pairwise intersecting supports then force such a line, allowing a projection at a smaller divisor.
 - [checks] scripts/five_orders.cpp now checks two additional rows (6875 cases) for translating orders 11 and 3 or 5. The odd result alone leaves 30030 possible.
 - [written proof, unaudited] reports/kk-six-even.md reduces even six-factor failures to sign period 2, two visible primes except period 6, or three visible primes including 2. scripts/six_layers.py handles twelve assignments via vanishing triple differences and separate layers.
+
+## General construction · odd counts
+- [written proof] reports/odd-hierarchy.md and reports/odd-hierarchy-audit.md cover every fixed positive odd count with no limit on distinct prime factors. The reviewer saved a passing report before its session ended with a usage limit.
+- At each scale record the period of the vector of signs one block apart. Place disjoint witnesses backwards through these scales. The resulting at most 2ω(n) comparisons work for arbitrary total orders. The phase count is tight at a remaining half-turn.
