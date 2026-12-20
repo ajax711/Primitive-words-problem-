@@ -977,3 +977,8 @@ Theorem N1.
 ## All fixed marker counts
 - [written proof, audit passed] reports/all-counts.md and reports/all-counts-audit.md prove Q ∩ (ab*)ⁿ context-free for every fixed positive n. One signed box sum handles the half-turn together with arbitrarily many directions. At six blocks, alternating block signs absorb CRT carries.
 - [implication] No fixed marker count can furnish a non-CF slice. reports/support-density.md extends the uniform obstruction to the full construction. A grammar with dense dependencies remains possible.
+
+## Unrestricted parses · uniform paired pumping
+- [written proof] reports/uniform-pairs.md. For every CNF grammar inside Q and every parse on long congruent, comparable gaps, a linear number of disjoint gap pairs each admit a linear number of independent bounded two-sided loops. The density is independent of the gap length. Pumping compressed contexts at matching cut colors keeps each new gap adjustable despite the two seams.
+- [extension] A fixed marker word U may separate the gaps. The modulus and finite list of increments are independent of U. The density and thresholds may depend on U.
+- [limit] A single unambiguous grammar with adjacent equal pairs except the first covers the even one-defect examples and admits large grids. Many coordinated changes alone do not contradict primitivity.

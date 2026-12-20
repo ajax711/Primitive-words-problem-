@@ -2,6 +2,10 @@
 
 **The context-freeness of Q remains open.** This run proved the arbitrary-language product conjecture from the previous campaign and found a separation when a product must center its cut near a square mismatch. Neither result decides whether arbitrary cuts with context-free factors suffice.
 
+## What unrestricted parses must contain
+
+[Uniform paired pumping](reports/uniform-pairs.md) is a written proof without independent audit. It applies to every parse of every CNF grammar whose language is contained in Q. On sufficiently many long, congruent gaps of comparable size, a positive fraction of the gaps participate in disjoint pairs allowing independent changes by a common bounded ratio. The density bound is uniform in the gap length. No sparse annotations or bound on ambiguity is assumed. The last section gives an unambiguous grammar demonstrating why the one-defect examples alone cannot finish the proof. The exact unrestricted product lemma below remains open.
+
 ## All fixed marker counts are covered
 
 [Proof](reports/all-counts.md) · [Independent audit](reports/all-counts-audit.md) · [Uniform support obstruction](reports/support-density.md)
