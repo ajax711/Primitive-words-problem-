@@ -95,3 +95,5 @@ All odd positive marker counts with at most six distinct prime factors are cover
 [Proof](reports/odd-hierarchy.md) · [Written audit](reports/odd-hierarchy-audit.md)
 
 All odd positive marker counts are covered by one construction. It works directly with disjoint comparisons of gap lengths. The bound on the number of odd prime factors is removed. The finite control still depends on the marker count.
+
+[Even hierarchy](reports/even-hierarchy.md) is a separate partial argument without independent audit. It covers arbitrarily many prime factors and confines possible failures of this comparison method to specified endings of the scale sequence. The first sign period being even suffices for squarefree counts with at least four prime factors. The exact unrestricted product lemma above is unchanged.
