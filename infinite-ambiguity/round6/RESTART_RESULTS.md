@@ -97,3 +97,7 @@ All odd positive marker counts with at most six distinct prime factors are cover
 All odd positive marker counts are covered by one construction. It works directly with disjoint comparisons of gap lengths. The bound on the number of odd prime factors is removed. The finite control still depends on the marker count.
 
 [Even hierarchy](reports/even-hierarchy.md) is a separate partial argument without independent audit. It covers arbitrarily many prime factors and confines possible failures of this comparison method to specified endings of the scale sequence. The first sign period being even suffices for squarefree counts with at least four prime factors. The exact unrestricted product lemma above is unchanged.
+
+## Why the comparison method does not directly give a uniform PDA
+
+[Support density](reports/support-density.md) proves that a context-free language marking the positions that suffice on their own to force primitivity must mark a linear fraction on every sufficiently long accepted decoration. This contradicts the logarithmic endpoint bound of the odd construction. The report also gives a necessary condition on independent substitutions in every CFG parse. The unrestricted product lemma remains open.

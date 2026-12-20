@@ -969,3 +969,7 @@ Theorem N1.
 - [written proof] reports/odd-hierarchy.md and reports/odd-hierarchy-audit.md cover every fixed positive odd count with no limit on distinct prime factors. The reviewer saved a passing report before its session ended with a usage limit.
 - At each scale record the period of the vector of signs one block apart. Place disjoint witnesses backwards through these scales. The resulting at most 2ω(n) comparisons work for arbitrary total orders. The phase count is tight at a remaining half-turn.
 - [written proof, partial, unaudited] reports/even-hierarchy.md transfers the same method to even counts, including every squarefree count with at least four prime factors when the first sign period is even. Remaining exceptions are specified by suffixes of the recorded periods.
+
+## Uniform verification
+- [written proof] reports/support-density.md. Every CFL exposing sound supports must expose linearly many positions on every sufficiently long certificate. A horizontal Parikh period contradicts the CRT. Gives restrictions on every parse of every grammar contained in Q.
+- [gap] An arbitrary grammar can use dense dependencies and need not expose the sparse gap witnesses. Unbounded ambiguity gives no such sparsity.
