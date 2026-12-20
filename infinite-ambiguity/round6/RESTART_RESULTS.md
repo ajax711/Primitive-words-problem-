@@ -2,7 +2,13 @@
 
 **The context-freeness of Q remains open.** This run proved the arbitrary-language product conjecture from the previous campaign and found a separation when a product must center its cut near a square mismatch. Neither result decides whether arbitrary cuts with context-free factors suffice.
 
-## Strongest result [audited report]
+## All fixed marker counts are covered
+
+[Proof](reports/all-counts.md) · [Independent audit](reports/all-counts-audit.md) · [Uniform support obstruction](reports/support-density.md)
+
+For every fixed positive integer n, Q ∩ (ab*)ⁿ is context-free. The proof covers even counts, repeated prime factors and zero gaps. This supersedes all earlier numerical bounds below. A fixed marker count cannot witness non-context-freeness. The construction uses a sublinear number of gap positions. No single PDA can expose such a sound sparse support on arbitrarily long inputs. An arbitrary grammar need not expose sparse supports, and the exact unrestricted product lemma below remains open.
+
+## Arbitrary-language products [audited report]
 
 Let Q consist of the nonempty binary strings that are not powers uᵉ with u nonempty and e ≥ 2. A balanced cut of a length-n circular word is a reading XY with n/3 < |X| ≤ 2n/3. For n ≥ 2, **finitely many pairs of arbitrary languages Lᵢ,Mᵢ suffice** so that
 

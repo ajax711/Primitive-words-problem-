@@ -973,3 +973,7 @@ Theorem N1.
 ## Uniform verification
 - [written proof] reports/support-density.md. Every CFL exposing sound supports must expose linearly many positions on every sufficiently long certificate. A horizontal Parikh period contradicts the CRT. Gives restrictions on every parse of every grammar contained in Q.
 - [gap] An arbitrary grammar can use dense dependencies and need not expose the sparse gap witnesses. Unbounded ambiguity gives no such sparsity.
+
+## All fixed marker counts
+- [written proof, audit passed] reports/all-counts.md and reports/all-counts-audit.md prove Q ∩ (ab*)ⁿ context-free for every fixed positive n. One signed box sum handles the half-turn together with arbitrarily many directions. At six blocks, alternating block signs absorb CRT carries.
+- [implication] No fixed marker count can furnish a non-CF slice. reports/support-density.md extends the uniform obstruction to the full construction. A grammar with dense dependencies remains possible.

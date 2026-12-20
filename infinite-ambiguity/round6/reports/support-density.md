@@ -46,3 +46,9 @@ every parse has at least c_N n−C_N ordinary gaps containing **no** such large 
 ## What this leaves open
 
 An unrestricted recognizer may depend on all positions, even on an input admitting a sparse certificate. A parse with no independently replaceable blocks satisfies the bound automatically. Nothing here proves that a CFG for Q must expose sublinear support. In particular unbounded ambiguity alone does not provide low-support parses. This is a barrier to a uniform implementation of the comparison scheme with its tested positions identifiable, not a proof of non-context-freeness.
+
+## Application to the all-count construction
+
+The [general fixed-count proof](all-counts.md) still has sublinear support. With k=ω(n), ordinary comparisons cost at most 4k positions in total. The terminal box replacement adds at most 3·2^k+4k, and the six-block signed-sum alternative reads only 6·2^{k−2} positions. Thus O(2^k+k) positions suffice uniformly. This is o(n): for large k use n≥(k+1)!, and for bounded k the numerator stays bounded.
+
+If a single PDA implementation identifies the tested gaps by its transitions, an output bit marking those gaps can be exposed on the input. Guess the bit at each marker in advance and verify it against the transition trace before the next marker or end of input. The language of marked accepting runs projected to decorated words is context-free. The density lemma therefore rules out such an implementation even with nondeterministic guesses, even if only one sparse accepting branch is required for each of infinitely many counts. This inference requires the selected positions to be identifiable with finite control and to suffice for soundness independently of changes elsewhere. It is not a lower bound against all PDAs for Q.
