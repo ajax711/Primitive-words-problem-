@@ -982,3 +982,8 @@ Theorem N1.
 - [written proof] reports/uniform-pairs.md. For every CNF grammar inside Q and every parse on long congruent, comparable gaps, a linear number of disjoint gap pairs each admit a linear number of independent bounded two-sided loops. The density is independent of the gap length. Pumping compressed contexts at matching cut colors keeps each new gap adjustable despite the two seams.
 - [extension] A fixed marker word U may separate the gaps. The modulus and finite list of increments are independent of U. The density and thresholds may depend on U.
 - [limit] A single unambiguous grammar with adjacent equal pairs except the first covers the even one-defect examples and admits large grids. Many coordinated changes alone do not contradict primitivity.
+
+## Unrestricted parses · coded periods
+- [written proofs conditional on uniform paired pumping] reports/simultaneous-loops.md lifts loops through inverse codes. reports/common-code.md forces a positive density of sites for every coded target on one fixed coded family, including self-targets.
+- [written proof] reports/nested-alignment.md forces actual shorter-period paths and self-insertions at the same sites, with arbitrarily prescribed finite observations and local agreement at both cuts. Density depends on depth.
+- [limit] reports/phase-escape.md gives a regular choice of flanks preserving primitivity for arbitrary insertion lists even with prescribed local agreement. scripts/check_phase_escape.py passed 306,730 configurations. Exact alignment remains open.

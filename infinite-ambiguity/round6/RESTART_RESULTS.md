@@ -1,10 +1,14 @@
-# Round 6 restart, December 18–19, 2026
+# Round 6 restart, December 18–22, 2026
 
 **The context-freeness of Q remains open.** This run proved the arbitrary-language product conjecture from the previous campaign and found a separation when a product must center its cut near a square mismatch. Neither result decides whether arbitrary cuts with context-free factors suffice.
 
 ## What unrestricted parses must contain
 
 [Uniform paired pumping](reports/uniform-pairs.md) is a written proof without independent audit. It applies to every parse of every CNF grammar whose language is contained in Q. On sufficiently many long, congruent gaps of comparable size, a positive fraction of the gaps participate in disjoint pairs allowing independent changes by a common bounded ratio. The density bound is uniform in the gap length. No sparse annotations or bound on ambiguity is assumed. The last section gives an unambiguous grammar demonstrating why the one-defect examples alone cannot finish the proof. The exact unrestricted product lemma below remains open.
+
+[Simultaneous loops](reports/simultaneous-loops.md) and [one common code](reports/common-code.md) force linear numbers of sites admitting loops with the input word itself as period, up to rotation, on a coded family. [Nested alignment](reports/nested-alignment.md) puts those sites on actual shorter-period paths and forces agreement at both cuts to any prescribed finite radius while preserving prescribed finite observations. These are written proofs conditional on uniform paired pumping, without independent audit.
+
+[Offset construction](reports/phase-escape.md) shows why even local agreement to a prescribed radius can leave every insertion primitive. The unresolved step is exact alignment or another way to exploit the actual paths.
 
 ## All fixed marker counts are covered
 
