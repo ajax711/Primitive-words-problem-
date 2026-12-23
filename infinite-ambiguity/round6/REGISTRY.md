@@ -1010,3 +1010,8 @@ Theorem N1.
 - [written proof] reports/diameter-splice.md. Widely separated gap sizes force a direct comparison at the largest supported phase. The imbalance at an internal variable recovers the normal up to sign. Splicing at any unequal-growth variable bounds normals per diameter by a grammar constant.
 - [consequence] One input requires linearly many different diameters across parses or linearly many normals confined to equal growth on the diameter.
 - [limit] Fixed power-of-two counts admit n−1 normals at one common cut by separating complete from partial prefix sums. scripts/check_diameter_splice.py checks 17,532 configurations and an odd-power failure.
+
+## Unrestricted parses · uniform coverage of separated near-squares
+- [written proof] reports/two-anchors.md. Charge each of two gaps for all b's in its following arc, then spend residual lengths on a synchronized block comparison. Only the two chosen gaps can be globally maximal. One sound CFL covers the widely separated near-square test for every count and realizes n independent normals at one equal-growth variable.
+- [extension] Pairing by absolute differences covers comparable gaps with a single dominant deviation at every even half-count. The two cyclic pairings jointly detect every nonzero mismatch after signs stabilize.
+- [computational] scripts/check_two_anchors.py checks 212,993 cuts, 140 defects, 70 offsets and 7,368 comparable-gap perturbations. Distributed variation remains outside the proof.

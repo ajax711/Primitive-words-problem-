@@ -20,6 +20,8 @@
 
 [Diameter splicing](reports/diameter-splice.md) forces a direct comparison between opposite gaps on widely separated near-square inputs. Splicing at a variable with unequal growth bounds the number of oriented inequalities per opposite pair by a grammar constant. One input must exhibit either linearly many opposite pairs across parses or linearly many inequalities requiring equal growth there. A prefix-sum example explains the second case for power-of-two marker counts. Written proof without independent audit.
 
+[Two long gaps](reports/two-anchors.md) shows that the equal-growth alternative is attainable uniformly. A single sound CFL covers every primitive word in the widely separated near-square family for all marker counts at sufficiently large scale. At one variable the grammar realizes n independent normals. Comparing absolute differences also covers comparable gaps with a dominant deviation at even half-counts. The construction misses general primitive lists. Written proof without independent audit.
+
 ## All fixed marker counts are covered
 
 [Proof](reports/all-counts.md) · [Independent audit](reports/all-counts-audit.md) · [Uniform support obstruction](reports/support-density.md)
