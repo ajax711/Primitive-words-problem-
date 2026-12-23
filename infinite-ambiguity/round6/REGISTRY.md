@@ -1072,3 +1072,7 @@ Theorem N1.
 ## Digit cover
 - [written proof] reports/digit-cover.md. Two layouts and two radices detect arbitrary bounded data discrepancies in the four-start family without common divisibility. Exponentially many comparisons coexist even on a unit defect.
 - [limit] Flag and tail conditions remain. scripts/check_digit_cover.py tests 245,636 signed representations and 242 discrepancy vectors.
+
+## Balanced digit cover
+- [written proof] reports/balanced-digit-cover.md. An equal-data fixed point removes the decreasing-tail hypothesis for four-start segments with 4m+2 blocks. Varying the last division shift and two layouts detects all data discrepancies near equality.
+- [limit] Neighborhood size may shrink with m. scripts/check_balanced_digit_cover.py checks 1,512 weight lists and twelve ranks.
