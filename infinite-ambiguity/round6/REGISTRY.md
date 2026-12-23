@@ -1044,3 +1044,7 @@ Theorem N1.
 ## Joint rank near squarefree powers
 - [written proof] reports/joint-rank.md. Finite differences of a union of affine sections force a single input whose parse adjustment spaces intersect exactly in the repeated-frame space. An Euler trail keeps large cycle availability intrinsic. Each phase gets a spanning tree of odd paths with distinct component assignments.
 - [limit] No way yet to mix adjustments across these parses. scripts/check_joint_rank.py checks 524 subset sums and 150,331 matchings.
+
+## Central rigidity
+- [written proof] reports/central-rigidity.md. Removing one closed arc of at most half the marker circle preserves the projected large-column span modulo equal halves. Nearby congruent cuts at a common central rule allow actual splicing and force the same normal line.
+- [limit] Widely separated offsets are still possible. scripts/check_central_rigidity.py checked 283 deletions and found 44 failures one step past the bound.
