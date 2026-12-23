@@ -1015,3 +1015,8 @@ Theorem N1.
 - [written proof] reports/two-anchors.md. Charge each of two gaps for all b's in its following arc, then spend residual lengths on a synchronized block comparison. Only the two chosen gaps can be globally maximal. One sound CFL covers the widely separated near-square test for every count and realizes n independent normals at one equal-growth variable.
 - [extension] Pairing by absolute differences covers comparable gaps with a single dominant deviation at every even half-count. The two cyclic pairings jointly detect every nonzero mismatch after signs stabilize.
 - [computational] scripts/check_two_anchors.py checks 212,993 cuts, 140 defects, 70 offsets and 7,368 comparable-gap perturbations. Distributed variation remains outside the proof.
+
+## Unrestricted parses · distributed gap lengths
+- [written proof] reports/distributed-gaps.md. Finite labels certify simultaneous local adjustments by bounded signed solutions. Reducing copied long-column multipliers modulo D controls a stationary gap when pumping. Hence linearly many positions require long contributions or cannot be adjusted locally.
+- [consequence] Comparable generic phases force a long matching or disjoint paths of prescribed length. Repeated separated scales force a long matching alone on dense growing gaps. Constants depend on the prescribed distance.
+- [limit] No attachment to the antipodal defect is established. scripts/check_distributed_gaps.py verifies 66,304 cases of the bounded-depth projection obstruction, not the grammar theorem.

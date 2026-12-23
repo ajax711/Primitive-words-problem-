@@ -22,6 +22,8 @@
 
 [Two long gaps](reports/two-anchors.md) shows that the equal-growth alternative is attainable uniformly. A single sound CFL covers every primitive word in the widely separated near-square family for all marker counts at sufficiently large scale. At one variable the grammar realizes n independent normals. Comparing absolute differences also covers comparable gaps with a dominant deviation at even half-counts. The construction misses general primitive lists. Written proof without independent audit.
 
+[Distributed gap lengths](reports/distributed-gaps.md) forces, on comparable gaps, a linear matching of long links or linearly many disjoint paths of prescribed length. Repeating a fixed sequence of separated scales forces the long matching alone. The same near-squares escape every prescribed finite depth of the weighted pairing and two-anchor tests. The matching constant depends on distance. It remains unknown how the long links interact with the antipodal defect. Written proof without independent audit.
+
 ## All fixed marker counts are covered
 
 [Proof](reports/all-counts.md) · [Independent audit](reports/all-counts-audit.md) · [Uniform support obstruction](reports/support-density.md)
