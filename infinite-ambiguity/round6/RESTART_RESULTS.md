@@ -12,6 +12,8 @@
 
 [Gap graph diversity](reports/graph-diversity.md) gives an exponential lower bound across inputs, even with linear edge-edit tolerance and only two fixed gap lengths. Each graph records which gaps admit independent increases and which pairs admit joint increases. A single unambiguous grammar inside Q attains exponential diversity on a restricted family. This written proof has not been independently audited.
 
+[Repeated copies](reports/repeated-graphs.md) extends the graph bound to arbitrarily many rotated copies of a single random period inside a grammar loop. At most 3m−4 noncrossing edges can join equal phases among m≥2 copies, sharp for period length at least m. A positive fraction of copies must escape any prescribed sufficiently small exponential collection of local dependency patterns. The same pattern may still recur throughout one word. Written proof without independent audit.
+
 ## All fixed marker counts are covered
 
 [Proof](reports/all-counts.md) · [Independent audit](reports/all-counts-audit.md) · [Uniform support obstruction](reports/support-density.md)

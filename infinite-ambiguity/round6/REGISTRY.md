@@ -991,3 +991,8 @@ Theorem N1.
 ## Unrestricted parses · diversity of gap dependencies
 - [written proof, uses uniform-pairs.md §1] reports/graph-diversity.md. Linear chain components give a graph of singleton and paired increments. On two fixed gap lengths under biased independent sampling, each linear-radius graph ball covers exponentially small mass. Hence even choosing one parse per primitive input requires exponentially many linearly separated graphs.
 - [limit] A unique tie among consecutive pairs with marker count divisible by four permits independent strict orientations elsewhere. A single unambiguous grammar inside Q thus attains exponential packing on a thin family. No ambiguity lower bound follows.
+
+## Unrestricted parses · repeated periods
+- [written proof] reports/repeated-graphs.md combines inverse coding and graph diversity. In m≥2 rotated copies, links carrying two equal-phase edges form a forest, giving a sharp 3m−4 edge bound for n≥m. scripts/check_repeated_graphs.py verifies small maxima.
+- [written proof] On typical periods a positive fraction of copies escape any prescribed collection of exp(cn) local profiles, even allowing linear row errors, arbitrary exponents and sparse extra positions. The concentration argument samples only one period.
+- [limit] Profiles can depend on the period and be reused. Diversity across periods does not yet obstruct a single grammar.
