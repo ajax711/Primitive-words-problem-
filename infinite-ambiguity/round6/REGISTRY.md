@@ -1020,3 +1020,8 @@ Theorem N1.
 - [written proof] reports/distributed-gaps.md. Finite labels certify simultaneous local adjustments by bounded signed solutions. Reducing copied long-column multipliers modulo D controls a stationary gap when pumping. Hence linearly many positions require long contributions or cannot be adjusted locally.
 - [consequence] Comparable generic phases force a long matching or disjoint paths of prescribed length. Repeated separated scales force a long matching alone on dense growing gaps. Constants depend on the prescribed distance.
 - [limit] No attachment to the antipodal defect is established. scripts/check_distributed_gaps.py verifies 66,304 cases of the bounded-depth projection obstruction, not the grammar theorem.
+
+## Unrestricted parses · links carrying the defect
+- [written proof] reports/phase-links.md. Pumping with scale-dependent divisibility and adjusting phases in increasing order forces a linear matching of equal-phase links. The density is independent of scale ratios.
+- [consequence] Peak-only active columns have rank 2r−1 on a suitable family. The defect-to-antipode path uses only peaks. A matching inside that component covers a positive fraction of its support. One input realizes r independent peak normals with a distinct peak assigned to each.
+- [limit] The support of an individual peak normal need not be large. The paths in different parses may intersect.

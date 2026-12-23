@@ -24,6 +24,8 @@
 
 [Distributed gap lengths](reports/distributed-gaps.md) forces, on comparable gaps, a linear matching of long links or linearly many disjoint paths of prescribed length. Repeating a fixed sequence of separated scales forces the long matching alone. The same near-squares escape every prescribed finite depth of the weighted pairing and two-anchor tests. The matching constant depends on distance. It remains unknown how the long links interact with the antipodal defect. Written proof without independent audit.
 
+[Links on the defect path](reports/phase-links.md) forces a path from a perturbed peak to its opposite using only other peaks. Every step has length divisible by a prescribed block size. The density of equal-phase links is uniform in the scale ratios. If Q is context-free, one input realizes independent inequalities assigning every first-half peak to such a path in a corresponding parse. The number of peaks in a single inequality's support is still uncontrolled. Written proof without independent audit.
+
 ## All fixed marker counts are covered
 
 [Proof](reports/all-counts.md) · [Independent audit](reports/all-counts-audit.md) · [Uniform support obstruction](reports/support-density.md)
