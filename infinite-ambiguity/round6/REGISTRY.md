@@ -1048,3 +1048,7 @@ Theorem N1.
 ## Central rigidity
 - [written proof] reports/central-rigidity.md. Removing one closed arc of at most half the marker circle preserves the projected large-column span modulo equal halves. Nearby congruent cuts at a common central rule allow actual splicing and force the same normal line.
 - [limit] Widely separated offsets are still possible. scripts/check_central_rigidity.py checked 283 deletions and found 44 failures one step past the bound.
+
+## Ordered cuts
+- [written proof] reports/ordered-cuts.md. Large offset differences can be repaired in topological order using independent one-sided pumps. With full treatment, acyclic precedence forces the same normal line and a bounded second-largest offset change.
+- [limit] Strict cyclic order or unavailable pumps remain. scripts/check_ordered_cuts.py checked 2,744 cases.

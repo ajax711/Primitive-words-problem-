@@ -4,6 +4,8 @@
 
 ## What unrestricted parses must contain
 
+[Ordered cuts](reports/ordered-cuts.md) extends the central splice to widely separated offsets with independent one-sided pumps. At fully flexible triangles different lines require all three offsets to move strictly together within a fixed witness residue class. Written proof without independent audit.
+
 [Central rigidity](reports/central-rigidity.md) gives a real splice constraint for near-squares. Any two branches of the central rule determine the normal. All parses with the same central rule and nearby congruent cuts have the same normal line. Written proof without independent audit. See [the handoff](NEGATIVE_HANDOFF.md) for what still prevents a contradiction.
 
 [Joint rank](reports/joint-rank.md) forces one word near an R-fold repetition on which the common space of large adjustments across selected parses is exactly the identical-frame space. A determinant assigns h spanning trees to distinct parse components. The finite-difference proof handles arbitrary ambiguity. Written proof without independent audit. It does not permit exchanging adjustments between trees.
