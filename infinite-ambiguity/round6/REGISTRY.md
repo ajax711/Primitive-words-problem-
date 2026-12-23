@@ -1064,3 +1064,7 @@ Theorem N1.
 ## Sector exchanges
 - [written proof] reports/sector-splice.md. Switch pieces at every edge of a peak-tree path to exchange one sector. One strict smaller-gap witness with bounded correction index localizes normal variation to its antipodal sector pair. Two such pairs bound the number of lines.
 - [limit] Index 2^r is possible for bounded columns. Equal flank entries or bounded integral coefficients on suitable paths suffice for uniform repair. scripts/check_sector_splice.py tests 63,704 sector selections.
+
+## Two-sector counterexample
+- [written proof] reports/two-sector-example.md. Two actual fixed CFLs inside Q defeat dropping the arithmetic hypothesis in sector-splice.md. Two strict pairs, yet 2^r lines varying independently across both pairs on one input in §6. The least index grows exponentially.
+- [limit] Coverage uses divisibility and a specific flag pattern. scripts/check_two_sector_example.py checks 4,096 simultaneous lines at r=12 and over one million square equations.
