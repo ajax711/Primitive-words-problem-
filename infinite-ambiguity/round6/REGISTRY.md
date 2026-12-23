@@ -1025,3 +1025,8 @@ Theorem N1.
 - [written proof] reports/phase-links.md. Pumping with scale-dependent divisibility and adjusting phases in increasing order forces a linear matching of equal-phase links. The density is independent of scale ratios.
 - [consequence] Peak-only active columns have rank 2r−1 on a suitable family. The defect-to-antipode path uses only peaks. A matching inside that component covers a positive fraction of its support. One input realizes r independent peak normals with a distinct peak assigned to each.
 - [limit] The support of an individual peak normal need not be large. The paths in different parses may intersect.
+
+## Unrestricted parses · simultaneous prime constraints
+- [written proof] reports/prime-controls.md. Clearing minors permits simultaneous separation for every prime. In one-defect inputs a supported peak matching is tight for all primes. A rank d family of t prime rows on union support s satisfies t≤d log₂ s.
+- [extension] §6 places the square path and odd-prime constraints on one parse. Odd-prime rows see different information from the alternating perturbation, and must charge selected columns tight for the square.
+- [limit] High rank permits linear support. scripts/check_prime_controls.py checks 19,683 three-direction systems and a five-prime example.

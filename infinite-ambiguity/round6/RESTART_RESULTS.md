@@ -26,6 +26,8 @@
 
 [Links on the defect path](reports/phase-links.md) forces a path from a perturbed peak to its opposite using only other peaks. Every step has length divisible by a prescribed block size. The density of equal-phase links is uniform in the scale ratios. If Q is context-free, one input realizes independent inequalities assigning every first-half peak to such a path in a corresponding parse. The number of peaks in a single inequality's support is still uncontrolled. Written proof without independent audit.
 
+[Simultaneous prime constraints](reports/prime-controls.md) gives a family of necessary inequalities on one parse. For t prime directions represented by rows of rank d with union support s, t≤d log₂ s. A second family places an antipodal path and independent odd-prime constraints on the same input, at different scales. This does not preclude high rank. Written proof without independent audit.
+
 ## All fixed marker counts are covered
 
 [Proof](reports/all-counts.md) · [Independent audit](reports/all-counts-audit.md) · [Uniform support obstruction](reports/support-density.md)
