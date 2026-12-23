@@ -1068,3 +1068,7 @@ Theorem N1.
 ## Two-sector counterexample
 - [written proof] reports/two-sector-example.md. Two actual fixed CFLs inside Q defeat dropping the arithmetic hypothesis in sector-splice.md. Two strict pairs, yet 2^r lines varying independently across both pairs on one input in §6. The least index grows exponentially.
 - [limit] Coverage uses divisibility and a specific flag pattern. scripts/check_two_sector_example.py checks 4,096 simultaneous lines at r=12 and over one million square equations.
+
+## Digit cover
+- [written proof] reports/digit-cover.md. Two layouts and two radices detect arbitrary bounded data discrepancies in the four-start family without common divisibility. Exponentially many comparisons coexist even on a unit defect.
+- [limit] Flag and tail conditions remain. scripts/check_digit_cover.py tests 245,636 signed representations and 242 discrepancy vectors.
