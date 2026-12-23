@@ -1040,3 +1040,7 @@ Theorem N1.
 - [written proof] reports/prime-packets.md. Separate perturbations give a right inverse for the prime rows, a triangular minor at t distinct growth scales and a matching in t distinct tight components in every parse.
 - [written proof] Any k cuts leave at least 2^{t−k}−1 powers preserving joint transition counts and label-conditioned prefix convex hulls for bounded deterministic machines reading both ways.
 - [limit] Arbitrary grammar subtrees can distinguish order beyond these observations. scripts/check_prime_packets.py checked four primes and 2,296 prefix interpolations.
+
+## Joint rank near squarefree powers
+- [written proof] reports/joint-rank.md. Finite differences of a union of affine sections force a single input whose parse adjustment spaces intersect exactly in the repeated-frame space. An Euler trail keeps large cycle availability intrinsic. Each phase gets a spanning tree of odd paths with distinct component assignments.
+- [limit] No way yet to mix adjustments across these parses. scripts/check_joint_rank.py checks 524 subset sums and 150,331 matchings.
