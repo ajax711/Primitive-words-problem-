@@ -1,4 +1,4 @@
-# Round 6 restart, December 18–22, 2026
+# Round 6 restart, December 18–23, 2026
 
 **The context-freeness of Q remains open.** This run proved the arbitrary-language product conjecture from the previous campaign and found a separation when a product must center its cut near a square mismatch. Neither result decides whether arbitrary cuts with context-free factors suffice.
 
@@ -9,6 +9,8 @@
 [Simultaneous loops](reports/simultaneous-loops.md) and [one common code](reports/common-code.md) force linear numbers of sites admitting loops with the input word itself as period, up to rotation, on a coded family. [Nested alignment](reports/nested-alignment.md) puts those sites on actual shorter-period paths and forces agreement at both cuts to any prescribed finite radius while preserving prescribed finite observations. These are written proofs conditional on uniform paired pumping, without independent audit.
 
 [Offset construction](reports/phase-escape.md) shows why even local agreement to a prescribed radius can leave every insertion primitive. The unresolved step is exact alignment or another way to exploit the actual paths.
+
+[Gap graph diversity](reports/graph-diversity.md) gives an exponential lower bound across inputs, even with linear edge-edit tolerance and only two fixed gap lengths. Each graph records which gaps admit independent increases and which pairs admit joint increases. A single unambiguous grammar inside Q attains exponential diversity on a restricted family. This written proof has not been independently audited.
 
 ## All fixed marker counts are covered
 

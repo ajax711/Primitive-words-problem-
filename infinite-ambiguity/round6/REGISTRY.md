@@ -987,3 +987,7 @@ Theorem N1.
 - [written proofs conditional on uniform paired pumping] reports/simultaneous-loops.md lifts loops through inverse codes. reports/common-code.md forces a positive density of sites for every coded target on one fixed coded family, including self-targets.
 - [written proof] reports/nested-alignment.md forces actual shorter-period paths and self-insertions at the same sites, with arbitrarily prescribed finite observations and local agreement at both cuts. Density depends on depth.
 - [limit] reports/phase-escape.md gives a regular choice of flanks preserving primitivity for arbitrary insertion lists even with prescribed local agreement. scripts/check_phase_escape.py passed 306,730 configurations. Exact alignment remains open.
+
+## Unrestricted parses · diversity of gap dependencies
+- [written proof, uses uniform-pairs.md §1] reports/graph-diversity.md. Linear chain components give a graph of singleton and paired increments. On two fixed gap lengths under biased independent sampling, each linear-radius graph ball covers exponentially small mass. Hence even choosing one parse per primitive input requires exponentially many linearly separated graphs.
+- [limit] A unique tie among consecutive pairs with marker count divisible by four permits independent strict orientations elsewhere. A single unambiguous grammar inside Q thus attains exponential packing on a thin family. No ambiguity lower bound follows.
