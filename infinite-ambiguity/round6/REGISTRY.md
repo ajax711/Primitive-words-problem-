@@ -1056,3 +1056,7 @@ Theorem N1.
 ## Cyclic transfer
 - [written proof] reports/cyclic-transfer.md. Separate single switches and dual inequalities around the triangle eliminate cyclic offset changes under an outside path condition. Six supported positions give a grammar-only bound per rule and triangle. Complementary mixtures handle shared strongly connected patterns.
 - [limit] Different larger patterns, missing signs and changing triangles remain. scripts/check_cyclic_transfer.py verifies seven six-position patterns and an eight-position obstruction to the path test.
+
+## Splicing across different central rules
+- [written proof] reports/three-peak-splice.md. A bounded record on peak chains forces equality of the whole normal by complementary exchanges. Three peaks bound the fully flexible case across all central descriptions. §9 handles any fixed k peaks with a strict peak-only addition, including diameters.
+- [limit] Strict additions can involve fillers and C(G,k) depends on k. scripts/check_three_peak_splice.py checks 14 patterns, 432 corrections and 8,038 trees.
