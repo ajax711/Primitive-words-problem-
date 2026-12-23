@@ -1052,3 +1052,7 @@ Theorem N1.
 ## Ordered cuts
 - [written proof] reports/ordered-cuts.md. Large offset differences can be repaired in topological order using independent one-sided pumps. With full treatment, acyclic precedence forces the same normal line and a bounded second-largest offset change.
 - [limit] Strict cyclic order or unavailable pumps remain. scripts/check_ordered_cuts.py checked 2,744 cases.
+
+## Cyclic transfer
+- [written proof] reports/cyclic-transfer.md. Separate single switches and dual inequalities around the triangle eliminate cyclic offset changes under an outside path condition. Six supported positions give a grammar-only bound per rule and triangle. Complementary mixtures handle shared strongly connected patterns.
+- [limit] Different larger patterns, missing signs and changing triangles remain. scripts/check_cyclic_transfer.py verifies seven six-position patterns and an eight-position obstruction to the path test.

@@ -4,6 +4,8 @@
 
 ## What unrestricted parses must contain
 
+[Cyclic transfer](reports/cyclic-transfer.md) now handles some strictly ordered offsets. Read it after ordered-cuts.md. For each single switch separate the mixed word from squares by a dual row. Outside directed paths force inequalities that telescope around the three switches. Complementary mixtures instead force tightness on shared directed cycles. The next target is different large patterns on the same triangle. Check whether switching between different patterns forces a common normal via the six mixed cones. The eight-position graph in §4 defeats the first path test alone. Missing unilateral pumps and changing central rules or marker cuts still matter. Run `python3 scripts/check_cyclic_transfer.py` for the graph cases. Written proof awaiting independent review.
+
 [Ordered cuts](reports/ordered-cuts.md) extends the central splice to widely separated offsets with independent one-sided pumps. At fully flexible triangles different lines require all three offsets to move strictly together within a fixed witness residue class. Written proof without independent audit.
 
 [Central rigidity](reports/central-rigidity.md) gives a real splice constraint for near-squares. Any two branches of the central rule determine the normal. All parses with the same central rule and nearby congruent cuts have the same normal line. Written proof without independent audit. See [the handoff](NEGATIVE_HANDOFF.md) for what still prevents a contradiction.
