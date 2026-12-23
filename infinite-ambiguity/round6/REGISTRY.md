@@ -1076,3 +1076,7 @@ Theorem N1.
 ## Balanced digit cover
 - [written proof] reports/balanced-digit-cover.md. An equal-data fixed point removes the decreasing-tail hypothesis for four-start segments with 4m+2 blocks. Varying the last division shift and two layouts detects all data discrepancies near equality.
 - [limit] Neighborhood size may shrink with m. scripts/check_balanced_digit_cover.py checks 1,512 weight lists and twelve ranks.
+
+## Periodic pumping with additive constraints
+- [written proof] reports/periodic-pump.md. Bounded rank loss and bounded accumulated ratios on the positive constant face cannot persist at arbitrarily many markers. Signed zero, finite tree tests, Dickson pumping and a common difference support yield a power at a different marker count.
+- [limit] The face may lose many dimensions or have high ratios. scripts/check_periodic_pump.py checks 27,234 orbit cases and 20,736 signed lifts.
