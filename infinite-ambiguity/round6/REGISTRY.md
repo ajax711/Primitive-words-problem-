@@ -996,3 +996,7 @@ Theorem N1.
 - [written proof] reports/repeated-graphs.md combines inverse coding and graph diversity. In m≥2 rotated copies, links carrying two equal-phase edges form a forest, giving a sharp 3m−4 edge bound for n≥m. scripts/check_repeated_graphs.py verifies small maxima.
 - [written proof] On typical periods a positive fraction of copies escape any prescribed collection of exp(cn) local profiles, even allowing linear row errors, arbitrary exponents and sparse extra positions. The concentration argument samples only one period.
 - [limit] Profiles can depend on the period and be reused. Diversity across periods does not yet obstruct a single grammar.
+
+## Unrestricted parses · rank inside loop contexts
+- [written proof] reports/period-rank.md. Choose generic nearly equal gap ratios. Small deficient components either spend frozen weight or have a repeated phase. Noncrossing bounds the latter by 3m−4. Grouping tree edges gives a legal grid with at most 12m reserved gaps on m copies of n gaps, uniformly over loop exponents.
+- [limit] E A with A → S | S A S (one equal pair E, strict pairs S) permits all independent small changes on both T² flanks for every distinct-gap T. The exterior tie prevents powers. Checked 538,002 configurations.

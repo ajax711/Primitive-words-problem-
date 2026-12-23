@@ -14,6 +14,8 @@
 
 [Repeated copies](reports/repeated-graphs.md) extends the graph bound to arbitrarily many rotated copies of a single random period inside a grammar loop. At most 3m−4 noncrossing edges can join equal phases among m≥2 copies, sharp for period length at least m. A positive fraction of copies must escape any prescribed sufficiently small exponential collection of local dependency patterns. The same pattern may still recur throughout one word. Written proof without independent audit.
 
+[Independent changes inside loops](reports/period-rank.md) uses the equal-phase bound on entire connected components. For n suitably chosen gap sizes scaled by N, every two-sided loop on m rotated copies allows simultaneous integer changes of radius proportional to N on all but at most 12m of the mn gaps, with possible compensation at reserved gaps. A sound grammar can allow changes on every flank gap when the exterior forces a unique tie. Written proof without independent audit.
+
 ## All fixed marker counts are covered
 
 [Proof](reports/all-counts.md) · [Independent audit](reports/all-counts-audit.md) · [Uniform support obstruction](reports/support-density.md)
