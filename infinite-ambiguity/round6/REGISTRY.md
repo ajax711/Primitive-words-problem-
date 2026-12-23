@@ -1005,3 +1005,8 @@ Theorem N1.
 - [written proof] reports/parse-inequality.md extends the finite-ambiguity half-space geometry to all available cycles of a whole parse. The antisymmetric dual cone is a single oriented ray. Comparable records have identical signs. One record realizes the full local strict half-space.
 - [consequence] A single defect forces an odd path between antipodal gaps. Each edge has linearly many actual bounded loops attaining an extremal ratio, even against unused detours. The negative gap has bounded pure subtrees.
 - [limit] Three links can be necessary (10,000 example words checked). Incomparable records may still cover opposite defects.
+
+## Unrestricted parses · diameter splicing
+- [written proof] reports/diameter-splice.md. Widely separated gap sizes force a direct comparison at the largest supported phase. The imbalance at an internal variable recovers the normal up to sign. Splicing at any unequal-growth variable bounds normals per diameter by a grammar constant.
+- [consequence] One input requires linearly many different diameters across parses or linearly many normals confined to equal growth on the diameter.
+- [limit] Fixed power-of-two counts admit n−1 normals at one common cut by separating complete from partial prefix sums. scripts/check_diameter_splice.py checks 17,532 configurations and an odd-power failure.

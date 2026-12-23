@@ -18,6 +18,8 @@
 
 [Whole-parse inequalities](reports/parse-inequality.md) builds on the finite-ambiguity geometry. Near a generic square one oriented inequality governs all available cycle detours on a parse, even through unused variables. At a single defect every parse connects the two opposite gaps by an odd path of actual extremal two-sided loops. Opposite defects require incomparable sets of available increments. Different sets can still coexist in one grammar. Written proof without independent audit.
 
+[Diameter splicing](reports/diameter-splice.md) forces a direct comparison between opposite gaps on widely separated near-square inputs. Splicing at a variable with unequal growth bounds the number of oriented inequalities per opposite pair by a grammar constant. One input must exhibit either linearly many opposite pairs across parses or linearly many inequalities requiring equal growth there. A prefix-sum example explains the second case for power-of-two marker counts. Written proof without independent audit.
+
 ## All fixed marker counts are covered
 
 [Proof](reports/all-counts.md) · [Independent audit](reports/all-counts-audit.md) · [Uniform support obstruction](reports/support-density.md)
