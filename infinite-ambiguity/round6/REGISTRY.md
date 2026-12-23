@@ -1035,3 +1035,8 @@ Theorem N1.
 - [written proof] reports/alternating-cut.md. Signed prefix sums of pair differences cover generic odd-half near-squares with nonzero alternating total. Fixed strides handle the alternating perturbation for arbitrarily many odd prime factors.
 - [written proof] reports/local-probes.md. Periodic instruction sequences plus a bounded number of boundary equations defeat finite families of cyclic finite-state window machines with affine numerical outputs, dominance and prefix tests. One surviving input still requires r−O(1) independent peak normals.
 - [limit] No bounded-window reduction of arbitrary grammar comparisons. scripts/check_local_probes.py tested 66,429 gap lists, 100 perturbations and a constant-drift boundary example.
+
+## Independent prime obstructions
+- [written proof] reports/prime-packets.md. Separate perturbations give a right inverse for the prime rows, a triangular minor at t distinct growth scales and a matching in t distinct tight components in every parse.
+- [written proof] Any k cuts leave at least 2^{t−k}−1 powers preserving joint transition counts and label-conditioned prefix convex hulls for bounded deterministic machines reading both ways.
+- [limit] Arbitrary grammar subtrees can distinguish order beyond these observations. scripts/check_prime_packets.py checked four primes and 2,296 prefix interpolations.

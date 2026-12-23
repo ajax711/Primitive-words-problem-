@@ -4,6 +4,8 @@
 
 ## What unrestricted parses must contain
 
+[Independent prime obstructions](reports/prime-packets.md) forces full rank across arbitrarily many primes in **one parse**. Each prime needs a distinct scale of actual repetitions and a disjoint long link incident with its own changed positions. For any k cuts, the same primitive word shares exact transition counts and all linear prefix extrema with at least 2^{t−k}−1 powers on every arc, for bounded deterministic machines reading both ways. Written proof without independent audit. Arbitrary stack actions remain outside that observation model.
+
 [Uniform paired pumping](reports/uniform-pairs.md) is a written proof without independent audit. It applies to every parse of every CNF grammar whose language is contained in Q. On sufficiently many long, congruent gaps of comparable size, a positive fraction of the gaps participate in disjoint pairs allowing independent changes by a common bounded ratio. The density bound is uniform in the gap length. No sparse annotations or bound on ambiguity is assumed. The last section gives an unambiguous grammar demonstrating why the one-defect examples alone cannot finish the proof. The exact unrestricted product lemma below remains open.
 
 [Simultaneous loops](reports/simultaneous-loops.md) and [one common code](reports/common-code.md) force linear numbers of sites admitting loops with the input word itself as period, up to rotation, on a coded family. [Nested alignment](reports/nested-alignment.md) puts those sites on actual shorter-period paths and forces agreement at both cuts to any prescribed finite radius while preserving prescribed finite observations. These are written proofs conditional on uniform paired pumping, without independent audit.
