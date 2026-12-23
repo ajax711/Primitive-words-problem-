@@ -1030,3 +1030,8 @@ Theorem N1.
 - [written proof] reports/prime-controls.md. Clearing minors permits simultaneous separation for every prime. In one-defect inputs a supported peak matching is tight for all primes. A rank d family of t prime rows on union support s satisfies t≤d log₂ s.
 - [extension] §6 places the square path and odd-prime constraints on one parse. Odd-prime rows see different information from the alternating perturbation, and must charge selected columns tight for the square.
 - [limit] High rank permits linear support. scripts/check_prime_controls.py checks 19,683 three-direction systems and a five-prime example.
+
+## Alternating cuts and local numerical tests
+- [written proof] reports/alternating-cut.md. Signed prefix sums of pair differences cover generic odd-half near-squares with nonzero alternating total. Fixed strides handle the alternating perturbation for arbitrarily many odd prime factors.
+- [written proof] reports/local-probes.md. Periodic instruction sequences plus a bounded number of boundary equations defeat finite families of cyclic finite-state window machines with affine numerical outputs, dominance and prefix tests. One surviving input still requires r−O(1) independent peak normals.
+- [limit] No bounded-window reduction of arbitrary grammar comparisons. scripts/check_local_probes.py tested 66,429 gap lists, 100 perturbations and a constant-drift boundary example.

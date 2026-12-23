@@ -28,6 +28,8 @@
 
 [Simultaneous prime constraints](reports/prime-controls.md) gives a family of necessary inequalities on one parse. For t prime directions represented by rows of rank d with union support s, t≤d log₂ s. A second family places an antipodal path and independent odd-prime constraints on the same input, at different scales. This does not preclude high rank. Written proof without independent audit.
 
+[Alternating cuts](reports/alternating-cut.md) gives a sound counter test covering generic near-squares with nonzero alternating perturbation at odd half-counts. [Local probes](reports/local-probes.md) constructs primitive inputs and squares indistinguishable by any fixed finite family of the specified cyclic numerical machines using dominance or prefix tests. On one surviving input a hypothetical grammar must realize at least r−O(1) independent peak comparisons. This is a restricted-model separation. No reduction of general CFGs to those machines is known. Written proofs without independent audit.
+
 ## All fixed marker counts are covered
 
 [Proof](reports/all-counts.md) · [Independent audit](reports/all-counts-audit.md) · [Uniform support obstruction](reports/support-density.md)
