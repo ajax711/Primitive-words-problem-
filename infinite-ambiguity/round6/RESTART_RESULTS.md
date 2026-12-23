@@ -16,6 +16,8 @@
 
 [Independent changes inside loops](reports/period-rank.md) uses the equal-phase bound on entire connected components. For n suitably chosen gap sizes scaled by N, every two-sided loop on m rotated copies allows simultaneous integer changes of radius proportional to N on all but at most 12m of the mn gaps, with possible compensation at reserved gaps. A sound grammar can allow changes on every flank gap when the exterior forces a unique tie. Written proof without independent audit.
 
+[Whole-parse inequalities](reports/parse-inequality.md) builds on the finite-ambiguity geometry. Near a generic square one oriented inequality governs all available cycle detours on a parse, even through unused variables. At a single defect every parse connects the two opposite gaps by an odd path of actual extremal two-sided loops. Opposite defects require incomparable sets of available increments. Different sets can still coexist in one grammar. Written proof without independent audit.
+
 ## All fixed marker counts are covered
 
 [Proof](reports/all-counts.md) · [Independent audit](reports/all-counts-audit.md) · [Uniform support obstruction](reports/support-density.md)

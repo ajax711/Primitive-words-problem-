@@ -1000,3 +1000,8 @@ Theorem N1.
 ## Unrestricted parses · rank inside loop contexts
 - [written proof] reports/period-rank.md. Choose generic nearly equal gap ratios. Small deficient components either spend frozen weight or have a repeated phase. Noncrossing bounds the latter by 3m−4. Grouping tree edges gives a legal grid with at most 12m reserved gaps on m copies of n gaps, uniformly over loop exponents.
 - [limit] E A with A → S | S A S (one equal pair E, strict pairs S) permits all independent small changes on both T² flanks for every distinct-gap T. The exterior tie prevents powers. Checked 538,002 configurations.
+
+## Unrestricted parses · near-square inequalities
+- [written proof] reports/parse-inequality.md extends the finite-ambiguity half-space geometry to all available cycles of a whole parse. The antisymmetric dual cone is a single oriented ray. Comparable records have identical signs. One record realizes the full local strict half-space.
+- [consequence] A single defect forces an odd path between antipodal gaps. Each edge has linearly many actual bounded loops attaining an extremal ratio, even against unused detours. The negative gap has bounded pure subtrees.
+- [limit] Three links can be necessary (10,000 example words checked). Incomparable records may still cover opposite defects.
