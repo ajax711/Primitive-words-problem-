@@ -1080,3 +1080,7 @@ Theorem N1.
 ## Periodic pumping with additive constraints
 - [written proof] reports/periodic-pump.md. Bounded rank loss and bounded accumulated ratios on the positive constant face cannot persist at arbitrarily many markers. Signed zero, finite tree tests, Dickson pumping and a common difference support yield a power at a different marker count.
 - [limit] The face may lose many dimensions or have high ratios. scripts/check_periodic_pump.py checks 27,234 orbit cases and 20,736 signed lifts.
+
+## Linear middle scale
+- [written proof] reports/linear-middle.md. Finite potential and full-basis certificates make the marked rank loss semilinear. Boundedness at fixed loss gives linear loss. On N² plus a generic doubled N-scale row and a bounded defect, every parse has large path height or linearly many actual intermediate multiplicities independent modulo the leading face.
+- [gap] Neither high path height nor linear intermediate multiplicity by itself contradicts context-freeness.
