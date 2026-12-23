@@ -1060,3 +1060,7 @@ Theorem N1.
 ## Splicing across different central rules
 - [written proof] reports/three-peak-splice.md. A bounded record on peak chains forces equality of the whole normal by complementary exchanges. Three peaks bound the fully flexible case across all central descriptions. §9 handles any fixed k peaks with a strict peak-only addition, including diameters.
 - [limit] Strict additions can involve fillers and C(G,k) depends on k. scripts/check_three_peak_splice.py checks 14 patterns, 432 corrections and 8,038 trees.
+
+## Sector exchanges
+- [written proof] reports/sector-splice.md. Switch pieces at every edge of a peak-tree path to exchange one sector. One strict smaller-gap witness with bounded correction index localizes normal variation to its antipodal sector pair. Two such pairs bound the number of lines.
+- [limit] Index 2^r is possible for bounded columns. Equal flank entries or bounded integral coefficients on suitable paths suffice for uniform repair. scripts/check_sector_splice.py tests 63,704 sector selections.
