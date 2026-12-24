@@ -1108,3 +1108,7 @@ Theorem N1.
 ## Turning paths
 - [written proof] reports/turning-paths.md. Directed path covers by contracting comparisons require linearly many paths. A gradual change of leading weights handles arbitrary jumps and circular turns, with one-sided prime valuations.
 - [gap] An arbitrary grammar can have branching or change the larger end along the path. scripts/check_turning_paths.py checks 141 path configurations and 2,560 inequalities.
+
+## Branching contraction
+- [written proof] reports/branching-contraction.md. Bounded-depth branches, short cycles and singleton components around the directed paths are allowed under an incoming ratio bound. The modular seam obstruction works for sparse rows.
+- [gap] The integer modulus depends on branch depth. scripts/check_branching_contraction.py checks 12,432 local box corners and 88,192 sparse arcs.
