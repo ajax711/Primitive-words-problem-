@@ -54,3 +54,9 @@ In a separate run with n = 32, 128, 512 the accepted residues had a geometric ta
 3. **Case B.** Handle long trunks whose siblings all have length < 2n.
 
 If 1–3 hold, then together with dead-trunk Theorem 2 and Corollaries 3–4 they would show that every CFG inside Q misses a single-flip word, and hence that Q is not context-free. None of them is proved here.
+
+## 6. The residue-0 loophole is a reverse separation problem [written proof for (a); assessment for (b)]
+
+(a) **Left-spine loop lemma.** Let Y = L(C) predict for w at j and accept W^t (residue 0). In any parse of W^t from C, take a node on the left spine (span [0,b)) with a loop A ⇒* u A v, where u = w^∞[j−ℓ₁, j) and v = W^∞[b, b+ℓ₂) with n | ℓ₂. Inserting the loop gives x_{ℓ₁}W^{t+ℓ₂/n}, the shifted lift at residue ℓ₁ mod n. If ℓ₁ ≢ 0 and the letter before it is the flipped letter, this contradicts (P). Insertion anywhere other than the left boundary preserves the residue, since the right end is pinned at phase j. So a residue-0 predictor is exactly a grammar whose left spine admits no residue-changing periodic loops. That is the context-zero situation again, inside the sub-grammar rooted at C.
+
+(b) On n-periodic words (Per = words with a period ≤ half their length), lifts of residue 0 are exactly the proper powers. A residue-0 predictor therefore separates Pow from Per∖Pow on its instances: it contains the powers and avoids the periodic non-powers. A CFG for Q separates in the opposite direction, containing Per∖Pow and avoiding Pow. Context-free languages are not closed under complement, so neither separation implies the other. The residue-0 loophole asks whether a grammar for Q can also carry variables that separate in the reverse direction. Neither direction is known to be impossible on random instances.
