@@ -1100,3 +1100,7 @@ Theorem N1.
 ## Contracting spine
 - [written proof] reports/contracting-spine.md. Uniform bound on one-sided single-leaf chains with arbitrary integral contractions and a rational extension. Repairs positivity by two orbit changes and signed feasibility by torsion elimination using the antisymmetric original normal.
 - [gap] Growth reversals and two moving boundaries remain possible. scripts/check_contracting_spine.py tests 1,200 positive extensions, 18,555 rational windows and 94,376 modular seams.
+
+## Two-flank contraction
+- [written proof] reports/two-flank-contraction.md. Half-weight copies at the seams and a simultaneous orbit correction allow arbitrary branching. A linear number of leaves lack integral contracting comparisons in every near-square parse.
+- [gap] Arbitrary long paths need not follow consecutive marker leaves. scripts/check_two_flank_contraction.py tests 40 simultaneous extensions and 768 box corners.
