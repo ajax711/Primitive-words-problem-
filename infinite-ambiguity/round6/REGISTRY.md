@@ -1151,3 +1151,9 @@ Theorem N1.
 - [barrier] The Ramsey step of context-zero fails for unsplit relations, because colour products are not values (§6, checked on G_E).
 - [barrier] Dead windows are cheap at their boundary ("ends with the flipped letter"). Fixed-w families are regular. Modular separators win unless n is divisible (§7).
 - [conjecture] The interface lemma (§8) implies every CFG inside Q misses a single-flip word. scripts/check_dead_trunk.py: 0 violations in 179,922 clean-segment tests and 107,786 window checks.
+
+## Predictors (24 Dec 2026, Claude)
+- [written proof] reports/predictor.md. With the cheap boundary trunk of dead-trunk §7.2, the clean sibling C must "predict": accept a clean segment ending at phase j and reject every one whose preceding letter is the flipped letter. That is a test one period back. Pow is a perfect predictor at residue 0.
+- [written proof] Theorem 1: a regular predictor accepts only residues k = O(1) mod n (bound C(e^{−cκ}+2^{−cn}), random walk on the minimal ideal of the syntactic monoid). The near-power loophole remains.
+- [computational] scripts/check_predictor.py: geometric residue tail independent of n for n ≤ 1024; no accepted residue ≥ n/8 for n ≥ 64.
+- [conjecture] CF predictor lemma, the near-power loophole, and Case B (long trunks with short siblings) are the three open steps to "every CFG inside Q misses a single-flip word".
