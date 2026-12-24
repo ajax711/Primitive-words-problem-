@@ -1128,3 +1128,7 @@ Theorem N1.
 ## Modular interior
 - [written proof] reports/modular-interior.md. No small-prime routing condition. Either linearly many independent local near-tight inequalities, linearly many disjoint actual prime-power constraints, or linearly many components without a bounded cycle certificate.
 - [gap] Parameters fixed before length. scripts/check_modular_interior.py checks 400 finite-ring cases and 1,854 interior period comparisons.
+
+## Cycle window
+- [written proof] reports/cycle-window.md. A pump on the cycle vertices before the general forest pump removes the third disjunct in modular-interior. Real or modular witnesses are bounded and linear in number.
+- [gap] The witnesses depend on the parse. scripts/check_cycle_window.py checks 164,737 cycle trees and 8,640 propagation cases.
