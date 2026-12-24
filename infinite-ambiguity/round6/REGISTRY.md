@@ -1092,3 +1092,7 @@ Theorem N1.
 ## Boundary recurrence
 - [written proof] reports/boundary-recurrence.md. A two-dimensional relation and a Laurent polynomial replace all height bounds in the orbit step. At most six identical cut records on a chain avoiding kernel pins. Either linear rank loss or linear escape from any fixed number of records.
 - [gap] Primal extension along a progression remains open. scripts/check_boundary_recurrence.py checks 1,185 relation spaces and 9,375 flank cases.
+
+## Local adjustment
+- [written proof] reports/local-adjustment.md. For fixed r and δ a linear number of gaps resist independent adjustment by ≤r actual columns of size ≥δDN². Uses floating-variable rounding with bounded local repair and exact special rows.
+- [gap] Long paths and deficient components remain possible. scripts/check_local_adjustment.py tests 36,042 terminal outcomes on weighted stars.
