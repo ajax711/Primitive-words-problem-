@@ -1132,3 +1132,7 @@ Theorem N1.
 ## Cycle window
 - [written proof] reports/cycle-window.md. A pump on the cycle vertices before the general forest pump removes the third disjunct in modular-interior. Real or modular witnesses are bounded and linear in number.
 - [gap] The witnesses depend on the parse. scripts/check_cycle_window.py checks 164,737 cycle trees and 8,640 propagation cases.
+
+## Doubled density
+- [written proof] reports/doubled-density.md. Even with linearly many bounded changes a fixed shape near the constant direction is exponentially unlikely on random nearly equal doubled lists with a defect. No signed-zero assumption.
+- [gap] Exponentially many shapes and shapes missing the smaller neighborhood remain possible. scripts/check_doubled_density.py checks primitive lists, nonalternation and port inequalities.
