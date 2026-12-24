@@ -1140,3 +1140,7 @@ Theorem N1.
 ## Context zero
 - [written proof] reports/context-zero.md. Minimal-ideal insertion forces a zero labeling on every sufficiently long schedule of length pairs. Exponential scarcity for fixed ordered shapes on independent or doubled terminal words.
 - [gap] The schedule is chosen by the parse. scripts/check_context_zero.py checks 593 minimal ideals and 3,456 power insertions.
+
+## Buffered cuts
+- [written proof] reports/buffered-cuts.md. Allow bounded cut movement, missing nodes and letter errors in the exponential tree-covering bound.
+- [gap] Adaptive scheduling is unrestricted. scripts/check_buffered_cuts.py checks 2,349 buffered insertions and 480,552 interval comparisons.
