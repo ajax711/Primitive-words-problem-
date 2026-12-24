@@ -77,3 +77,52 @@ Quick reproduction from Round 6, all standard library unless marked otherwise.
     python3 scripts/check_robust_cone.py  # NumPy and SciPy
 
 Recent research commits, newest first, are f5579b5, 4f15302, 779866c, 36b57f1, 73b9a8a, b99a040, 999cb2a, fff9010, b061772 and 911cb41. Use the reports for full proofs. The latest two scripts previously passed 2,349 buffered insertions, 480,552 checkpoint comparisons, 593 minimal-ideal examples and 3,456 power insertions. No independent audit of those two general arguments is claimed.
+
+## 8. Where and how to save each result
+
+Save each research wave in the existing checkout of `ajax711/Primitive-words-problem-` on `claude/magical-allen-ch9hzl`. In this workspace the folder is `/workspace/Primitive-words-problem-/infinite-ambiguity/round6/`. From anywhere in the checkout run the following and confirm the branch and existing edits before writing.
+
+```bash
+cd "$(git rev-parse --show-toplevel)/infinite-ambiguity/round6"
+git status -sb
+git branch --show-current
+git log -3 --oneline
+```
+
+Use a new descriptive filename for each distinct result. The following names illustrate a future investigation of adaptive schedules.
+
+| Save here, relative to Round 6 | What to write |
+|---|---|
+| `reports/adaptive-schedules.md` | Date, status, exact claim and quantifiers, dependencies, proof or counterexample, limits and next unresolved lemma. For a failed route give the first failing step and a witness if available. |
+| `scripts/check_adaptive_schedules.py` | Reproducible checks when applicable. Document dependencies, inputs, random seeds, command and observed counts in the report. Include small tables or certificates there. Omit raw logs. |
+| `REGISTRY.md` | Append at most 15 lines per wave covering the approach, status, links, result and obstacle. |
+| `RESTART_RESULTS.md` | Put the latest substantive result near the top with links and its effect on the conjecture. |
+| `NEGATIVE_HANDOFF.md` | Add a dated continuation note near the top. Give the exact remaining gap, failed assumptions, next experiment and reproduction commands. Preserve earlier notes. |
+
+Use the status labels in `infiniteambiguityprompt.md` §4. Separate **[written proof]**, **[computational]**, **[assessment]** and **[conjecture]**. Use **[audited report]** only after independent review and **[Lean-checked]** only for a verified formal result. Link the evidence. Keep previous campaigns unchanged.
+
+### Save locally and publish to GitHub
+
+Replace the example paths and commit message with the actual work. For a proof-only checkpoint omit the script command and script path. Run checks and review the staged diff before committing. If a check fails, investigate and document any remaining failure.
+
+```bash
+python3 scripts/check_adaptive_schedules.py
+git status --short
+git add -- reports/adaptive-schedules.md scripts/check_adaptive_schedules.py REGISTRY.md RESTART_RESULTS.md NEGATIVE_HANDOFF.md
+git diff --cached --check
+git diff --cached
+```
+
+Confirm that the staged changes contain only intended work. Preserve unrelated edits, including previously staged changes. Then run the commit and push from the verified branch.
+
+```bash
+git commit -m "Document the adaptive schedule result and remaining gap"
+git push origin HEAD:refs/heads/claude/magical-allen-ch9hzl
+git rev-parse HEAD
+git ls-remote origin refs/heads/claude/magical-allen-ch9hzl
+git status -sb
+```
+
+A commit saves a local checkpoint. A push sends it to GitHub. Verify that the two commit hashes match. If the branch advanced, fetch and inspect the new work before integrating it. Never force-push. If blocked, retain the local commit and report the hash, error and what remains unpublished.
+
+Before the session limit, save even partial progress with its correct status. Return the verified commit hash, links to the report and handoff, checks run, strongest finding and exact open question. The [Round 6 folder on GitHub](https://github.com/ajax711/Primitive-words-problem-/tree/claude/magical-allen-ch9hzl/infinite-ambiguity/round6) is the shared record.
