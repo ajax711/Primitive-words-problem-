@@ -1124,3 +1124,7 @@ Theorem N1.
 ## Prime forests
 - [written proof] reports/prime-forests.md. Separate forests for small primes allow unbounded depth and branching. Every near-square parse has linearly many bounded source components or independent bounded-support near-tight dual rows.
 - [gap] Neither local obstruction yet contradicts coverage. scripts/check_prime_forests.py checks 364,066 prime-power edge equations, 5,304 subsequence continuations and 3,234 lengths.
+
+## Modular interior
+- [written proof] reports/modular-interior.md. No small-prime routing condition. Either linearly many independent local near-tight inequalities, linearly many disjoint actual prime-power constraints, or linearly many components without a bounded cycle certificate.
+- [gap] Parameters fixed before length. scripts/check_modular_interior.py checks 400 finite-ring cases and 1,854 interior period comparisons.
