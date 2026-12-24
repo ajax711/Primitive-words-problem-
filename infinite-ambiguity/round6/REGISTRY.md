@@ -1112,3 +1112,7 @@ Theorem N1.
 ## Branching contraction
 - [written proof] reports/branching-contraction.md. Bounded-depth branches, short cycles and singleton components around the directed paths are allowed under an incoming ratio bound. The modular seam obstruction works for sparse rows.
 - [gap] The integer modulus depends on branch depth. scripts/check_branching_contraction.py checks 12,432 local box corners and 88,192 sparse arcs.
+
+## Robust cone
+- [written proof] reports/robust-cone.md. For arbitrary comparison graphs a uniform simultaneous box requires linear coordinate loss or escape from finite signed records. Uses a two-variable function at each cut.
+- [gap] The box can be narrow and signed partial totals may proliferate. scripts/check_robust_cone.py checks capacity splits, cut inequalities and orbit neighborhoods.
