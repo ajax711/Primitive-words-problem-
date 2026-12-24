@@ -1096,3 +1096,7 @@ Theorem N1.
 ## Local adjustment
 - [written proof] reports/local-adjustment.md. For fixed r and δ a linear number of gaps resist independent adjustment by ≤r actual columns of size ≥δDN². Uses floating-variable rounding with bounded local repair and exact special rows.
 - [gap] Long paths and deficient components remain possible. scripts/check_local_adjustment.py tests 36,042 terminal outcomes on weighted stars.
+
+## Contracting spine
+- [written proof] reports/contracting-spine.md. Uniform bound on one-sided single-leaf chains with arbitrary integral contractions and a rational extension. Repairs positivity by two orbit changes and signed feasibility by torsion elimination using the antisymmetric original normal.
+- [gap] Growth reversals and two moving boundaries remain possible. scripts/check_contracting_spine.py tests 1,200 positive extensions, 18,555 rational windows and 94,376 modular seams.
