@@ -1144,3 +1144,10 @@ Theorem N1.
 ## Buffered cuts
 - [written proof] reports/buffered-cuts.md. Allow bounded cut movement, missing nodes and letter errors in the exponential tree-covering bound.
 - [gap] Adaptive scheduling is unrestricted. scripts/check_buffered_cuts.py checks 2,349 buffered insertions and 480,552 interval comparisons.
+
+## Dead trunk (24 Dec 2026, Claude)
+- [written proof] reports/dead-trunk.md. Lemma 1 (clean splice) and Theorem 2: in every parse of a word clean outside a defect set, every ancestor of the defect has a key (A, i mod n, j mod n) that is dead, meaning A derives no clean w-segment of its phase class. This holds for all parses at once, which removes schedule adaptivity.
+- [written proof] Corollary 3: with a central single flip there is a fully dead trunk window of length ≥ N/2 − 2n reaching to within 2n of an end. Corollary 4: each trunk rule A → BC has disjoint clean phase sets Φ→_B, Φ←_C.
+- [barrier] The Ramsey step of context-zero fails for unsplit relations, because colour products are not values (§6, checked on G_E).
+- [barrier] Dead windows are cheap at their boundary ("ends with the flipped letter"). Fixed-w families are regular. Modular separators win unless n is divisible (§7).
+- [conjecture] The interface lemma (§8) implies every CFG inside Q misses a single-flip word. scripts/check_dead_trunk.py: 0 violations in 179,922 clean-segment tests and 107,786 window checks.
