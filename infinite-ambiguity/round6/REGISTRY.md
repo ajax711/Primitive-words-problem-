@@ -1104,3 +1104,7 @@ Theorem N1.
 ## Two-flank contraction
 - [written proof] reports/two-flank-contraction.md. Half-weight copies at the seams and a simultaneous orbit correction allow arbitrary branching. A linear number of leaves lack integral contracting comparisons in every near-square parse.
 - [gap] Arbitrary long paths need not follow consecutive marker leaves. scripts/check_two_flank_contraction.py tests 40 simultaneous extensions and 768 box corners.
+
+## Turning paths
+- [written proof] reports/turning-paths.md. Directed path covers by contracting comparisons require linearly many paths. A gradual change of leading weights handles arbitrary jumps and circular turns, with one-sided prime valuations.
+- [gap] An arbitrary grammar can have branching or change the larger end along the path. scripts/check_turning_paths.py checks 141 path configurations and 2,560 inequalities.
