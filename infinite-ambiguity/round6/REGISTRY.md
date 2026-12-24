@@ -1088,3 +1088,7 @@ Theorem N1.
 ## Local rank pumping
 - [written proof] reports/local-rank-pump.md. Pump one bounded-interface part, repairing signed zero on a progression chosen after the pump. Rank loss plus the maximum packing of vertex-disjoint high-ratio paths is linear. Transfers to actual large columns without any global height bound.
 - [limit] Density depends on demanded path height. scripts/check_local_rank_pump.py tests 66,045 subtree families and 405 projection repairs.
+
+## Boundary recurrence
+- [written proof] reports/boundary-recurrence.md. A two-dimensional relation and a Laurent polynomial replace all height bounds in the orbit step. At most six identical cut records on a chain avoiding kernel pins. Either linear rank loss or linear escape from any fixed number of records.
+- [gap] Primal extension along a progression remains open. scripts/check_boundary_recurrence.py checks 1,185 relation spaces and 9,375 flank cases.
