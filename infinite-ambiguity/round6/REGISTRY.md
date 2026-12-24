@@ -1084,3 +1084,7 @@ Theorem N1.
 ## Linear middle scale
 - [written proof] reports/linear-middle.md. Finite potential and full-basis certificates make the marked rank loss semilinear. Boundedness at fixed loss gives linear loss. On N² plus a generic doubled N-scale row and a bounded defect, every parse has large path height or linearly many actual intermediate multiplicities independent modulo the leading face.
 - [gap] Neither high path height nor linear intermediate multiplicity by itself contradicts context-freeness.
+
+## Local rank pumping
+- [written proof] reports/local-rank-pump.md. Pump one bounded-interface part, repairing signed zero on a progression chosen after the pump. Rank loss plus the maximum packing of vertex-disjoint high-ratio paths is linear. Transfers to actual large columns without any global height bound.
+- [limit] Density depends on demanded path height. scripts/check_local_rank_pump.py tests 66,045 subtree families and 405 projection repairs.
