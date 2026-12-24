@@ -1136,3 +1136,7 @@ Theorem N1.
 ## Doubled density
 - [written proof] reports/doubled-density.md. Even with linearly many bounded changes a fixed shape near the constant direction is exponentially unlikely on random nearly equal doubled lists with a defect. No signed-zero assumption.
 - [gap] Exponentially many shapes and shapes missing the smaller neighborhood remain possible. scripts/check_doubled_density.py checks primitive lists, nonalternation and port inequalities.
+
+## Context zero
+- [written proof] reports/context-zero.md. Minimal-ideal insertion forces a zero labeling on every sufficiently long schedule of length pairs. Exponential scarcity for fixed ordered shapes on independent or doubled terminal words.
+- [gap] The schedule is chosen by the parse. scripts/check_context_zero.py checks 593 minimal ideals and 3,456 power insertions.
