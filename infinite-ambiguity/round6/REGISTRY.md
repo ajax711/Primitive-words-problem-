@@ -1116,3 +1116,7 @@ Theorem N1.
 ## Robust cone
 - [written proof] reports/robust-cone.md. For arbitrary comparison graphs a uniform simultaneous box requires linear coordinate loss or escape from finite signed records. Uses a two-variable function at each cut.
 - [gap] The box can be narrow and signed partial totals may proliferate. scripts/check_robust_cone.py checks capacity splits, cut inequalities and orbit neighborhoods.
+
+## Stationary debt
+- [written proof] reports/stationary-debt.md. The robust cone obstruction counts exceptional signed gaps rather than cuts via a late modulus on stationary drift.
+- [gap] Moving boundaries may have distinct signed values. scripts/check_stationary_debt.py checks 28,837 torsion solutions and 1,900 progressions.
