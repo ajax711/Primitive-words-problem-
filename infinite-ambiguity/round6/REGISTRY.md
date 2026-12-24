@@ -1120,3 +1120,7 @@ Theorem N1.
 ## Stationary debt
 - [written proof] reports/stationary-debt.md. The robust cone obstruction counts exceptional signed gaps rather than cuts via a late modulus on stationary drift.
 - [gap] Moving boundaries may have distinct signed values. scripts/check_stationary_debt.py checks 28,837 torsion solutions and 1,900 progressions.
+
+## Prime forests
+- [written proof] reports/prime-forests.md. Separate forests for small primes allow unbounded depth and branching. Every near-square parse has linearly many bounded source components or independent bounded-support near-tight dual rows.
+- [gap] Neither local obstruction yet contradicts coverage. scripts/check_prime_forests.py checks 364,066 prime-power edge equations, 5,304 subsequence continuations and 3,234 lengths.
