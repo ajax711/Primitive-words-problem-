@@ -1,6 +1,41 @@
 # Primitive words research handover for Claude
 
-Repository [ajax711/Primitive-words-problem-](https://github.com/ajax711/Primitive-words-problem-/tree/claude/magical-allen-ch9hzl) · branch `claude/magical-allen-ch9hzl` · work directory `infinite-ambiguity/round6/` · last research commit `f5579b5`. This handover supersedes the older “latest” sections of the running logs. All report links below are relative to Round 6.
+Repository [ajax711/Primitive-words-problem-](https://github.com/ajax711/Primitive-words-problem-/tree/claude/magical-allen-ch9hzl) · branch `claude/magical-allen-ch9hzl` · work directory `infinite-ambiguity/round6/` · last research commit `140f879` (see §0). This handover supersedes the older “latest” sections of the running logs. All report links below are relative to Round 6.
+
+## 0. Update, 25 Dec 2026: the single-flip program and its exact missing step
+
+The latest commits run from `6acea75` to `140f879`. Read this section first. It replaces the "last active line" advice in §3 and §6.
+
+**What is proved** (written proofs, not independently audited). Notation: α is w^K with one letter flipped at position f, where |w| = n, K is large and the flip is b→a.
+1. [Dead trunk](reports/dead-trunk.md), Theorem 2. In every parse of α by a CNF grammar G with L(G) ⊆ Q, every ancestor (A, h, j) of the flipped leaf is dead: A derives no clean segment of w^∞ from a phase ≡ h to a phase ≡ j (mod n) of any length ℓ ≥ 2n, because otherwise a splice yields a power w^M ∈ L(G).
+2. The root's window extends about Kn/2 on each side of a central flip, so some ancestor's window extends ≥ 2n on both sides of f. That ancestor's language is a **two-margin long detector at f**: it contains α[h, j) and no clean segment of class (h, j) with length ≥ 2n ([local detectors](reports/local-detectors.md) §4).
+3. Consequently Q is not CF follows from **(MISSING)** below: take 𝒯 = {L(A) : A ∈ V}.
+4. Negative results: they fix the form (MISSING) must take, and rule out several tempting shortcuts.
+   - [Predictor](reports/predictor.md): regular predictors are confined to bounded residues.
+   - [CF predictor](reports/cf-predictor.md):
+     - Theorem A: short lifts never predict deep, for any language.
+     - Y_run = {aᵐ b v b aʳ : m > r} refutes every phase-uniform predictor lemma.
+     - a·Dyck shows CF tails are polynomial.
+   - [Local detectors](reports/local-detectors.md):
+     - The centered language {xay : |x|=|y|} (n odd), and in general L_{s,v_s(n)} = {u : s^{v_s(n)+1} divides |u|, u not an s-th power}, satisfy every local dead-trunk condition while containing all single-flip words. So any proof needs n with unbounded s-adic valuations, and a flip chosen after seeing w.
+     - The first-return language certifies short siblings, so Case B cannot be done edge by edge.
+     - A search of 6000 random grammars found no counterexample to the pinned lemma.
+
+**(MISSING): the exact statement still to prove.**
+
+> *Detector escape.* Let 𝒯 be a finite set of context-free languages. There are infinitely many n, which may be required to satisfy v_s(n) → ∞ for every small prime s, such that for some primitive w ∈ {a,b}ⁿ and some position f with w[f] = b the following holds. No T ∈ 𝒯 contains a window α[h, j) of α = w^K (K large, with the letter at f flipped to a) with f − h ≥ 2n and j − f ≥ 2n, unless T also contains a clean segment of w^∞ of length ≥ 2n from a phase ≡ h to a phase ≡ j (mod n).
+
+**Conjectured mechanism** (the detector classification, local-detectors §5). A single CFL T can be such a detector at f only by testing the flipped letter at a fixed rational fraction p/q of the window. Each such test requires w[f + kn/q] = b for k = 1, …, q−1. Apart from that, T can only use extreme-feature tests (Y_run type), which catch a vanishing fraction of flips. If this holds, choosing f with w[f + n/s] = a for every small prime s escapes all of 𝒯. That implication is proved in §5.
+
+**Why it is hard** (local-detectors §7). Inside T, the path from the flip up to T's root is again a dead trunk, so (MISSING) is the same problem one grammar level down. It splits into two concrete open lemmas; proving both proves (MISSING):
+- **(L1) Pinned long predictor** ([cf-predictor](reports/cf-predictor.md) §6). For every CFL Y and fixed phase i, conditioned on w[i−1] = b, the following probability tends to 0: some j has Y ∋ w^∞[i, j) with length ≥ 2n and j−i deep (mod n), and every lift ending at phase j that Y contains starts after a b. This handles trunk edges whose clean sibling is long.
+- **(L2) Bridge dichotomy** (local-detectors §6). This handles trunks whose siblings are all short. For a two-head automaton on the periodic stream pair (h, j), either the bridge phases (configurations that read the flipped letter, are reachable, and still accept) are spread over ≫ log n phases, making deadness cost probability ≤ n^{−2−ε}; or they sit at boundedly many fixed fractions of the window. The intermediate regime, with about log n bridges, is the obstacle.
+
+**Do not retry.**
+- Phase-uniform predictor lemmas: they are false.
+- Lemmas about a single trunk node or edge for a fixed residue class of n: the valuation barrier refutes them.
+- Union bounds over phases built from fixed-phase short-lift bounds: Proposition B refutes them.
+- Ginsburg's theorem on the bounded slices alone: it does not link the clean slice to the flipped slice.
 
 ## 1. What we are trying to prove
 
@@ -20,6 +55,8 @@ The target is an arbitrary context-free grammar with no bound on ambiguity. The 
 4. [Two anchors](reports/two-anchors.md), [alternating cut](reports/alternating-cut.md) and [prime packets](reports/prime-packets.md) explain why dominant gaps, simple alternating tests and bounded summaries of repeated frames have been difficult to turn into a general contradiction.
 
 ## 3. Start here if time is short
+
+**Superseded by §0** for the single-flip line, which is the most recent. The material below is still valid background.
 
 The **last active line** uses terminal words and a finite semigroup. Read [context-zero](reports/context-zero.md) §§1–3 and then [buffered cuts](reports/buffered-cuts.md). These are short and independent of all the gap arithmetic. They are written proofs awaiting independent review. This is the preferred starting point.
 

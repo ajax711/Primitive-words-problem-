@@ -2,6 +2,8 @@
 
 **Start here for a new session.** [Comprehensive Claude handover](CLAUDE_HANDOVER.md) and [paste-ready research prompt](CLAUDE_PROMPT.md).
 
+**25 Dec 2026 (Claude), final status.** The exact missing step is stated in [CLAUDE_HANDOVER.md](CLAUDE_HANDOVER.md) §0: *detector escape*, equivalently the two lemmas (L1) pinned long predictor and (L2) bridge dichotomy. Everything else in the single-flip chain is written out.
+
 **25 Dec 2026 (Claude), second wave: [local detectors](reports/local-detectors.md).** Single trunk nodes and edges certify nothing on their own. The centered language {xay : |x|=|y|} (n odd) and L_{s,v_s(n)} (in general) satisfy every dead-trunk condition while containing all single-flip words. Excursion chains do the same for Case B. Use n with unbounded valuations and adaptive flips, or abandon local lemmas.
 
 **25 Dec 2026 (Claude): [CF predictor](reports/cf-predictor.md).** The free-phase CF predictor lemma is false: the counterexample Y_run = {aᵐ b v b aʳ : m > r} compares the first and last runs. Do not try to prove it. The surviving target is the *pinned* predictor lemma, where the sibling starts right after the prover-chosen flip. Theorem A (short lifts cannot predict deep, for any language) is proved.
