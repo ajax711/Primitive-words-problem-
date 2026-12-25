@@ -82,3 +82,25 @@ None of these covers all flips once n is highly divisible and f is chosen adapti
 **The classification conjecture implies Q is not CF.** Take 𝒯 = {L(A) : A ∈ V} and q* = max q_T. Choose n with v_s(n) large for all s ≤ q*. Pick a flip f with w[f] = b and w[f + n/s] = a for every prime s ≤ q*. For random w these finitely many conditions have positive density, which exceeds Σ_T ε_T(n). Then f avoids every set in the classification: for each q ≤ q*, the term k = q/s with s a prime factor of q gives w[f + kn/q] = w[f + n/s] = a. So f has no two-margin long detector, and §4 applies. ∎
 
 This is the sharpest form of the single-flip program reached so far. Its open core is the classification: CFLs certify a flip only through one fraction test at the flip, plus o(1) extreme-feature tests. That is a statement about non-bounded CFLs on near-periodic words. The natural tool is pumping along full-period loops: a loop that inserts periods on both sides of the flip in ratio λ produces exactly the fraction tests. Turning that into a proof needs control of where the flip sits in T's own parse, which is the open point.
+
+## 6. Linear detectors: the bridge reformulation [written proof, unaudited]
+
+Let T be linear. Equivalently, T is accepted by a two-head automaton M that reads a window from both ends inward, at nondeterministic speeds, and accepts at the meeting point. Clean windows of class (h, j) of any length present M with the **same** two input streams: w^∞[h, ∞) forwards on the left and w^∞(−∞, j) backwards on the right. They differ only in where the heads meet, and every meeting point automatically has total length ≡ j − h (mod n). Hence:
+
+**Lemma 6.1.** T contains no clean segment of class (h, j) of length ≥ 2n iff M has no accepting run (consuming ≥ 2n letters) on the clean stream pair (h, j).
+
+Let G_w be the finite graph on configurations (state, left phase, right phase) ∈ Σ_M × Z_n × Z_n. Its edges are M's transitions, whose letters are fixed by the phases. Write R(h, j) for "(start, h, j) reaches an accepting meeting configuration in G_w". Detection at a flip f in Case 1 (the flip is read by the left head) means the following. R(h, j) fails, yet the run on α reaches a configuration (σ, f, q) from (start, h, j), takes a transition that reads a on the left where the clean letter w[f] is b, and continues from (σ′, f+1, q′) to acceptance.
+
+Call (σ, p, q) a **bridge** for (h, j) when it is reachable from (start, h, j), has an a-transition on the left to (σ′, p+1, q′), and (σ′, p+1, q′) reaches acceptance. Then:
+
+**Lemma 6.2.** If (h, j) is dead, every bridge (σ, p, q) has w[p] = b. Detection at f needs a bridge with p = f.
+
+*Proof.* A bridge with w[p] = a is a clean accepting run, contradicting Lemma 6.1. ∎
+
+For the centered detector the bridges for (h, j) sit exactly at the shifted centres μ and μ + n/2. This gives the density ½ of §3.
+
+**What the linear classification needs.** A dichotomy for the bridge sets B(h, j), taken over the n² window classes:
+- (rich) If many phases carry bridges, then since deadness forces w[p] = b at every one of them, it has probability ≤ n^{−2−ε}, and the union over windows is negligible.
+- (rigid) Otherwise the bridges lie at boundedly many fixed fractions of the window, and §5 applies.
+
+The intermediate regime, with about log n bridges, is where extreme-feature gadgets such as Y_run live. Making the dichotomy rigorous is the open step. The difficulty is that the bridge sets depend on letters at the bridge phases themselves, through runs that wrap around.
