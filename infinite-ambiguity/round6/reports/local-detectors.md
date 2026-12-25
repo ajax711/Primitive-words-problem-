@@ -1,0 +1,70 @@
+# Local detectors: what one trunk node or edge can certify
+
+**Date** 25 Dec 2026. **Status** [computational] for §1. [written proof, unaudited] for Propositions D and E and the valuation barrier. [assessment] in §4. Continues [cf-predictor](cf-predictor.md) and [dead-trunk](dead-trunk.md). This does not resolve the problem.
+
+**Summary.**
+1. A search over 6000 small grammars finds no counterexample to the pinned predictor lemma (§1).
+2. The first-return language is a pinned *short* predictor at every start (Proposition D). So Case B cannot be closed edge by edge.
+3. The centered language T = {x a y : |x| = |y|} makes every node on the trunk dead, at every flip and with any margins (Proposition E). Together with a companion on the right, it satisfies every local condition the dead-trunk program extracts, at the root too.
+4. More generally, for each n there is a fixed CF language (it depends only on v_s(n)) that contains every single-flip word of w^K and no power of any word of length n (the valuation barrier, §3).
+
+Consequence: a successful single-flip proof must use n whose s-adic valuations are unbounded for every prime s | K, and must choose the flip adaptively. No lemma about a single trunk node or edge, stated for a fixed residue class of n, can close the program.
+
+## 1. Pinned predictors: search [computational]
+
+`scripts/search_pinned.py SEED TRIALS` draws random grammars with 2–4 nonterminals. They mix linear rules A → xBy, binary rules and terminal rules. For each it measures, with the exact fixpoint of cf-predictor §1, the pinned rate: Pr_w[there is a phase j with a deep accepted lift of length ≥ 2n starting at phase 0, and the language predicts at j]. Results (4 seeds × 1500 grammars):
+- 18 of 6000 grammars reached a rate ≥ 0.12 at n = 24.
+- At n = 48 every one of them dropped to ≤ 0.05 (counts: 0.00 ×7, 0.03 ×9, 0.05 ×2), so none qualified for the n = 96 stage.
+- The designed Y_run decays too: 0.058, 0.062, 0.025 at n = 24, 48, 96.
+
+This is evidence for the pinned lemma, not a proof.
+
+## 2. Short siblings: the first-return language
+
+**Proposition D.** Let E = {u ≠ ε : #a(u) = #b(u), and no proper nonempty prefix is balanced}. This is CF: E → aDb | bD′a with D, D′ Dyck languages. Fix a start i and let j be the first return of the walk s_t = Σ_{l<t} (+1 for a, −1 for b) from i. Then Start_E(j) = {i}: the only clean segment of E ending at phase j starts at i, whatever its length. No lift of length ≥ 2n lies in E. So E predicts at j, with start i, whenever w[i−1] = b.
+
+*Proof.* A clean segment from p to j lies in E iff p is at the level of j and the walk does not visit that level strictly between p and j. That makes p the last visit before j, which is i. A first return after ≥ 2n steps is impossible: over a period the walk changes by D = #a(w) − #b(w). If it stays strictly on one side for n steps, then D ≠ 0 has that side's sign, and the second period repeats the first shifted by D, so it stays on that side. ∎
+
+`scripts/check_local_detectors.py` confirms Start_E(first return) = {i} and that no lift of length ≥ 2n is accepted, on 102/102 random words (n = 16, 24, 32).
+
+**Consequence for Case B.** Take the trunk X_l = Σ*·a·E^l. The siblings are single excursions, and the defect is a b→a flip at i−1. X_l contains the defect window [h, j_l), and contains no clean segment of its phase class, since the l excursions before j_l lead back to i and w[i−1] = b. So every Case-B edge satisfies dead-trunk Theorem 2 and Corollary 4 for as long as the walk keeps returning to its level. This stops only when the drift takes over. Beyond that point the cumulative right part is a long language, and the edge question becomes the pinned long predictor for the *composite* sibling language. Case B therefore cannot be settled by bounds on short siblings, pinned or not.
+
+## 3. Centered detectors and the valuation barrier
+
+**Proposition E (odd n).** Let T = {x a y : |x| = |y|}, so T → σTσ′ | a for σ, σ′ ∈ {a, b}, and let n be odd. Flip a b at position f of w^K to a. Every window [f−d, f+d+1) gives a node of the linear trunk T → σTσ′, and every such key is **fully dead**: T contains no clean segment from phase f−d to phase f+d+1, of any length.
+
+*Proof.* A clean segment of that class has length ℓ = 2d+1+tn, which must be odd to be in T. Since n is odd, t is even, so the centre is at phase f+tn/2 ≡ f, which carries the letter w[f] = b ≠ a. ∎
+
+At the root, let Y = {z : |z| odd, the middle letter of z is b}. For K even, S → T Y derives α = (w^K with w[f] flipped), with T covering [0, 2f+1). Corollary 4 holds at this edge too.
+
+**Claim.** T·Y contains no power of any word of odd length.
+
+*Proof.* If v^s = xz with |x|, |z| odd, then |v^s| is even, so s is even (|v| is odd). The middle of z lies exactly |v^s|/2 = (s/2)|v| positions after the middle of x, so the two middle letters are equal. Hence they cannot be a and b. ∎
+
+So for odd n, a CF grammar that contains every single-flip word of every w^K (K even) satisfies **all** conditions the dead-trunk program extracts from G ⊆ Q:
+- Lemma 1 (no clean power of any rotation of w);
+- Theorem 2 (every ancestor key dead);
+- Corollaries 3 and 4.
+
+For even n, T is dead at f iff w[f + n/2] = b. The check confirms this exactly (fractions 0.57 and 0.55 at n = 16, 18, and 1.00 at n = 15, 17).
+
+**Valuation barrier.** Let s be a prime and e ≥ 0, and put L_{s,e} = {u : s^{e+1} divides |u|, and u is not an s-th power}. It is CF: "not an s-th power" means some u[t] ≠ u[t + |u|/s], which is a nested length relation, and the length condition is regular.
+- If v^t ∈ L_{s,e}, then s ∤ t, so v_s(|v|) ≥ e+1. Hence L_{s,e} contains no power of any word v with v_s(|v|) ≤ e.
+- If s | K and v_s(n) = e, then every single-flip word of w^K (|w| = n) lies in L_{s,e}. Its length Kn has v_s ≥ e+1, and the flip breaks period Kn/s.
+
+So for every n, the fixed CF language L_{s, v_s(n)} satisfies everything the method uses for words of length n. No single CF language does this for all n, because v_s(n) is unbounded. Therefore a proof of "every CFG inside Q misses a single-flip word" must take n → ∞ with v_s(n) → ∞ for every prime s | K. This is the precise form of the "modular separators" warning of dead-trunk §7 and of the congruence alternative in cycle-window.
+
+## 4. What a closing lemma must look like [assessment]
+
+Every ancestor (A, h, j) of the defect in every parse is dead at least for clean lengths ≥ 2n: Lemma 1's condition Kn − (j−h) + ℓ ≥ 2n holds whenever ℓ ≥ 2n. The root has margins ≈ Kn/2 around a central flip. So the first ancestor whose window extends at least 2n on both sides of f makes L(A) a **two-margin long detector** at f: it contains α[h, j), and contains no clean segment of class (h, j) of length ≥ 2n. Hence:
+
+**Sufficient condition.** Suppose that for every finite set 𝒯 of CFLs there are infinitely many n (necessarily with v_s(n) → ∞ for all small s, by §3) such that, for some w ∈ Σⁿ, some flip position f admits no two-margin long detector in 𝒯. Then Q is not context-free.
+
+*Proof.* Apply this to 𝒯 = {L(A) : A ∈ V}. ∎
+
+Propositions D and E and Y_run show what detectors can do:
+- Y_run catches flips next to extreme features, at density O(1/n).
+- Centered and other modular detectors catch flips whose partner letters at fixed fractions of the period line up, at density about ½ per condition once v_s(n) is large.
+- Excursion chains catch everything while the windows stay short.
+
+None of these covers all flips once n is highly divisible and f is chosen adaptively (for example with w[f + n/2] = a). The missing theorem is a classification of what a fixed CFL can detect around a typical flip. It is plausibly a statement that CF detectors are combinations of modular tests at fixed fractions and extreme-feature tests, but it is not proved.

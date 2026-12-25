@@ -1163,3 +1163,9 @@ Theorem N1.
 - [written proof] Theorem A: lifts shorter than n never predict deep at a fixed phase, for ANY language (stopping-time argument). Proposition B: a·Dyck predicts deep with short lifts at ≈ √n phases, so CF tails are polynomial and fixed-phase bounds cannot be union-bounded.
 - [conjecture] Corrected target: the pinned predictor lemma. The sibling's start is fixed by the prover's flip, and only the end is adaptive. Y_run (≈ (log n)/n), a·Dyck (0) and random grammars (0 at n ≥ 48) all respect it.
 - [computational] scripts/check_cf_predictor.py: product fixpoint over all lift lengths, cross-checked against CYK.
+
+## Local detectors (25 Dec 2026, Claude)
+- [computational] scripts/search_pinned.py: 6000 random small grammars; the 18 with pinned rate ≥ 0.12 at n=24 all fall to ≤ 0.05 at n=48. Evidence for the pinned predictor lemma.
+- [written proof] reports/local-detectors.md Prop D: the first-return language E has Start_E(j) = {i} at the first return j, so Case-B edges Σ*·a·E^l satisfy every dead-trunk condition. Case B cannot be closed edge by edge.
+- [written proof] Prop E + valuation barrier: for odd n, T = {xay : |x|=|y|} with Y = (odd length, middle b) satisfies Lemma 1, Theorem 2 and Corollaries 3–4 at every flip, and T·Y contains no power of an odd-length word. In general L_{s,e} = {u : s^{e+1} divides |u|, u not an s-th power} contains every flip of w^K (s | K, v_s(n) = e) and no power of any word of length n. So any single-flip proof needs v_s(n) → ∞ and an adaptive flip.
+- [assessment] Sufficient condition: no two-margin long detector at some flip (§4). The open core is classifying what a CFL can detect around a typical flip.
