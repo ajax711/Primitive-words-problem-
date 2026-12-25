@@ -1157,3 +1157,9 @@ Theorem N1.
 - [written proof] Theorem 1: a regular predictor accepts only residues k = O(1) mod n (bound C(e^{−cκ}+2^{−cn}), random walk on the minimal ideal of the syntactic monoid). The near-power loophole remains.
 - [computational] scripts/check_predictor.py: geometric residue tail independent of n for n ≤ 1024; no accepted residue ≥ n/8 for n ≥ 64.
 - [conjecture] CF predictor lemma, the near-power loophole, and Case B (long trunks with short siblings) are the three open steps to "every CFG inside Q misses a single-flip word".
+
+## CF predictor (25 Dec 2026, Claude)
+- [written proof] reports/cf-predictor.md Proposition C: the CF predictor lemma uniform over the adaptive phase j (as Case A needs it) is FALSE; the fixed-j form of predictor.md §5(1) is not refuted, but it does not suffice. The linear CFL Y_run = {aᵐ b v b aʳ : m > r} predicts at a phase j (with deep lifts of length ≥ 2n) for about 60% of random w, n ≤ 4096. It works by comparing the first and last a-runs, which makes the start of a longest run the unique admissible start.
+- [written proof] Theorem A: lifts shorter than n never predict deep at a fixed phase, for ANY language (stopping-time argument). Proposition B: a·Dyck predicts deep with short lifts at ≈ √n phases, so CF tails are polynomial and fixed-phase bounds cannot be union-bounded.
+- [conjecture] Corrected target: the pinned predictor lemma. The sibling's start is fixed by the prover's flip, and only the end is adaptive. Y_run (≈ (log n)/n), a·Dyck (0) and random grammars (0 at n ≥ 48) all respect it.
+- [computational] scripts/check_cf_predictor.py: product fixpoint over all lift lengths, cross-checked against CYK.

@@ -49,7 +49,7 @@ In a separate run with n = 32, 128, 512 the accepted residues had a geometric ta
 
 ## 5. Next lemmas [conjecture]
 
-1. **CF predictor lemma.** For every context-free Y, Pr_w[Y predicts with an accepted residue k ≥ κ(n)] → 0 for some κ(n) = o(n). Theorem 1 is the regular case. A proof cannot use pumping of bounded length, since pumps leave the periodic family. It must show that a CFL cannot locate a period boundary in a random periodic word without (essentially) copying.
+1. **CF predictor lemma.** *Superseded 25 Dec 2026. As written (fixed j) it is not refuted, but it is too weak: the trunk chooses j, and the version uniform over j is false (counterexample Y_run in [cf-predictor](cf-predictor.md) §4). Replaced by the pinned predictor lemma, cf-predictor §6.* For every context-free Y, Pr_w[Y predicts with an accepted residue k ≥ κ(n)] → 0 for some κ(n) = o(n). Theorem 1 is the regular case. A proof cannot use pumping of bounded length, since pumps leave the periodic family. It must show that a CFL cannot locate a period boundary in a random periodic word without (essentially) copying.
 2. **Near-power loophole.** Show that clean siblings whose yields are nearly powers of a rotation of w (k = O(1)) can be spliced with Lemma 1 of dead-trunk to produce a power. Here C derives x_k W^t. Replacing B's window by the clean segment of residue −k would close the phase. B is dead for its own class only, so the needed derivation must come from another trunk edge.
 3. **Case B.** Handle long trunks whose siblings all have length < 2n.
 
