@@ -104,3 +104,21 @@ For the centered detector the bridges for (h, j) sit exactly at the shifted cent
 - (rigid) Otherwise the bridges lie at boundedly many fixed fractions of the window, and §5 applies.
 
 The intermediate regime, with about log n bridges, is where extreme-feature gadgets such as Y_run live. Making the dichotomy rigorous is the open step. The difficulty is that the bridge sets depend on letters at the bridge phases themselves, through runs that wrap around.
+
+## 7. Proof search for the classification (30-minute wave, 25 Dec 2026) [assessment, with small written proofs]
+
+Five routes were tried. Each ends at a precisely located gap.
+
+1. **Bounded slices (Ginsburg).** For fixed w and f, the relevant windows lie in P W* W′_f W* S (W′_f is the flipped period) or in P W* S (clean). Both are bounded languages, so their exponent sets in T are stratified semilinear. Generators (q₁, q₂) with both entries positive are exactly the fraction tests of §5. *Gap:* deadness (the clean slice is empty) and acceptance (the flip slice is nonempty) are separate slices, linked only through T's grammar, and the constants depend on n. Ginsburg's theorem says nothing about how they interact.
+
+2. **Interchange across flips [written proof].** If an f-detection and an f′-detection (same w) have nodes with the same key (nonterminal, start phase, end phase), one with the flip below it and one clean, then swapping subtrees gives a clean window of the dead class, a contradiction. So the trunk keys of every detection avoid every key that occurs as a clean subtree in any T-derivation of a flipped window. The centered detector survives because its only clean subtrees are single letters.
+
+3. **Self-similarity.** Inside T, the path from the flip leaf to T's root is itself a dead trunk: every key is dead with respect to T's own derivations, by the argument of dead-trunk Lemma 1 with T in place of G. So classifying T's detections is the dead-trunk problem again, for a smaller grammar. It splits exactly as before:
+   - (i) trunk edges with long clean siblings, which need the pinned long predictor lemma (cf-predictor §6);
+   - (ii) trunks with only short siblings. With bounded emissions these are two-head automata on periodic streams, which need the rich/rigid bridge dichotomy of §6.
+
+4. **Counting dead keys (branching).** A key is dead with probability δ_A(p, q), and the parse has about n·|rules| choices of next key at each trunk level. Rigid nonterminals (centered, fraction tests) have δ bounded below, but along a trunk they repeat the *same* letter conditions. Rich nonterminals impose fresh conditions, but the trunk survives whenever n·δ ≫ 1. Counting kills a trunk only if dead keys of rich nonterminals have δ ≪ 1/n. That is plausible (deadness must hold for every length) but it is exactly route 3(i) again.
+
+5. **Long-range invariant tests (why only fractions) [written proof sketch].** A test position determined by the content of the streams from one end lies within one period of that end, or of a length-determined position, because the streams are periodic and walk statistics drift by D per period. That is the argument used for E in Proposition D and for the level-r tests tried here. Positions determined by the window length are affine in ℓ = s + tn with rational slopes (stratification). Extreme comparisons (Y_run) anchor the ends, not the flip. This is why the classification is the right conjecture, but it is not a proof for unbounded CFLs.
+
+**Conclusion of the wave.** The missing link does not lie below the conjecture. Given the dead trunk it is *equivalent in shape* to the original problem, restricted to one nonterminal, and it splits into the same two open lemmas: the pinned long predictor and the rich/rigid bridge dichotomy. No proof of either was found. Neither the 6000-grammar search nor the designed families gave a counterexample.
