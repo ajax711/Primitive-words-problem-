@@ -68,3 +68,17 @@ Propositions D and E and Y_run show what detectors can do:
 - Excursion chains catch everything while the windows stay short.
 
 None of these covers all flips once n is highly divisible and f is chosen adaptively (for example with w[f + n/2] = a). The missing theorem is a classification of what a fixed CFL can detect around a typical flip. It is plausibly a statement that CF detectors are combinations of modular tests at fixed fractions and extreme-feature tests, but it is not proved.
+
+## 5. Reduction to a detector classification [written proof of the reduction; the classification is a conjecture]
+
+**Fraction tests.** Let T test the letter at a fixed rational fraction r = p/q of the window, placed on the flip (for example the centre, r = ½). A clean window of the same class has length ℓ = s + tn. Its tested position moves by tnr ≡ k·n/q′ (mod n), where q′ is the number of residues of t allowed by the integrality and parity constraints (for example q′ = 1 for the centre with n odd, and q′ = 2 with n even). T is dead iff the clean windows of every nonzero shift class fail the test, i.e. w[f + kn/q′] equals the true letter for k = 1, …, q′−1. So, over the flip position f, T detects with density 2^{−(q′−1)}.
+
+**Why a test must sit on the flip.** Clean windows with t ≡ 0 (mod lcm of the denominators) read exactly the letters α reads, except at f. So a detector with no test at f accepts some clean window and is not dead.
+
+**Why one fraction is the CF limit (bounded case).** Two tests at distinct fixed fractions force a length relation among three blocks. That is not stratified, so by Ginsburg's theorem the bounded version is not CF (for example {x₁ c x₂ a y : |x₁| = |x₂|, |x₁cx₂| = |y|}). Tests inside free blocks have no fixed fraction. The parse can move them, but they cannot sit on the flip in every shift class.
+
+**Detector classification conjecture.** For every CFL T there are q_T ≥ 2 and ε_T(n) → 0 with the following property, along n with v_s(n) → ∞ for every prime s ≤ q_T. For random w, the set of flips f at which T is a two-margin long detector is, up to density ε_T(n), contained in ∪_{q ≤ q_T} {f : w[f + kn/q] = b for k = 1, …, q−1}. Y_run-type extreme-feature detectors are the ε_T part, and excursion detectors are short, so excluded.
+
+**The classification conjecture implies Q is not CF.** Take 𝒯 = {L(A) : A ∈ V} and q* = max q_T. Choose n with v_s(n) large for all s ≤ q*. Pick a flip f with w[f] = b and w[f + n/s] = a for every prime s ≤ q*. For random w these finitely many conditions have positive density, which exceeds Σ_T ε_T(n). Then f avoids every set in the classification: for each q ≤ q*, the term k = q/s with s a prime factor of q gives w[f + kn/q] = w[f + n/s] = a. So f has no two-margin long detector, and §4 applies. ∎
+
+This is the sharpest form of the single-flip program reached so far. Its open core is the classification: CFLs certify a flip only through one fraction test at the flip, plus o(1) extreme-feature tests. That is a statement about non-bounded CFLs on near-periodic words. The natural tool is pumping along full-period loops: a loop that inserts periods on both sides of the flip in ratio λ produces exactly the fraction tests. Turning that into a proof needs control of where the flip sits in T's own parse, which is the open point.
