@@ -35,15 +35,27 @@ Read `infinite-ambiguity/round6/CLAUDE_HANDOVER.md` **§0 only**; it is self-con
   - The centered language {x a y : |x| = |y|} and, in general, L_{s,e} = {u : s^{e+1} divides |u|, u not an s-th power} satisfy every local dead-trunk condition. Consequently any single-flip proof needs n with unbounded s-adic valuations and a flip chosen after seeing w.
   - The first-return language certifies short siblings.
 
-The single-flip line is **parked**, not refuted. Do not make it your main track (see §5).
+The single-flip line is **parked**, not refuted. Use it only as a source of parts (see §4).
 
 ## 4. Goal of Round 7
 
-The main aim is a **genuinely new, fully proved intermediate theorem** on the way to "Q is not CF". In priority order:
+Round 7 has **exactly two acceptable outcomes**:
 
-1. **Q is not metalinear** (not a finite union of products of linear languages). Stronger targets: Q is not of finite index, or Q is not metalinear of width 2. This is the main track. It is concrete, and unlike finite index, metalinearity can in principle be refuted inside a single bounded slice. Tools already in place: Lemma S (structure of linear/metalinear exponent sets) and Lemma F (face criterion), both in `context-free/reports/finiteindex.md` §§1–2. The repo's stated next step is a two-parameter Dickson / multi-scale argument; one-scale families provably fail (Barrier B2, §5 there). The first concrete question: **is Q ∩ (ab*)^6 linear?** Either answer is a result. A candidate obstruction to test (my guess, not checked anywhere in the repo): period-2 and period-3 certificates may not nest inside one linear derivation.
-2. **L1 as a standalone theorem about CFLs.** The statement is in handover §0. It needs no link to Q to be interesting. Evidence: 6000 random grammars produced no counterexample (`infinite-ambiguity/round6/scripts/search_pinned.py`). Proving the linear-grammar case alone counts.
-3. **Ambiguity lower bounds.** Improve Theorem P (Ω(√(log L/log log L))) toward a polynomial bound, or prove the conditional P′ (`PA/poly_S3P.md`) unconditionally.
+1. **Close the conjecture**: a complete proof that Q is not context-free, or a complete CFG for Q with soundness and coverage proved at every length.
+2. **A strictly better bound on the ambiguity of CFGs for Q**: an explicit improvement on Theorem P's Ω(√(log L / log log L)) (see §7 for the exact bar).
+
+Everything else is a means to one of these two ends, not an end in itself.
+
+**This is not a continuation of Round 6.** Do not just pick up the last open lemma. Run an aggressive, broad search for *any* viable route to one of the two outcomes, including routes nobody in this repository has tried. Candidate directions (a starting list, not a limit):
+
+- **New proof techniques for non-context-freeness**: tools from the literature on copy and power languages, such as Ogden variants with full-period insertion, the interchange lemma with periodic constraints, Parikh-image and semilinearity arguments on cleverly chosen regular intersections, and pumping across adaptive witnesses. Search the literature (Consensus, the web) for what has been proved about Q, the language of non-primitive words, Lyndon words, and similar sets, and for the tools used there.
+- **Closure-property reductions**: find a regular language R, a rational transduction, a homomorphism or an inverse homomorphism that sends Q to a language already known to be non-CF. Many earlier attempts failed on easy targets; a non-obvious target language is the point.
+- **Structural restrictions that might be all of CF on Q's slices**: metalinear or finite-index results (`context-free/reports/finiteindex.md`), since a proof that Q is not of finite index is a step toward ambiguity and structural bounds.
+- **Ambiguity amplification**: push Theorem P via better counting of forced distinct parse trees, polynomial facet heights (conditional Theorem P′ in `PA/poly_S3P.md`, which gives Ω(log L / log log L) if made unconditional), or new witness families.
+- **Round 6 pieces**: use them only if they plug directly into a route above. The lemmas L1 and L2 (Round 6 handover §0) are allowed targets only if you have a new idea for them.
+
+**Required first step for every agent: a 60-minute scouting wave.** Each agent lists at least five candidate routes. For each route it writes one paragraph: the statement it would prove, why it would imply one of the two outcomes, and the specific known barrier it must avoid (§5). Kill every route that hits a closed path. Rank the survivors and commit the list as `round7/reports/scout-<agent>.md`. Then work the top route.
+
 
 ## 5. Closed or parked paths: do not reopen
 
@@ -64,43 +76,53 @@ If you believe one of these closures is wrong, say so in a separate red-team rep
 
 ## 6. Logistics
 
-**Agents.** Run **three agents in parallel**, each on its own track and its own report files:
+**Agents.** Run **four agents in parallel**:
 
-| Agent | Track | First task |
-|---|---|---|
-| A (main) | §4.1 metalinear / finite index | Decide linearity of Q ∩ (ab*)^6 (exact cover search plus proof), then attempt a two-parameter Dickson criterion |
-| B | §4.2 pinned predictor L1 | Prove L1 for linear grammars via the two-head automaton reformulation (`round6/reports/local-detectors.md` §6) |
-| C | Audit and red team | Independently check, in order: dead-trunk Theorem 2 and Lemma 1, cf-predictor Theorem A and Proposition C, local-detectors Proposition E and the valuation barrier, Theorem P. Write one audit report per item |
+| Agent | Mandate |
+|---|---|
+| A | Close the conjecture: closure reductions and new non-CF techniques (literature-driven) |
+| B | Close the conjecture: structural route (metalinear, finite index, Parikh/slice arguments), aiming beyond them at full non-CF |
+| C | Better ambiguity bounds: improve Theorem P, or make P′ unconditional |
+| D | Red team: attack the other agents' claims as they appear, and audit the prerequisites they rely on (Theorem P first, since C builds on it) |
 
-Agent C must not have written the material it audits. If you have only one agent, run track A and spend about 20% of the time on C's first item.
+Each agent does its own scouting wave (§4), so the four agents may end up on different routes than their labels suggest. That is fine, as long as each route aims at one of the two outcomes. Agent D must not audit its own work.
 
-**Duration.** Each agent runs about **6 hours of active work**, organised in **waves of 60–90 minutes**. Every wave ends with a written, committed checkpoint (§8). Stopping rules:
-- If two consecutive waves produce no new proved lemma, no verified counterexample and no new barrier, stop that track. Write the handoff and switch to the next track in §4.
-- If a track hits a closed path from §5, stop and record the fact; do not push on.
-- Stop at once and report if you find what looks like a complete solution. It needs an audit before it is claimed.
+**Duration.** Each agent runs about **8 hours of active work**, in **waves of 60–90 minutes**. Every wave ends with a committed checkpoint (§8). Rules:
+- **Kill fast.** If a route goes two waves with no progress toward one of the two outcomes (no new lemma that the final proof would actually use), drop it and move to the next route on the scout list. Do not polish a stalled route.
+- If a route turns out to need a closed path from §5, drop it immediately and record why.
+- If you think you have a complete proof of either outcome, stop and hand it to Agent D for audit before claiming it.
 
 **Coordination.** Agents share nothing except the repository. Before each wave, run `git pull` and read new entries at the top of `round7/REGISTRY.md`. Never edit another agent's report; add your own.
 
-**Token discipline.** Read only the files named in this prompt and their direct dependencies. Do not reread the whole repository, do not re-derive settled results, and do not write repeated status summaries.
+**Token discipline.** Read only the files your route needs. Do not reread the whole repository, do not re-derive settled results, and do not write repeated status summaries.
 
-## 7. What counts as a result, and what does not
+## 7. What counts as a result (exact)
 
-**Counts:**
-- A theorem with a complete written proof, every step justified, and the quantifiers explicit. Mark it [written proof]. It becomes [audited] only after a different agent checks it and writes an audit report.
-- A counterexample or decision verified by **exact** computation (exact arithmetic, exhaustive or certified search) with a script that reproduces it. Mark it [computational].
-- A barrier: a proof that a stated method cannot work, ideally with an explicit object that defeats it.
-- A precise reduction, *if it reduces difficulty* (the target lemma is strictly more tractable than what it replaces, and you say why).
+**Only these two things count as a Round 7 result:**
 
-**Does not count:**
-- Conjectures, heuristics or "proof sketches" presented as results. They may be recorded, labelled [conjecture] or [assessment].
-- Numerical evidence (random sampling, small-n experiments) presented as proof. It is evidence only.
-- Reformulations equivalent in difficulty to the original. The Round 6 detector classification is an example, see handover §0.
-- Restating or re-proving anything listed in §2.
-- Results that depend on an unproved assumption without saying so (polynomial ambiguity, uniform cone radius, a literature claim not checked).
-- Anything about a fixed n or a fixed residue class of n presented as evidence about all of Q, unless the claim itself is about that slice.
-- A claim of closure without an audit pass following the checklist in `infinite-ambiguity/round6/infiniteambiguityprompt.md`.
+1. **Closing the conjecture.**
+   - Either a complete written proof that Q is not context-free, valid for every CFG (any ambiguity, any size).
+   - Or a CFG for Q, with written proofs of soundness (every generated word is primitive) and coverage (every primitive word is generated), at every length.
+2. **A strictly better ambiguity bound.** A complete written proof that every CFG for Q (or every cycle-free CFG for Q, matching Theorem P's setting) has ambiguity A_G(L) ≥ f(L) for infinitely many L, where f(L)/√(log L / log log L) → ∞. Examples that qualify:
+   - Ω((log L)^c) for any c > 1/2;
+   - Ω(log L / log log L), the conditional P′, made unconditional;
+   - any polynomial or super-polynomial lower bound.
 
-**Status labels to use:** [written proof], [audited], [computational], [barrier], [conjecture], [assessment].
+   A bound for a restricted grammar class does **not** qualify unless the class contains all CFGs for Q.
+
+In addition, either result must pass an independent audit by a different agent, using the checklist in `infinite-ambiguity/round6/infiniteambiguityprompt.md`, before it is reported as done. Until then label it [written proof, awaiting audit].
+
+**Does not count as a result** (it may still be recorded, but report it as no result):
+- Partial or intermediate theorems (not metalinear, not of finite index, lemma L1, new structure lemmas) unless they come with the deduction of one of the two outcomes.
+- Barriers, counterexamples to methods, and refuted lemmas. They are worth recording, but they are not results.
+- Reductions or reformulations, however clean, that leave the main gap open.
+- Conjectures, heuristics, proof sketches, and numerical or random-sample evidence.
+- Bounds equal to or weaker than Theorem P, or bounds that rely on an unproved assumption (polynomial ambiguity, uniform cone radius, an unchecked literature claim).
+- Anything restricted to a fixed n, a fixed residue class of n, or a bounded slice, unless it is part of a complete proof of an outcome.
+- Re-proofs of anything in §2.
+
+**Status labels:** [written proof, awaiting audit], [audited], [computational], [barrier], [conjecture], [assessment]. Only [audited] items of type 1 or 2 above count as Round 7 results.
+
 
 ## 8. Where and how to save work
 
@@ -128,7 +150,7 @@ git ls-remote origin refs/heads/claude/magical-allen-ch9hzl
 ## 9. Final report (each agent, at the end)
 
 Give, briefly:
-1. The strongest result obtained, with its status label and file.
+1. Whether either outcome (§7) was reached. If not, say "no result" plainly, then give the strongest intermediate finding with its status label and file.
 2. Any counterexample or barrier found.
 3. The exact unresolved lemma for the track, stated precisely.
 4. Which assumptions failed.
