@@ -13,8 +13,8 @@ span W_n.
 ## 0. Literature actually read this wave
 
 I read the following (abstract or full text, as stated). Everything else below is from memory and is marked so.
-- Koga, *Dense languages and non primitive words*, Acta Cybernetica 25 (2022) 717–731. Full text of §§1–3 read
-  (pdftotext). Main Theorem 2.3: if L lies in the regular closure Γ(TL) of the thin languages and L is dense, then for all
+- Koga, *Dense languages and non primitive words*, Acta Cybernetica 25 (2022) 717–731. Correction: I read the first
+  150 lines of the pdftotext extract, which ends partway into §3, not §§1–3 in full. Main Theorem 2.3: if L lies in the regular closure Γ(TL) of the thin languages and L is dense, then for all
   u, v there are z ∈ Σ*vΣ* and p ≥ 1 with (zu)^{pn} z ∈ L for every n. It also records that Sin'ya's Claim 1.1
   ("a CFL of density 1 contains a regular subset of positive density") is **false**, with counterexample
   {v : |v|_a ≤ 2|v|_b}.
@@ -101,8 +101,8 @@ the b's of one gap can be paired by the stack only once. (For binary words, conj
 So the cheap construction does not exist, and A2 is not killed. This is why `all-counts.md` needs signed sums.
 
 *Partial lemma (outside the periodic span).* Let W_n = Σ_{p|n} V_p ⊆ ℚⁿ, where V_p is the space of vectors invariant
-under the cyclic shift σ^{n/p}. Put f = ∏_{p|n} (1 − σ^{n/p}) e₀, an integer vector with entries of absolute value at
-most 2^{ω(n)} ≤ n. Then the language of words in (ab*)ⁿ whose cyclic gap vector x has ⟨σ^j f, x⟩ ≠ 0 for some j is CF,
+under the cyclic shift σ^{n/p}. Put f = ∏_{p|n} (1 − σ^{n/p}) e₀, an integer vector with entries in {−1, 0, 1} (the subset sums Σ_{p∈T} n/p are distinct mod n; D's nit, replacing the
+weaker bound 2^{ω(n)} stated here first). Then the language of words in (ab*)ⁿ whose cyclic gap vector x has ⟨σ^j f, x⟩ ≠ 0 for some j is CF,
 with a grammar of size polynomial in n. It contains exactly the gap vectors outside W_n, and all of these are primitive.
 *Proof.* For v ∈ V_q, ⟨σ^j f, v⟩ = ⟨e₀, σ^{−j}∏_p(1 − σ^{−n/p}) v⟩ = 0 because (1 − σ^{−n/q}) v = 0. So every vector of
 ⋃_p V_p, hence of W_n, is orthogonal to all shifts of f, and a vector with a nonzero product is outside W_n, in particular
@@ -111,7 +111,7 @@ vanishes exactly when some p | n divides k. V_p is spanned by the characters of 
 spanned by the characters with gcd(k, n) > 1. The shifts of f span the characters with gcd(k, n) = 1, that is W_n^⊥.
 Hence x ∉ W_n gives some j with ⟨σ^j f, x⟩ ≠ 0. For fixed j the test is a one-counter scan that adds f_{i−j} per b in
 gap i, with a nondeterministic guess of the sign. Its size is O(n · max|f|) = O(n²). The union over the n values of j
-has size O(n³). ∎
+has size O(n³). This counts PDA size; the equivalent CFG is larger but still polynomial (D's nit). ∎ [audited] (D)
 
 *Status of A2.* Every primitive gap vector outside W_n is covered with polynomial size. The whole question is about
 primitive vectors **inside** W_n (the devil region of `R2`). There a single linear test is impossible: every functional
@@ -132,7 +132,9 @@ Killed: A4, A5, A6.
 
 ## 4. Addendum after wave 3
 
-- A1 killed: `sandwich-A.md` (the sandwich statement is stronger than the conjecture, and in the single-flip program it has
+*Pointer (wave 4):* A2 was reopened at the coordinator's request; see `size-A.md`.
+
+- A1 killed: `sandwich-A.md` (the sandwich statement is not known to follow from the conjecture, and in the single-flip program it has
   strictly weaker hypotheses, Lemma S there).
 - A2 dropped [assessment]. Literature checked: Filmus (IPL 2011), Gruber–Holzer–Wolfsteiner (2018), Mengel et al. (2025),
   Lavado–Pighizzini–Seki (2012), abstracts only. Known CFG-size lower bounds for explicit languages are rectangle and

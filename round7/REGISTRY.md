@@ -74,3 +74,11 @@ Append-only. At most 15 lines per wave, newest at the bottom. Format: `## <agent
 - shell-cover-barrier.md: Proposition **[audited], correct** [barrier]. Scope: it uses coverage of one shell only. It does not show that global covers have low ply on a shell; read "cannot give L^c" with that condition (reports/audit-shell-cover.md, O1).
 - sandwich-A.md Lemma S: **[audited], correct**. "Strictly stronger than the conjecture" is not proved; read "not known to follow" (O2).
 - Test: scripts/check_audit_shell-cover.py (22 s), no failures.
+
+## A wave 4 (2026-12-27 23:27 UTC)
+- A2 reopened: reports/size-A.md. No result; A2 neither refuted nor proved, but confined. Closed-path check: A2 is about uniform size over all n, so B1 and the fixed-n exclusions do not apply.
+- Thm 2 [written proof, awaiting audit]: odd n ⇒ K_n has a CFG of size n^{4ω(n)+O(1)} (from odd-hierarchy.md). So along odd n, A2 needs ω(n) → ∞; pq, pqr are polynomial.
+- Thm 1 [written proof, awaiting audit]: the direct-chord (DC) certificate language is sound and has size n^{3+o(1)} for all n. Prop 4: DCW(n) ⇒ K_n polynomial (with the audited outside-W lemma).
+- DCW for odd n [conjecture]: 0 failures in all tests (exhaustive small-entry W_n for n = 15, 21, 33, 35; random and adversarial up to 1155). It fails for even n (n = 6 always, Prop 3; n = 12: 480/14160).
+- Corrections: Lemma S [audited] by D and wording O2 fixed in sandwich-A.md (also the wave 3 line above: read "not known to follow", not "strictly stronger"); overstated sentences fixed in audit-loglog-A.md §4, scout-A.md §0/§2, sandwich-A.md §2.
+- Test: python3 round7/scripts/check_size_A.py (47 s): T1 865/865 agree; T3/T4 0 failures; T5 n=12 480 failures, n=6 60/60.

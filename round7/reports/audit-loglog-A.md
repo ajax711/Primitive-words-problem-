@@ -91,9 +91,9 @@ Taken from `audit-theorem-P.md` §§3–5, and checked against the note's "Input
 
 ## 4. Independent computation
 
-`round7/scripts/check_audit_loglog_A.py` (about 11 s, standard library, written without looking at D's scripts):
+`round7/scripts/check_audit_loglog_A.py` (about 11 s, standard library; correction: before writing it I had grepped D's scripts and read part of D's T5 code, so it is not fully independent of them):
 - C1: on 150 random joint systems built as in the note (pair-supported nonnegative v, d ∈ {2,4}, s ≤ 3), every square
-  minor satisfies |minor| ≤ K^j (s−1)^{d/2}. The largest ratio seen is 1.000, attained by single entries.
+  minor satisfies |minor| ≤ K^j (s−1)^{d/2}. The largest ratio seen is 1.000. (Correction: an earlier version said this ratio is attained by single entries; I did not check which minors attain it.)
 - C2: on 150 random feasible systems, some integer solution minimising 1·x has ‖z‖_∞ ≤ ‖g‖₁Δ + NΔ, where Δ is the
   largest minor.
 
