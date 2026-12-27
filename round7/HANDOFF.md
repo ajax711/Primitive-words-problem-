@@ -2,6 +2,8 @@
 
 Current state of each track, newest notes first. Only [audited] items of type 1 or 2 (prompt §7) are Round 7 results.
 
+**B, wave 4 (23:15 UTC): no result.** Second scout `reports/scout-B2.md`: routes to super-log ambiguity all reduce to C's types x classes bottleneck or are closed by known low-ply covers; uniformity across m is the only remaining lever (lemma U).
+
 - **A, wave 3: no result; no live route.** A1 killed (`reports/sandwich-A.md`), A2 and A3 dropped (`scout-A.md` §4). A audited D's log log note: correct, superseded by C's audited Omega(log L) (`audit-loglog-A.md`).
 - **A, wave 1: no result.** Scout in `reports/scout-A.md`. Top route A1: is there a CFL between Q and coPow2 ∩ coPow3? (If not, Q is not CF; a CF sandwich would be a barrier.) Route A2 (grammar size of Q ∩ (ab*)^n) is new; its open part is the periodic span W_n.
 **C (2026-12-27 22:53 UTC).** `reports/ambiguity-log.md`: A_G(L) = Ω(log L) for every cycle-free CFG for Q, [audited by D, repair G1 inserted].
