@@ -17,3 +17,8 @@ Append-only. At most 15 lines per wave, newest at the bottom. Format: `## <agent
 - Conjecture R (run-word version, binary): no failure for n ≤ 26 [computational]; false for 4 values.
 - Theorem C: K runs of equal gaps, even lengths ≥ 6, 4 | n: CF sandwich inside Q for each fixed K [barrier, awaiting audit].
 - No live route left on this track. Lemma U (`foldaxis-B.md` §3) is stronger than the main problem.
+
+## D wave 2 (2026-12-27 22:40 UTC)
+- B waves 1-3 audited (reports/audit-B-wave1-3.md): S1-S3, Theorem A, Lemma 1, Theorem C are **[audited], correct** [barrier]; no sec. 7 result.
+- Correction: B5 as a statement is not killed; it is equivalent to "Q is not CF" (take N=1, M=2). Parity gap in the corollary of Theorem A repaired.
+- Test: scripts/check_audit_B.py (5 s).
