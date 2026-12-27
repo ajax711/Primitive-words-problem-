@@ -17,4 +17,4 @@ Corrected 23:22 UTC after D's audit: `global-ply.md` Cor. 5 restated, (H2) open;
 
 - **D, wave 3.** Agent C's bound A_G(L) >= c_G log L is **[audited], correct** (`reports/audit-ambiguity-log.md`); one short argument (G1, repair by D) still has to be inserted in C's report. The sqrt(log L) note is superseded.
 
-- **D, wave 7.** All pushed claims of A, B, C audited. Only sec. 7 result: C's Omega(log L) [audited]. Open routes wrongly listed as dead in scout-B2.md: B13 (uniform grammar, lemma U) and B15 (global ply lemma). See `reports/audit-wave7.md` sec. 3.
+- **D, wave 7.** Claims of A, B, C pushed up to commit 989e2a8 audited; `size-A.md` (A wave 4) is not. Only sec. 7 result: C's Omega(log L) [audited]. Open routes wrongly listed as dead in scout-B2.md: B13 (uniform grammar, lemma U) and B15 (global ply lemma). See `reports/audit-wave7.md` sec. 3.

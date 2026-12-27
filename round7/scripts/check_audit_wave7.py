@@ -108,3 +108,40 @@ def members(M,free):
     return c
 v=[members(M,False) for M in range(1,3001)]
 print('4 words 2^a1 3 2^a2 3 .. with a_{i+1}=2a_i of length M<=3000: mean %.2f, max %d'%(sum(v)/len(v),max(v)),'; with a_1=1 and a free tail:',[members(M,True) for M in(10,100,1000,3000)])
+# 5 integer version of the alternation claim: residue digits 0..r-1, coefficient of v* = eps(tau_s-tau_t), M=4, all diagonal points 0..11
+def tau(u,r):
+    lam=0
+    for l in range(len(u)-1,0,-1):
+        v=u[l]-lam
+        if v<0: return None
+        lam=v//r[l-1]
+    return u[0]-lam if u[0]>=lam else None
+c=0
+for s in itertools.product((2,3),repeat=3):
+    for t in itertools.product((2,3),repeat=3):
+        if s!=t and altern(s,t):
+            sg=set()
+            for u in itertools.product(range(12),repeat=4):
+                a,b=tau(u,s),tau(u,t)
+                if a is not None and b is not None: sg.add((a>b)-(a<b))
+            assert not {1,-1}<=sg; c+=1
+# non-residue offsets break it for small v*: M=2, s=3, t=2, y-digit 2+2j instead of 0/1
+s,t=3,2; both=set()
+for dy in range(0,8):
+    for u in itertools.product(range(12),repeat=2):
+        dx=u[1]%s
+        if u[1]>=dy and (u[1]-dy)%t==0:
+            a=u[0]-(u[1]-dx)//s; b=u[0]-(u[1]-dy)//t
+            if a>=0 and b>=0 and a!=b: both.add((dy<2,a>b))
+assert (True,False) not in both and {(False,True),(False,False)}<=both
+print('5 residue digits: constant sign on',c,'alternating pairs; with larger offsets both signs occur')
+# 6 configurations (u,i), alternately reversed: windows of length l+... that show all 2^l words
+for l in (2,3):
+    fam=[]
+    for u in itertools.product('01',repeat=l):
+        w=''
+        for i in range(2**l):
+            b=''.join(u)+'#'+format(i,'0%db'%l)+'$'; w+=b if i%2==0 else b[::-1]
+        fam.append(w)
+    need=next(W for W in range(1,len(fam[0])+1) if all(len({w[p:p+W] for w in fam})==2**l for p in range(len(fam[0])-W+1)))
+    print('6 l',l,'least window length showing all 2^l patterns everywhere:',need,'block length',2*l+2); assert need<=4*l+4

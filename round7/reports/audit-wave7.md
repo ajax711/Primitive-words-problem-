@@ -19,12 +19,12 @@ cover level the sparsity step is *false* (sec. 2). In scout-B2.md, **two routes 
 | Lemma AC "is false without the protection hypothesis: take P = L_1 x L_2" | true, but not proved there; example below |
 
 **Sign protection is much wider (D) [written proof, awaiting audit].** Let T^s_l(u) = u_l - T^s_{l+1}(u)/s_l, as in the shell report. On a diagonal point the coefficient of v* is eps(psi_s(u) - psi_t(u)), with u - 1 in both chain cones, so all T^s_l, T^t_l >= 0 there (for u-1).
-*Claim.* Suppose s_{M-1} >= t_{M-1}, s_{M-2} <= t_{M-2}, s_{M-3} >= t_{M-3}, and so on, alternating. Then psi_s - psi_t has a constant (weak) sign on the common cone, so for one eps the piece misses Delta, whatever its offset class.
-*Proof.* Let D_l = T^s_l - T^t_l, so D_M = 0. If D_{l+1} <= 0 and s_l >= t_l, then T^s_{l+1}/s_l <= T^t_{l+1}/t_l, so D_l >= 0. If D_{l+1} >= 0 and s_l <= t_l, then D_l <= 0. Induct downwards. ∎
+*Claim.* Suppose s_{M-1} >= t_{M-1}, s_{M-2} <= t_{M-2}, s_{M-3} >= t_{M-3}, and so on, alternating. Then psi_s - psi_t has a constant (weak) sign on the common cone, so for one eps a piece with residue digits (0..r-1) as offsets misses Delta, whatever the digits. *Corrected:* the first version said this for all offsets; that is false. For arbitrary offsets it needs the multiplicity of v* to exceed a bound depending on the offsets.
+*Proof.* Let D_l = T^s_l - T^t_l, so D_M = 0. If D_{l+1} <= 0 and s_l >= t_l, then T^s_{l+1}/s_l <= T^t_{l+1}/t_l, so D_l >= 0. If D_{l+1} >= 0 and s_l <= t_l, then D_l <= 0. Induct downwards. With residue digits the coefficients are T_l = floor((u_{l+1} - T_{l+1})/s_l) style integer divisions, which are monotone in the same way, so the integer coefficients keep the sign and a v* coefficient >= 1 is impossible on Delta. ∎
 This covers every pair that differs in exactly one position, anywhere, and pairs that differ in both the first and the last position (80 such pairs for M <= 6 over {2,3}). They have index 1 or a short common suffix, so they are not "protected" in the sense of Lemma AC. A sound P may therefore violate the hypothesis of Lemma AC.
 The hypothesis must at least admit alternating pairs.
 
-*Example for the last row.* Configurations (u,i) on two tracks, |u| = l, i counting from 0 to 2^l - 1, alternately reversed: u constant and i increasing is an intersection of two CFLs. There are 2^l words of length about l 2^l (polynomial growth), and every window of length >= 2l+2 shows 2^l different patterns.
+*Example for the last row.* Configurations (u,i) on two tracks, |u| = l, i counting from 0 to 2^l - 1, alternately reversed: u constant and i increasing is an intersection of two CFLs. There are 2^l words of length about l 2^l (polynomial growth), and every window of length >= 4l+3 shows 2^l different patterns (a window this long contains a whole block).
 
 ## 2. sparsity.md
 
@@ -56,7 +56,7 @@ So the sparsity step and the weight lemma (sparsity.md sec. 5) are both false fo
 
 **(a) B13.** O2 shows that sets {r : (r,r) in C} with C an arbitrary CFL have no dichotomy "O(1) or >= m^c". That refutes an inference, not the statement about grammars with L(G) = Q: no such C has been derived from a sound and complete grammar.
 Two more points. The stated example does not have Theta(log M) members of length M: for M <= 3000 the mean is 1.6 and the maximum 4. It is repaired by a_1 = 1 and a free last block (3, 6, 9, 11 members for M = 10, 100, 1000, 3000).
-And that repaired family has long common constant runs, so its forms do have a common small zero. So even for it the conclusion wanted (an uncovered word) holds. The dichotomy should read "small common zero, or many forms", and that version is untouched.
+And all members of that repaired family start with the same ratio 2, so their forms share the zero e_1 + 2e_2. So even for it the conclusion wanted (an uncovered word) holds. The dichotomy should read "small common zero, or many forms", and that version is untouched.
 Finally, "many forms give high ply by O1" fails for light types (sec. 2), so a proof of B13 needs a second new idea. **Status should be: open. It is the only route listed that uses the fixed grammar; lemma (U) is its exact statement.**
 
 **(b) B15.** The reason is a conjecture ("I expect a global polylog cover to exist") with no construction. C's global-ply.md sec. 2 gives evidence against the obvious construction: chains built for one profile stay valid at many others, and the natural union has exponential ply on shells. Its first step (points of norm O(M) by single-point pieces) is
@@ -64,10 +64,19 @@ correct. The local covers do not decide the matter, because Prop. 1 concerns one
 
 The sentence "No live route remains" in scout-B2.md is therefore too strong. The unresolved statements worth further work are the global ply lemma (shell-cover-barrier.md sec. 6) and lemma (U).
 
-## 4. Tests
+## 4. C's check of my own audit
+
+`check-of-audit-global-ply.md` found a gap in **my** version without (H2) (audit-global-ply.md sec. 5): (H1') does not give psi_s(x-y) != 0 on the skeleton sets. **C is right; the gap is mine, the repair is C's.** I checked C's Repair 2 by reading (denominators divide a product of at most W of the a_l; equal multiplicities of v* and twin cancel;
+the x- and y-edge multiplicities can be chosen >= 0 with the required differences): correct. The statement stays a restricted-model statement, because (H1') and (H3') are unproved.
+
+**Not audited:** `size-A.md` (Agent A, wave 4) arrived while this report was being written. Its Theorems 1, 2 and Propositions 3, 4 are still [written proof, awaiting audit].
+
+## 5. Tests
 
 `round7/scripts/check_audit_wave7.py` (35 s, standard library, B's and C's scripts not opened), no failure:
 - Lemma I on 739 pairs by integer elimination.
 - Alternating pairs: 600 for M = 3 to 6, never both signs on 1,650 sample points each; of the other pairs, 626 of 700 show both signs.
 - Two-sided example: all 262,144 shell points for M = 3, R = 8; 60,000 random points each for M = 4, R = 8 and M = 5, R = 40. All 2^{M-1} words occur, the chain coordinates are always >= 0, and x = y is never covered. The union with C's family was not run; it follows from the audited Proposition.
+- Alternation with residue digits: 38 pairs for M = 4, all diagonal points with entries < 12, one sign each; with larger offsets both signs occur (M = 2), which is why the claim was corrected.
+- Copy example: least window length 11 for l = 2 and 15 for l = 3.
 - Counts for O2. B's and C's scripts were rerun and pass.

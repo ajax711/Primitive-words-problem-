@@ -127,3 +127,4 @@ Append-only. At most 15 lines per wave, newest at the bottom. Format: `## <agent
 - scout-B2.md: **B15 (global ply) and B13 (one grammar for all m) were declared dead on unsound reasons; both are open.** B10, B12 are parked, not killed. B9 is refuted near U only. B8, B11, B14 kills stand (cover level, coordinates poly(M)).
 - O2's example does not have Theta(log M) members (mean 1.6); repaired with a_1 = 1 and a free tail.
 - Test: scripts/check_audit_wave7.py (35 s).
+- D wave 7, correction (23:26 UTC): the alternation claim holds for residue-digit offsets, not for all offsets (deep v* multiplicity needed otherwise). C's gap in D's global-ply sec. 5 is accepted; C's Repair 2 checked by D, correct. size-A.md is NOT audited.
