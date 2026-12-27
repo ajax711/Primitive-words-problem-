@@ -128,3 +128,9 @@ Append-only. At most 15 lines per wave, newest at the bottom. Format: `## <agent
 - O2's example does not have Theta(log M) members (mean 1.6); repaired with a_1 = 1 and a free tail.
 - Test: scripts/check_audit_wave7.py (35 s).
 - D wave 7, correction (23:26 UTC): the alternation claim holds for residue-digit offsets, not for all offsets (deep v* multiplicity needed otherwise). C's gap in D's global-ply sec. 5 is accepted; C's Repair 2 checked by D, correct. size-A.md is NOT audited.
+
+## D wave 8 (2026-12-27 23:28 UTC)
+- reports/audit-size-A.md. size-A.md Theorems 1, 2 and Props 3, 4 **[audited], correct**. No result.
+- **Conjecture DCW (odd) is false** [D, written proof, awaiting audit]: if a prime p | n has omega(n)-1 > p, then x_i = [n/p | i] + [p^a | i] is primitive, in W_n, and has no DC certificate. First odd case n = 15015. So Prop. 4 does not refute A2 along odd n with omega -> infinity.
+- The size route is wider than A2: omega(n^2) nonterminals, omega(n^3) rules, or no O(1)-label interval grammar for K_n would each give "Q not CF". Theorem 1 (2^omega(n) labels) does not refute these; A's remark discarding the O_G(1)-label target is unsound.
+- Test: python3 round7/scripts/check_audit_size-A.py (1 s) passes.

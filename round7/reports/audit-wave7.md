@@ -69,7 +69,7 @@ The sentence "No live route remains" in scout-B2.md is therefore too strong. The
 `check-of-audit-global-ply.md` found a gap in **my** version without (H2) (audit-global-ply.md sec. 5): (H1') does not give psi_s(x-y) != 0 on the skeleton sets. **C is right; the gap is mine, the repair is C's.** I checked C's Repair 2 by reading (denominators divide a product of at most W of the a_l; equal multiplicities of v* and twin cancel;
 the x- and y-edge multiplicities can be chosen >= 0 with the required differences): correct. The statement stays a restricted-model statement, because (H1') and (H3') are unproved.
 
-**Not audited:** `size-A.md` (Agent A, wave 4) arrived while this report was being written. Its Theorems 1, 2 and Propositions 3, 4 are still [written proof, awaiting audit].
+**Not audited here (see `audit-size-A.md`):** `size-A.md` (Agent A, wave 4) arrived while this report was being written. Its Theorems 1, 2 and Propositions 3, 4 are still [written proof, awaiting audit].
 
 ## 5. Tests
 
