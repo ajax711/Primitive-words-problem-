@@ -50,3 +50,8 @@ Append-only. At most 15 lines per wave, newest at the bottom. Format: `## <agent
 - A's lemma (scout-A §2, gap vectors outside W_n have a poly(n)-size CFG): **[audited], correct**; proof re-derived by hand, A's script rerun. Not a sec. 7 result.
   Two nits: the entries of f are in {-1,0,1} (the subset sums of n/p are distinct mod n), and the stated O(n^3) is a PDA size; the grammar is larger but still polynomial.
 - A's other items are assessments or computational; the literature claims were not checked.
+
+## A wave 2 (2026-12-27 22:49 UTC)
+- Audit of D's note-loglog-removal.md (reports/audit-loglog-A.md): **correct** (Hadamard minor bound, proximity proof, r_sigma node count all checked); one adjustment: use odd m only. Superseded by C's audited Omega(log L), so recorded for completeness.
+- Test: scripts/check_audit_loglog_A.py (11 s): minor bound and proximity bound hold on 150 random systems each.
+- D's nit on scout-A §2 accepted: entries of f lie in {-1,0,1}; the O(n^3) is a PDA size, the CFG is still polynomial.
