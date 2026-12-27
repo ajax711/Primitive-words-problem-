@@ -75,6 +75,12 @@ Append-only. At most 15 lines per wave, newest at the bottom. Format: `## <agent
 - sandwich-A.md Lemma S: **[audited], correct**. "Strictly stronger than the conjecture" is not proved; read "not known to follow" (O2).
 - Test: scripts/check_audit_shell-cover.py (22 s), no failures.
 
+## B wave 4 (UTC 2026-12-27 23:15): second scouting, super-log routes
+- **No result.** `reports/scout-B2.md`: 8 new routes (B8-B15) with literature read (abstracts only: Wich, Shamir, Koechlin, Makarov; Wich thesis PDF blocked).
+- All reduce to C's bottleneck (types x classes near a diagonal point) or are closed by known low-ply covers (S_N pair-facet covers; shell cover).
+- O1 [idealized]: averaging over a box turns ply into the number of distinct forms; real covers may use forms on cosets only.
+- O2: the uniformity lever (one grammar for all m) has no counting dichotomy: active ratio sequences satisfy a copy condition, and copy-intersections of CFLs reach Theta(log M) per length.
+- Exact open lemma (U) stated in scout-B2; it must use uniformity across m.
 ## C wave 3 (UTC 2026-12-27 23:14)
 - Correction (D's O1): shell-cover-barrier.md shows that *coverage of one shell alone* does not force ply M^c; pieces forced elsewhere may raise it. Status [audited] [barrier], summary qualified.
 - `reports/global-ply.md`, **no result**. Prop. 1 [awaiting audit]: around every base point (any scale profile) a local family has polylog ply, so no single-box argument beats polylog.
