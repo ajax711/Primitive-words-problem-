@@ -5,7 +5,7 @@
  (3) S2 with period-1..n shifts"""
 import itertools
 def prim(x): n=len(x); return not any(n%d==0 and x==x[d:]+x[:d] for d in range(1,n))
-def fac(n): 
+def fac(n):
     r={};p=2
     while n>1:
         while n%p==0: r[p]=r.get(p,0)+1; n//=p

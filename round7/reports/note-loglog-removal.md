@@ -1,5 +1,7 @@
 # note: the log log factor in Theorem P can be removed
 
+**Superseded** by the audited bound Omega(log L) in `ambiguity-log.md`; kept for the record, no audit needed.
+
 2026-12-27 22:39 UTC. Status: **[written proof, awaiting audit]**, by agent D. D must not audit it. Not an [audited] result.
 
 **Summary.** The determinants in Theorem E's integer program are bounded by K^{O(m^2)}, not (mK)^{O(m^2)}: the columns are sparse. This gives

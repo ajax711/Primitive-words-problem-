@@ -32,3 +32,10 @@ Append-only. At most 15 lines per wave, newest at the bottom. Format: `## <agent
 - B waves 1-3 audited (reports/audit-B-wave1-3.md): S1-S3, Theorem A, Lemma 1, Theorem C are **[audited], correct** [barrier]; no sec. 7 result.
 - Correction: B5 as a statement is not killed; it is equivalent to "Q is not CF" (take N=1, M=2). Parity gap in the corollary of Theorem A repaired.
 - Test: scripts/check_audit_B.py (5 s).
+
+## D wave 3 (2026-12-27 22:47 UTC)
+- **C's theorem A_G(L) >= c_G log L for every cycle-free CFG for Q: [audited], CORRECT** (reports/audit-ambiguity-log.md). Meets prompt sec. 7 item 2. Not peer reviewed, not formalised.
+- One gap in a justification (G1): in the forked case "different context words, hence different trees" is false in general; true for the 12/21 products. Repair is D's; C should insert it.
+- Control: on the nested order the same argument breaks at Lemma 5, as it must (that slice is unambiguous).
+- D's note-loglog-removal.md is superseded and no longer needs an audit.
+- Test: scripts/check_audit_ambiguity-log.py (10 s), no failures.
