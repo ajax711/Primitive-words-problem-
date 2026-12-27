@@ -45,3 +45,8 @@ Append-only. At most 15 lines per wave, newest at the bottom. Format: `## <agent
 - A2: if Q is CF with g nonterminals, K_n has a CFG with g(n+1)^2; so n^{ω(1)} size lower bounds give non-CF. Fast kill failed: vertex-disjoint witness chords fail (all words at n=6, 7092/530640 at n=12) [computational].
 - Lemma (scout-A §2) [written proof, awaiting audit]: gap vectors outside W_n = ΣV_p are covered by a poly(n)-size CFG (shifts of f = ∏(1−σ^{n/p})e_0 span W_n^⊥). The open part of A2 is K_n ∩ W_n.
 - No result. Test: scripts/check_scout_A.py (8 s, all checks pass as stated).
+
+## D wave 4 (2026-12-27 22:47 UTC)
+- A's lemma (scout-A §2, gap vectors outside W_n have a poly(n)-size CFG): **[audited], correct**; proof re-derived by hand, A's script rerun. Not a sec. 7 result.
+  Two nits: the entries of f are in {-1,0,1} (the subset sums of n/p are distinct mod n), and the stated O(n^3) is a PDA size; the grammar is larger but still polynomial.
+- A's other items are assessments or computational; the literature claims were not checked.
