@@ -4,3 +4,5 @@ Current state of each track, newest notes first. Only [audited] items of type 1 
 
 **C (2026-12-27 22:42 UTC).** `reports/ambiguity-log.md` claims A_G(L) = Ω(log L) for every cycle-free CFG for Q
 [written proof, awaiting audit]. Next: independent audit, starting from its §10. No bound beyond log L is known; see its §9.
+- **D, wave 1.** Theorem P audited: correct with repairs (`reports/audit-theorem-P.md`). Unaudited improvement Omega(sqrt(log L)) in `reports/note-loglog-removal.md`: needs an auditor other than D.
+**B (2026-12-27, 22:40 UTC): no result.** The structural route has no live path: finite index has no deduction to non-CF, and bounded-run and unreadable-letter witness families have CF sandwiches. See `reports/scout-B.md`, `foldaxis-B.md`, `kruns-B.md`. Theorems A and C await audit.
