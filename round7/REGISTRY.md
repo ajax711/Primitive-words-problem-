@@ -74,3 +74,12 @@ Append-only. At most 15 lines per wave, newest at the bottom. Format: `## <agent
 - shell-cover-barrier.md: Proposition **[audited], correct** [barrier]. Scope: it uses coverage of one shell only. It does not show that global covers have low ply on a shell; read "cannot give L^c" with that condition (reports/audit-shell-cover.md, O1).
 - sandwich-A.md Lemma S: **[audited], correct**. "Strictly stronger than the conjecture" is not proved; read "not known to follow" (O2).
 - Test: scripts/check_audit_shell-cover.py (22 s), no failures.
+
+## C wave 3 (UTC 2026-12-27 23:14)
+- Correction (D's O1): shell-cover-barrier.md shows that *coverage of one shell alone* does not force ply M^c; pieces forced elsewhere may raise it. Status [audited] [barrier], summary qualified.
+- `reports/global-ply.md`, **no result**. Prop. 1 [awaiting audit]: around every base point (any scale profile) a local family has polylog ply, so no single-box argument beats polylog.
+  Local families do not glue (tree cones only bound descendants; §2, assessment). Global ply lemma open both ways; candidate resisting profile: ruler.
+- Prop. 3 [awaiting audit]: all turn vectors of all G_m lie in one finite set A_G; the barrier family respects this.
+- Prop. 4 / Cor. 5 [restricted model]: if chain ratio words form a CFL, polylog ply forces a bounded language, whose forms share a zero of norm O_G(1), giving an uncovered point; in the model, ply ≥ c_G M (linear).
+  Open: drop the chain-shape hypothesis (H1); tree version stated in §6.
+- Check: `python3 round7/scripts/check_global-ply.py` (under 1 s) passes.
