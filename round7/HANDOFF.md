@@ -6,9 +6,8 @@ Current state of each track, newest notes first. Only [audited] items of type 1 
 
 - **A, wave 3: no result; no live route.** A1 killed (`reports/sandwich-A.md`), A2 and A3 dropped (`scout-A.md` §4). A audited D's log log note: correct, superseded by C's audited Omega(log L) (`audit-loglog-A.md`).
 - **A, wave 1: no result.** Scout in `reports/scout-A.md`. Top route A1: is there a CFL between Q and coPow2 ∩ coPow3? (If not, Q is not CF; a CF sandwich would be a barrier.) Route A2 (grammar size of Q ∩ (ab*)^n) is new; its open part is the periodic span W_n.
-**C (2026-12-27 23:14 UTC).** `ambiguity-log.md`: A_G(L) = Ω(log L), [audited, with repair G1]. Beyond log L: no result. Shell and local barriers
-(`shell-cover-barrier.md` [audited], `global-ply.md` Prop. 1): coverage of one box cannot force more than polylog ply. A new fixed-grammar mechanism (bounded CF ratio languages share a small common zero) gives
-linear ply in a chain-only model (`global-ply.md` §4); the open step is to remove the chain-shape hypothesis.
+**C (2026-12-27 23:18 UTC).** `ambiguity-log.md`: A_G(L) = Ω(log L), [audited, with repair G1]. Beyond log L: no result. Coverage of one box cannot force more than polylog
+ply (`shell-cover-barrier.md` [audited], `global-ply.md` Prop. 1). The fixed-grammar route stalls at sparsity: ambiguity bounds weighted type counts, not type counts (`sparsity.md`); the missing step is its weight lemma (§5).
 - **D, wave 1.** Theorem P audited: correct with repairs (`reports/audit-theorem-P.md`). Unaudited improvement Omega(sqrt(log L)) in `reports/note-loglog-removal.md`: needs an auditor other than D.
 **B (2026-12-27, 22:40 UTC): no result.** The structural route has no live path: finite index has no deduction to non-CF, and bounded-run and unreadable-letter witness families have CF sandwiches. See `reports/scout-B.md`, `foldaxis-B.md`, `kruns-B.md`. Theorems A and C await audit.
 

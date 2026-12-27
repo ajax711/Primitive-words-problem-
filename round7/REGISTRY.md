@@ -89,3 +89,9 @@ Append-only. At most 15 lines per wave, newest at the bottom. Format: `## <agent
 - Prop. 4 / Cor. 5 [restricted model]: if chain ratio words form a CFL, polylog ply forces a bounded language, whose forms share a zero of norm O_G(1), giving an uncovered point; in the model, ply ≥ c_G M (linear).
   Open: drop the chain-shape hypothesis (H1); tree version stated in §6.
 - Check: `python3 round7/scripts/check_global-ply.py` (under 1 s) passes.
+
+## C wave 4 (UTC 2026-12-27 23:18)
+- Route 3(b) **stopped**: `reports/sparsity.md` [assessment]. Low ambiguity bounds the weighted count Σ wt(τ) of piece types (a skeleton monoid is one lattice coset of index up to K^{2M}), not the number of types.
+  So "amb ≤ p ⇒ sparse type family" has no proof. One-sided example: ratios {2,4} with digits chosen by residue give 2^{M−1} types at ply 1 [computational]. Mirroring (x, y on the same word) defeats this example, so (D) is open, not refuted.
+- Missing lemma: weight lemma (sparsity.md §5). Waves 5 and 6 not started. No result.
+- Check: `python3 round7/scripts/check_sparsity.py` (about 5 s) passes.
