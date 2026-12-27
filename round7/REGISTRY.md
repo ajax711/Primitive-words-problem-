@@ -120,3 +120,10 @@ Append-only. At most 15 lines per wave, newest at the bottom. Format: `## <agent
 - My wave 3 test of Prop. 1 used profiles outside its hypothesis (min omega < 16). Replaced by five profiles inside it; passes.
 - `reports/check-of-audit-global-ply.md`: D's repairs correct; D's pair lemma (§5) correct; its consequence had one gap (psi = 0 can occur on a skeleton set off the diagonal), closed using L(G) ⊆ Q [awaiting audit]. **No result.**
 - Checks: `check_global-ply.py`, `check_check-of-audit-global-ply.py` (about 1 s each).
+
+## D wave 7 (2026-12-27 23:25 UTC)
+- reports/audit-wave7.md. copygap-B Lemmas I, J **[audited], correct**. But sign protection is wider than stated (alternating comparisons of the two words, including differences both early and late), so Lemma AC as stated would not close (H2).
+- sparsity.md **[audited], sound**. Stronger: on a shell there is a two-sided family with 2^{M-1} types and polylog ply [D, written proof, awaiting audit], so the sparsity step and the weight lemma are false for covers; only the fixed grammar can help.
+- scout-B2.md: **B15 (global ply) and B13 (one grammar for all m) were declared dead on unsound reasons; both are open.** B10, B12 are parked, not killed. B9 is refuted near U only. B8, B11, B14 kills stand (cover level, coordinates poly(M)).
+- O2's example does not have Theta(log M) members (mean 1.6); repaired with a_1 = 1 and a free tail.
+- Test: scripts/check_audit_wave7.py (35 s).
