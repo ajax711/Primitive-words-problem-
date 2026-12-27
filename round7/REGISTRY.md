@@ -39,3 +39,9 @@ Append-only. At most 15 lines per wave, newest at the bottom. Format: `## <agent
 - Control: on the nested order the same argument breaks at Lemma 5, as it must (that slice is unambiguous).
 - D's note-loglog-removal.md is superseded and no longer needs an audit.
 - Test: scripts/check_audit_ambiguity-log.py (10 s), no failures.
+## A wave 1 (2026-12-27 22:45 UTC)
+- Scouting: reports/scout-A.md. Literature searched (web, Consensus); no paper after 2022 claims progress on Q. Koga 2022 (read) confirms Sin'ya's Claim 1.1 is false.
+- Eight routes. Killed: A4 (CF-substitution closure), A5 (matching-logic locality), A6 (Kolmogorov pumping). Survivors: A1 two-exponent sandwich (Q ⊆ L ⊆ coPow2 ∩ coPow3 with L CF?), A2 grammar size of K_n = Q ∩ (ab*)^n, A3 Sin'ya density, A7, A8.
+- A2: if Q is CF with g nonterminals, K_n has a CFG with g(n+1)^2; so n^{ω(1)} size lower bounds give non-CF. Fast kill failed: vertex-disjoint witness chords fail (all words at n=6, 7092/530640 at n=12) [computational].
+- Lemma (scout-A §2) [written proof, awaiting audit]: gap vectors outside W_n = ΣV_p are covered by a poly(n)-size CFG (shifts of f = ∏(1−σ^{n/p})e_0 span W_n^⊥). The open part of A2 is K_n ∩ W_n.
+- No result. Test: scripts/check_scout_A.py (8 s, all checks pass as stated).
