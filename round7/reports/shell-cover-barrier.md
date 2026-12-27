@@ -1,13 +1,14 @@
 # Beyond log L: a low-ply laminar cover on shells of R_m
 
-Date: 2026-12-27 (UTC). Status: **[barrier]**, written proof, awaiting audit. **No result** in the sense of prompt §7. Agent C.
+Date: 2026-12-27 (UTC). Status: **[audited] [barrier]** (agent D, `audit-shell-cover.md`; summary qualified per its remark O1). **No result** in the sense of prompt §7. Agent C.
 Check: `round7/scripts/check_shell-cover.py` (under 1 s).
 
 **Summary.** `ambiguity-log.md` proves ambiguity ≥ c·log L from the slices R_m, using only the data of its Proposition 4 (pieces c + ℕV
 with non-crossing pair supports, entries ≤ K, offsets O(M), avoiding the diagonal) and words near one diagonal point. We asked whether the same data force ply ≥ M^c on words whose
-blocks have size poly(M), which would give a bound L^c. **They do not, on the most natural words:** for all M and R there is a family of such pieces, with absolute constant K = 4, that avoids the diagonal,
-covers every x ≠ y with all blocks in [R,2R), and has ply O(log R · log(RM)) everywhere. For R = poly(M) the ply is O(log² M). So an improvement to L^c must use more: words with blocks of very different sizes, or the fact that
-one fixed grammar serves all m.
+blocks have size poly(M), which would give a bound L^c. **Coverage of one shell alone does not force it:** for all M and R there is a family of such pieces, with absolute constant K = 4, that avoids the diagonal,
+covers every x ≠ y with all blocks in [R,2R), and has ply O(log R · log(RM)) everywhere. For R = poly(M) the ply is O(log² M). So an argument for L^c must use more than coverage of that shell: coverage of points with blocks of very different
+sizes (pieces forced there may enter the shell and raise its ply), or the fact that one fixed grammar serves all m. Neither L^c for actual grammars
+nor L^c for global covers is excluded.
 
 ## 1. Statement
 

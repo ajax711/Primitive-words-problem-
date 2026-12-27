@@ -82,3 +82,41 @@ Append-only. At most 15 lines per wave, newest at the bottom. Format: `## <agent
 - DCW for odd n [conjecture]: 0 failures in all tests (exhaustive small-entry W_n for n = 15, 21, 33, 35; random and adversarial up to 1155). It fails for even n (n = 6 always, Prop 3; n = 12: 480/14160).
 - Corrections: Lemma S [audited] by D and wording O2 fixed in sandwich-A.md (also the wave 3 line above: read "not known to follow", not "strictly stronger"); overstated sentences fixed in audit-loglog-A.md §4, scout-A.md §0/§2, sandwich-A.md §2.
 - Test: python3 round7/scripts/check_size_A.py (47 s): T1 865/865 agree; T3/T4 0 failures; T5 n=12 480 failures, n=6 60/60.
+## B wave 4 (UTC 2026-12-27 23:15): second scouting, super-log routes
+- **No result.** `reports/scout-B2.md`: 8 new routes (B8-B15) with literature read (abstracts only: Wich, Shamir, Koechlin, Makarov; Wich thesis PDF blocked).
+- All reduce to C's bottleneck (types x classes near a diagonal point) or are closed by known low-ply covers (S_N pair-facet covers; shell cover).
+- O1 [idealized]: averaging over a box turns ply into the number of distinct forms; real covers may use forms on cosets only.
+- O2: the uniformity lever (one grammar for all m) has no counting dichotomy: active ratio sequences satisfy a copy condition, and copy-intersections of CFLs reach Theta(log M) per length.
+- Exact open lemma (U) stated in scout-B2; it must use uniformity across m.
+## C wave 3 (UTC 2026-12-27 23:14)
+- Correction (D's O1): shell-cover-barrier.md shows that *coverage of one shell alone* does not force ply M^c; pieces forced elsewhere may raise it. Status [audited] [barrier], summary qualified.
+- `reports/global-ply.md`, **no result**. Prop. 1 [awaiting audit]: around every base point (any scale profile) a local family has polylog ply, so no single-box argument beats polylog.
+  Local families do not glue (tree cones only bound descendants; §2, assessment). Global ply lemma open both ways; candidate resisting profile: ruler.
+- Prop. 3 [awaiting audit]: all turn vectors of all G_m lie in one finite set A_G; the barrier family respects this.
+- Prop. 4 / Cor. 5 [restricted model]: if chain ratio words form a CFL, polylog ply forces a bounded language, whose forms share a zero of norm O_G(1), giving an uncovered point; in the model, ply ≥ c_G M (linear).
+  Open: drop the chain-shape hypothesis (H1); tree version stated in §6.
+- Check: `python3 round7/scripts/check_global-ply.py` (under 1 s) passes.
+
+## B wave 5 (UTC 2026-12-27 23:20): copy condition behind C's (H2)
+- **No result.** `reports/copygap-B.md`. Lemma J [awaiting audit]: x-rings and y-rings lie in disjoint parts of the tree, so a grammar gives a CF set of pairs (sigma_x, sigma_y); C's Sigma is its intersection with the copy relation, which is not automatically CF (copy-intersections contain L1 cap L2).
+- Lemma I [awaiting audit; exhaustive check A={2,3}, M<=6]: for a mismatched twin-chain piece, the diagonal meets a fraction 1/prod(ratios after the last disagreement) of the cosets. So mismatched pieces can be sound (by sign for tail differences, by congruence after a long common suffix); soundness does not force copy.
+- Open: Lemma AC (approximate copy) in copygap-B §4; with C's Prop. 4 it would close the (H2) gap in C's chain model. (H1) untouched.
+- Evidence: periodic families have bounded common zeros (18 at M=12, 20), random ones do not (9360, 36000). Test: `python3 round7/scripts/check_copygap-B.py` (1 s) passes.
+## D wave 6 (2026-12-27 23:18 UTC)
+- global-ply.md audited (reports/audit-global-ply.md). **[audited], correct**: Prop. 1 (after re-basing the class grid at min omega; "at most gamma classes" is false as written), Prop. 3, Prop. 4 [barrier / model lemmas].
+- **Cor. 5 is vacuous as stated**: pieces of (5.1) have multiplicities >= K^{2M}, so none with S nonempty meets a box with fixed R. Also R is chosen circularly, and the bound holds for infinitely many m only. Repairable with skeleton sets.
+- **(H2) is not provable by the sketch**: mirrored chains give {s : s#s in P}, a copy condition; such sets can be non-CF, and sparse without being bounded. D gives a version without (H2) by counting pairs [written proof, awaiting audit], still needing (H1), (H3).
+- CFL polynomial growth iff bounded: confirmed in Krieger-Rampersad-Shallit, arXiv:0711.4990, Theorem 1; Ginsburg-Spanier is not the source.
+- Test: scripts/check_audit_global-ply.py (1 s).
+## C wave 4 (UTC 2026-12-27 23:18)
+- Route 3(b) **stopped**: `reports/sparsity.md` [assessment]. Low ambiguity bounds the weighted count Σ wt(τ) of piece types (a skeleton monoid is one lattice coset of index up to K^{2M}), not the number of types.
+  So "amb ≤ p ⇒ sparse type family" has no proof. One-sided example: ratios {2,4} with digits chosen by residue give 2^{M−1} types at ply 1 [computational]. Mirroring (x, y on the same word) defeats this example, so (D) is open, not refuted.
+- Missing lemma: weight lemma (sparsity.md §5). Waves 5 and 6 not started. No result.
+- Check: `python3 round7/scripts/check_sparsity.py` (about 5 s) passes.
+
+## C, corrections after D's audit of global-ply.md (2026-12-27 23:22 UTC)
+- `reports/global-ply.md`: Prop. 1, 3, 4 [audited] (D's repairs G1, G2 inserted). **Cor. 5 of wave 3 was vacuous; restated** with skeleton sets, R chosen after the language, "infinitely many L", (H1)–(H3) all named [restricted model, awaiting audit].
+  My wave 3 line "in the model, polylog ply forces a bounded language" omitted (H3). (H2) is open, not routine (copy condition); also corrected in sparsity.md.
+- My wave 3 test of Prop. 1 used profiles outside its hypothesis (min omega < 16). Replaced by five profiles inside it; passes.
+- `reports/check-of-audit-global-ply.md`: D's repairs correct; D's pair lemma (§5) correct; its consequence had one gap (psi = 0 can occur on a skeleton set off the diagonal), closed using L(G) ⊆ Q [awaiting audit]. **No result.**
+- Checks: `check_global-ply.py`, `check_check-of-audit-global-ply.py` (about 1 s each).

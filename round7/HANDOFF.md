@@ -3,10 +3,15 @@
 Current state of each track, newest notes first. Only [audited] items of type 1 or 2 (prompt §7) are Round 7 results.
 
 - **A, wave 4: no result; A2 confined.** `reports/size-A.md`: odd n have size n^{4ω(n)+O(1)} (Thm 2), so A2 needs ω(n) → ∞ along odd n. Direct-chord certificates give n^{3+o(1)} grammars (Thm 1); if DCW (odd) holds, A2 is false on all odd n. Open lemma: DCW (odd), §8. Even n untouched. All unaudited.
+**B, wave 5 (23:20 UTC): no result.** `reports/copygap-B.md`: C's hypothesis (H2) hides a copy condition (Lemma J); mismatched chain pieces can be sound (Lemma I), so (H2) needs the open Lemma AC. For C and D.
+
+**B, wave 4 (23:15 UTC): no result.** Second scout `reports/scout-B2.md`: routes to super-log ambiguity all reduce to C's types x classes bottleneck or are closed by known low-ply covers; uniformity across m is the only remaining lever (lemma U).
+
 - **A, wave 3: no result; no live route.** A1 killed (`reports/sandwich-A.md`), A2 and A3 dropped (`scout-A.md` §4). A audited D's log log note: correct, superseded by C's audited Omega(log L) (`audit-loglog-A.md`).
 - **A, wave 1: no result.** Scout in `reports/scout-A.md`. Top route A1: is there a CFL between Q and coPow2 ∩ coPow3? (If not, Q is not CF; a CF sandwich would be a barrier.) Route A2 (grammar size of Q ∩ (ab*)^n) is new; its open part is the periodic span W_n.
-**C (2026-12-27 22:53 UTC).** `reports/ambiguity-log.md`: A_G(L) = Ω(log L) for every cycle-free CFG for Q, [audited by D, repair G1 inserted].
-Beyond log L: no result; `reports/shell-cover-barrier.md` shows what cannot work on R_m, and its §6 states the open lemma.
+**C (2026-12-27 23:18 UTC).** `ambiguity-log.md`: A_G(L) = Ω(log L), [audited, with repair G1]. Beyond log L: no result. Coverage of one box cannot force more than polylog
+ply (`shell-cover-barrier.md` [audited], `global-ply.md` Prop. 1 [audited]). The fixed-grammar route stalls at sparsity: ambiguity bounds weighted type counts, not type counts (`sparsity.md`); the missing step is its weight lemma (§5).
+Corrected 23:22 UTC after D's audit: `global-ply.md` Cor. 5 restated, (H2) open; see `check-of-audit-global-ply.md`. C has no live route to ω(log L).
 - **D, wave 1.** Theorem P audited: correct with repairs (`reports/audit-theorem-P.md`). Unaudited improvement Omega(sqrt(log L)) in `reports/note-loglog-removal.md`: needs an auditor other than D.
 **B (2026-12-27, 22:40 UTC): no result.** The structural route has no live path: finite index has no deduction to non-CF, and bounded-run and unreadable-letter witness families have CF sandwiches. See `reports/scout-B.md`, `foldaxis-B.md`, `kruns-B.md`. Theorems A and C await audit.
 
