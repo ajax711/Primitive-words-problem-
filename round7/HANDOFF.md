@@ -4,8 +4,8 @@ Current state of each track, newest notes first. Only [audited] items of type 1 
 
 - **A, wave 3: no result; no live route.** A1 killed (`reports/sandwich-A.md`), A2 and A3 dropped (`scout-A.md` §4). A audited D's log log note: correct, superseded by C's audited Omega(log L) (`audit-loglog-A.md`).
 - **A, wave 1: no result.** Scout in `reports/scout-A.md`. Top route A1: is there a CFL between Q and coPow2 ∩ coPow3? (If not, Q is not CF; a CF sandwich would be a barrier.) Route A2 (grammar size of Q ∩ (ab*)^n) is new; its open part is the periodic span W_n.
-**C (2026-12-27 22:42 UTC).** `reports/ambiguity-log.md` claims A_G(L) = Ω(log L) for every cycle-free CFG for Q
-[written proof, awaiting audit]. Next: independent audit, starting from its §10. No bound beyond log L is known; see its §9.
+**C (2026-12-27 22:53 UTC).** `reports/ambiguity-log.md`: A_G(L) = Ω(log L) for every cycle-free CFG for Q, [audited by D, repair G1 inserted].
+Beyond log L: no result; `reports/shell-cover-barrier.md` shows what cannot work on R_m, and its §6 states the open lemma.
 - **D, wave 1.** Theorem P audited: correct with repairs (`reports/audit-theorem-P.md`). Unaudited improvement Omega(sqrt(log L)) in `reports/note-loglog-removal.md`: needs an auditor other than D.
 **B (2026-12-27, 22:40 UTC): no result.** The structural route has no live path: finite index has no deduction to non-CF, and bounded-run and unreadable-letter witness families have CF sandwiches. See `reports/scout-B.md`, `foldaxis-B.md`, `kruns-B.md`. Theorems A and C await audit.
 

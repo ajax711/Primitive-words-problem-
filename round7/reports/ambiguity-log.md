@@ -1,6 +1,6 @@
 # Every cycle-free CFG for the primitive words has ambiguity Ω(log L)
 
-Date: 2026-12-27 (UTC). Status: **[written proof, awaiting audit]**. Agent C, Round 7.
+Date: 2026-12-27 (UTC). Status: **[audited, with repair G1 inserted; see audit-ambiguity-log.md]**. Agent C, Round 7.
 Checks: `round7/scripts/check_ambiguity-log.py` (about 1 min, standard library; sanity checks only, not part of the proof).
 
 **Summary.** For a CFG G let amb_G(w) be the number of parse trees of w and A_G(L) = max{amb_G(w) : |w| ≤ L}.
@@ -53,7 +53,8 @@ trees and creates no A ⇒⁺ A: a derivation X ⇒⁺ X of a new symbol X passe
 each A → BC the rule A → B if C ⇒* ε and A → C if B ⇒* ε (as a set of rules); ε-rules are dropped. For each such new
 rule fix one source rule, and for each nullable symbol one tree with yield ε. Re-inserting these fixed trees maps G₂-trees
 to G₁-trees with the same yield. Deleting all subtrees with empty yield recovers the G₂-tree, so the map is injective.
-Conversely, deleting the empty-yield subtrees of a G₁-tree of w ≠ ε gives a G₂-tree of w. So the languages agree off ε.
+Conversely, deleting the empty-yield subtrees of a G₁-tree of w ≠ ε gives a G₂-tree of w. So the languages agree off ε. Nonterminals that derived
+only ε are now useless and are dropped.
 *Unit rules.* If A → B is a unit rule of G₂ then A ⇒⁺ B in G₁. So the unit graph on useful symbols is acyclic. G″ has the
 rules A → β for which A ⇒* B by unit rules and B → β is a non-unit rule of G₂. For each fix one such chain. Expanding the
 fixed chains is injective, because contracting maximal unit chains to their top node inverts it; contraction also shows that the
@@ -87,9 +88,16 @@ p is some β_s. Same for v. ∎
 **Dichotomy.** Call G_m *forked* if for some useful X there are return contexts κ₁, κ₂ at X with κ₁κ₂ ≠ κ₂κ₁ (as words).
 *If some G_m is forked, then A_G(L) ≥ 2^{cL} for some c > 0 and all large L*, and the Theorem holds. Proof: take a tree of a
 word of L(G_m) with a node X, i.e. outer context o and subtree T. For (ε_1,…,ε_N) ∈ {κ₁κ₂, κ₂κ₁}^N form o∘ε_1⋯ε_N∘T. The two
-words κ₁κ₂ ≠ κ₂κ₁ have equal length, so the 2^N products are different words, hence different trees. By Lemma 3 all have the
+words κ₁κ₂ ≠ κ₂κ₁ have equal length, so the 2^N products are different words. They use the letters
+of κ₁ and κ₂ exactly N times each, so by (G1) below the filled trees are different. By Lemma 3 all have the
 same yield (each inserts the same number of b's directly left, and directly right, of the yield of T). Its length is
 ℓ₀ + Nℓ₁ with ℓ₀, ℓ₁ independent of N. So A_G(ℓ₀+Nℓ₁) ≥ 2^N by (2.1). ∎
+
+(G1) *(repair by the auditor, agent D)* *Let c = l_1⋯l_r and c′ = l′_1⋯l′_r be different words of letters forming contexts at X, with the same multiset of letters, and T a tree with root X.
+Then c∘T ≠ c′∘T.* (For general words this fails: with a rule X → XX the letters (rule, left, T) and (rule, right, T) both fill to the same tree.)
+Proof: suppose c∘T = c′∘T and let i be the first index with l_i ≠ l′_i. The subtrees l_i⋯l_r∘T and l′_i⋯l′_r∘T are equal, so they have the same rule at the root. If the sides of l_i, l′_i
+agreed, the side trees would agree too and l_i = l′_i. So the sides differ, and the side tree U of l′_i equals l_{i+1}⋯l_r∘T. Each side tree of l_{i+1},…,l_r is a proper subtree of U, so l′_i is not among
+l_{i+1},…,l_r, and it is not l_i. The common prefix contains l′_i equally often in c and c′, so c′ contains l′_i more often than c. The multisets differ, a contradiction. ∎
 
 **From now on no G_m (m ≥ 3) is forked.** Fix m. The return contexts at X pairwise commute, so if there are any they are
 powers of one primitive word ρ. Then ρ itself is a return context at X: if κ = ρ^i with i ≥ 2, the second copy of ρ starts
@@ -228,7 +236,7 @@ many pieces, as there are finitely many skeletons: no root–leaf path of a skel
 * If |S′| = 2M, the number of all classes is |det S′| ≤ K^{2M}.
 * If |S′| = 2M−1, let ν ∈ ℤ^{2M} be a primitive integral vector orthogonal to S′ and τ := [span S′ ∩ ℤ^{2M} : ℤS′]. By Smith normal form τ is the gcd of the maximal minors of
  S′, and the vector of these minors with alternating signs is orthogonal to S′. So it equals ±τν, and τ‖ν‖_∞ ≤ K^{2M−1} by (Min). If ν·(0,δ) = ν·(0,δ*), then (0,δ−δ*) ∈ span S′ ∩ ℤ^{2M}. So
- each value of ν·(0,δ) accounts for ≤ τ classes. The values are integers in an interval of length ≤ (B−1)M‖ν‖_∞, so there are ≤ MB‖ν‖_∞ of them. Hence ≤ MBτ‖ν‖_∞ ≤ MBK^{2M−1} classes.
+ each value of ν·(0,δ) accounts for ≤ τ classes. The values are integers in an interval of length ≤ (B−1)M‖ν‖_∞, so there are ≤ (B−1)M‖ν‖_∞ + 1 ≤ MB‖ν‖_∞ of them (as M‖ν‖_∞ ≥ 1). Hence ≤ MBτ‖ν‖_∞ ≤ MBK^{2M−1} classes.
 Sum over ≤ N sets S′. ∎
 
 **Lemma 11 (ply).** p := max F(h,δ) over the box satisfies p ≥ M/2.

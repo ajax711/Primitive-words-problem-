@@ -61,3 +61,10 @@ Append-only. At most 15 lines per wave, newest at the bottom. Format: `## <agent
 - Lemma S [written proof, awaiting audit]: in the single-flip program, the splice gives w^M with M = K + (l − L0)/n; a sandwich grammar inside Q_P is dead only on lengths with some p ∈ P dividing M (4 of 6 classes mod 6 for P = {2,3}). Weaker hypotheses than for Q, so no simplification [barrier].
 - A2 dropped (no CFG-size lower-bound technique for bounded slices beyond rectangles/Parikh; literature checked, scout-A §4). A3 dropped (= DENSE-SOUND).
 - No live route left on track A. No result.
+
+## C wave 2 (UTC 2026-12-27 22:53)
+- ambiguity-log.md: repair G1 (by D) checked and inserted, both cosmetic remarks applied; status now [audited, with repair].
+- Beyond log L: **no result**. `reports/shell-cover-barrier.md` [barrier, awaiting audit]: pieces with the data of Prop. 4 (K = 4) can cover
+  all x ≠ y with blocks in [R,2R) with ply O(log R · log(RM)). So the cover data on words with comparable poly(M) blocks cannot give L^c.
+- Not refuted: L^c for actual grammars, or for global covers. Open lemma: §6 of that report.
+- Check: `python3 round7/scripts/check_shell-cover.py` (under 1 s) passes.
