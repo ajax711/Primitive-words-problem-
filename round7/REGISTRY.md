@@ -90,6 +90,11 @@ Append-only. At most 15 lines per wave, newest at the bottom. Format: `## <agent
   Open: drop the chain-shape hypothesis (H1); tree version stated in §6.
 - Check: `python3 round7/scripts/check_global-ply.py` (under 1 s) passes.
 
+## B wave 5 (UTC 2026-12-27 23:20): copy condition behind C's (H2)
+- **No result.** `reports/copygap-B.md`. Lemma J [awaiting audit]: x-rings and y-rings lie in disjoint parts of the tree, so a grammar gives a CF set of pairs (sigma_x, sigma_y); C's Sigma is its intersection with the copy relation, which is not automatically CF (copy-intersections contain L1 cap L2).
+- Lemma I [awaiting audit; exhaustive check A={2,3}, M<=6]: for a mismatched twin-chain piece, the diagonal meets a fraction 1/prod(ratios after the last disagreement) of the cosets. So mismatched pieces can be sound (by sign for tail differences, by congruence after a long common suffix); soundness does not force copy.
+- Open: Lemma AC (approximate copy) in copygap-B §4; with C's Prop. 4 it would close the (H2) gap in C's chain model. (H1) untouched.
+- Evidence: periodic families have bounded common zeros (18 at M=12, 20), random ones do not (9360, 36000). Test: `python3 round7/scripts/check_copygap-B.py` (1 s) passes.
 ## D wave 6 (2026-12-27 23:18 UTC)
 - global-ply.md audited (reports/audit-global-ply.md). **[audited], correct**: Prop. 1 (after re-basing the class grid at min omega; "at most gamma classes" is false as written), Prop. 3, Prop. 4 [barrier / model lemmas].
 - **Cor. 5 is vacuous as stated**: pieces of (5.1) have multiplicities >= K^{2M}, so none with S nonempty meets a box with fixed R. Also R is chosen circularly, and the bound holds for infinitely many m only. Repairable with skeleton sets.
