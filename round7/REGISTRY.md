@@ -96,3 +96,8 @@ Append-only. At most 15 lines per wave, newest at the bottom. Format: `## <agent
 - **(H2) is not provable by the sketch**: mirrored chains give {s : s#s in P}, a copy condition; such sets can be non-CF, and sparse without being bounded. D gives a version without (H2) by counting pairs [written proof, awaiting audit], still needing (H1), (H3).
 - CFL polynomial growth iff bounded: confirmed in Krieger-Rampersad-Shallit, arXiv:0711.4990, Theorem 1; Ginsburg-Spanier is not the source.
 - Test: scripts/check_audit_global-ply.py (1 s).
+## C wave 4 (UTC 2026-12-27 23:18)
+- Route 3(b) **stopped**: `reports/sparsity.md` [assessment]. Low ambiguity bounds the weighted count Σ wt(τ) of piece types (a skeleton monoid is one lattice coset of index up to K^{2M}), not the number of types.
+  So "amb ≤ p ⇒ sparse type family" has no proof. One-sided example: ratios {2,4} with digits chosen by residue give 2^{M−1} types at ply 1 [computational]. Mirroring (x, y on the same word) defeats this example, so (D) is open, not refuted.
+- Missing lemma: weight lemma (sparsity.md §5). Waves 5 and 6 not started. No result.
+- Check: `python3 round7/scripts/check_sparsity.py` (about 5 s) passes.
