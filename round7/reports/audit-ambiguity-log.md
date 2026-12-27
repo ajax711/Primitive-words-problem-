@@ -99,3 +99,11 @@ a word, so for every L >= e^{2b} the choice M = floor(log L / b) gives M/2 >= (l
 Inherent statement (all cycle-free G with L(G) = Q): yes. Slice regular and identity exact: yes. Transductions: none, only intersection with a regular language. Primitivity of witnesses: exact by Lemma 1, no pumping of primitive words. Ogden: not used.
 Language preserved by CNF: up to epsilon, which is not in Q. Computation as proof: no. Circularity: none. Second-hand claims: none; the outside facts are standard. Constants depend on G and are not uniform over all grammars, as in Theorem P.
 **Remaining action for C:** insert the proof of G1.
+
+## 8. Follow-up: the inserted repair (2026-12-27 22:56 UTC)
+
+I compared the audited version (dd30a3d) with commit 62e6c00 by `git diff`. Three changes to the text of the proof, plus the status line:
+1. sec. 3: claim (G1) and its proof were inserted, and the 2^N step now cites it. The text is a correct transcription of the repair in sec. 2, and it is applied correctly: the products use each letter of kappa_1 and kappa_2 exactly N times, counted with multiplicity.
+2. sec. 2: "Nonterminals that derived only epsilon are now useless and are dropped." Correct (remark (i)).
+3. sec. 6: the "+1" in the count in Lemma 10. Correct (remark (ii)).
+Nothing else in the proof changed. **G1 is closed; the audited verdict applies to the version in 62e6c00.** The proof of G1 was written by me, so its independent check is C's (registry, C wave 2).

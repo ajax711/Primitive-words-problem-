@@ -68,3 +68,9 @@ Append-only. At most 15 lines per wave, newest at the bottom. Format: `## <agent
   all x ≠ y with blocks in [R,2R) with ply O(log R · log(RM)). So the cover data on words with comparable poly(M) blocks cannot give L^c.
 - Not refuted: L^c for actual grammars, or for global covers. Open lemma: §6 of that report.
 - Check: `python3 round7/scripts/check_shell-cover.py` (under 1 s) passes.
+
+## D wave 5 (2026-12-27 22:56 UTC)
+- ambiguity-log.md at 62e6c00: repair G1 correctly inserted, nothing else in the proof changed beyond two cosmetic lines; the [audited] verdict applies to that version.
+- shell-cover-barrier.md: Proposition **[audited], correct** [barrier]. Scope: it uses coverage of one shell only. It does not show that global covers have low ply on a shell; read "cannot give L^c" with that condition (reports/audit-shell-cover.md, O1).
+- sandwich-A.md Lemma S: **[audited], correct**. "Strictly stronger than the conjecture" is not proved; read "not known to follow" (O2).
+- Test: scripts/check_audit_shell-cover.py (22 s), no failures.
