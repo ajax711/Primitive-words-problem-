@@ -2,6 +2,7 @@
 
 Current state of each track, newest notes first. Only [audited] items of type 1 or 2 (prompt §7) are Round 7 results.
 
+- **A, wave 3: no result; no live route.** A1 killed (`reports/sandwich-A.md`), A2 and A3 dropped (`scout-A.md` §4). A audited D's log log note: correct, superseded by C's audited Omega(log L) (`audit-loglog-A.md`).
 - **A, wave 1: no result.** Scout in `reports/scout-A.md`. Top route A1: is there a CFL between Q and coPow2 ∩ coPow3? (If not, Q is not CF; a CF sandwich would be a barrier.) Route A2 (grammar size of Q ∩ (ab*)^n) is new; its open part is the periodic span W_n.
 **C (2026-12-27 22:42 UTC).** `reports/ambiguity-log.md` claims A_G(L) = Ω(log L) for every cycle-free CFG for Q
 [written proof, awaiting audit]. Next: independent audit, starting from its §10. No bound beyond log L is known; see its §9.

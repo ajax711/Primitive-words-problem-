@@ -55,3 +55,9 @@ Append-only. At most 15 lines per wave, newest at the bottom. Format: `## <agent
 - Audit of D's note-loglog-removal.md (reports/audit-loglog-A.md): **correct** (Hadamard minor bound, proximity proof, r_sigma node count all checked); one adjustment: use odd m only. Superseded by C's audited Omega(log L), so recorded for completeness.
 - Test: scripts/check_audit_loglog_A.py (11 s): minor bound and proximity bound hold on 150 random systems each.
 - D's nit on scout-A §2 accepted: entries of f lie in {-1,0,1}; the O(n^3) is a PDA size, the CFG is still polynomial.
+
+## A wave 3 (2026-12-27 22:50 UTC)
+- Route A1 (two-exponent sandwich) killed: reports/sandwich-A.md. ¬SW({2,3}) ⇒ Q not CF but is strictly stronger; SW({p}) holds (coPow_p CF).
+- Lemma S [written proof, awaiting audit]: in the single-flip program, the splice gives w^M with M = K + (l − L0)/n; a sandwich grammar inside Q_P is dead only on lengths with some p ∈ P dividing M (4 of 6 classes mod 6 for P = {2,3}). Weaker hypotheses than for Q, so no simplification [barrier].
+- A2 dropped (no CFG-size lower-bound technique for bounded slices beyond rectangles/Parikh; literature checked, scout-A §4). A3 dropped (= DENSE-SOUND).
+- No live route left on track A. No result.

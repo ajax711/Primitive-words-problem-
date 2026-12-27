@@ -129,3 +129,16 @@ poly(n) nonterminals. If so, A2 is dead.
 4. A8, A7: no concrete plan.
 
 Killed: A4, A5, A6.
+
+## 4. Addendum after wave 3
+
+- A1 killed: `sandwich-A.md` (the sandwich statement is stronger than the conjecture, and in the single-flip program it has
+  strictly weaker hypotheses, Lemma S there).
+- A2 dropped [assessment]. Literature checked: Filmus (IPL 2011), Gruber–Holzer–Wolfsteiner (2018), Mengel et al. (2025),
+  Lavado–Pighizzini–Seki (2012), abstracts only. Known CFG-size lower bounds for explicit languages are rectangle and
+  communication arguments on finite languages, and for bounded languages only Parikh-type size bounds in the number of
+  variables. None separates poly(n) from n^{ω(1)} for a bounded slice whose fixed-cut structure is not a rectangle
+  family. Without such a technique the route cannot produce a lemma a final proof would use. Open first task, for the
+  record: is the grammar of `all-counts.md` implementable with poly(n) nonterminals?
+- A3 dropped: it is the DENSE-SOUND problem (`R2/r5_dense.md`, round 6 `r8_density.md`) in its strongest form, with no new
+  ingredient.
