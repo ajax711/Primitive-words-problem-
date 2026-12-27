@@ -5,7 +5,7 @@
 """
 import itertools, random
 from fractions import Fraction as Fr
-from math import lcm
+from math import ceil, lcm
 random.seed(5)
 
 def nu(r):                      # potential of a chain with ratios r: nu_1 = 1, nu_{l+1} = -nu_l / r_l
@@ -29,9 +29,15 @@ def family(t, B):
             q = random.sample(pool, s)
             if kernel_free(q, t, B): return q
 
-for omega, B in (((8, 30, 9, 31, 8), 2), ((5, 40, 6, 21, 41), 2), ((6, 6, 50, 7, 13), 2), ((12, 13, 12, 14), 3)):
-    M = len(omega); cls = {}
-    for i, w in enumerate(omega): cls.setdefault(max(k for k in range(20) if (3/2)**k <= w), []).append(i)
+for omega, B in (((16, 60, 18, 62, 17), 2), ((16, 90, 20, 44, 93), 2), ((17, 18, 100, 40, 17), 2),
+                 ((17, 18, 17, 18), 2), ((24, 26, 25, 24), 3)):
+    M = len(omega); cls = {}; q0 = min(omega)
+    assert q0 >= 16 and 8*B <= q0                       # hypotheses of Prop. 1
+    for i, w in enumerate(omega): cls.setdefault(max(k for k in range(20) if q0*Fr(3, 2)**k <= w), []).append(i)
+    assert Fr(3, 2)**(len(cls)-1) <= Fr(max(omega), q0)  # number of classes <= gamma
+    for k, I in cls.items():
+        Rk = ceil(q0*Fr(3, 2)**k)
+        assert all(Rk <= omega[i] and omega[i]+B-1 <= 2*Rk-1 for i in I)
     fams = {k: family(len(I), B-1) for k, I in cls.items()}
     smax = sum(len(f) for f in fams.values()); mx = cnt = 0
     for h in itertools.product(range(B), repeat=M):

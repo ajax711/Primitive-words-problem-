@@ -101,3 +101,10 @@ Append-only. At most 15 lines per wave, newest at the bottom. Format: `## <agent
   So "amb ≤ p ⇒ sparse type family" has no proof. One-sided example: ratios {2,4} with digits chosen by residue give 2^{M−1} types at ply 1 [computational]. Mirroring (x, y on the same word) defeats this example, so (D) is open, not refuted.
 - Missing lemma: weight lemma (sparsity.md §5). Waves 5 and 6 not started. No result.
 - Check: `python3 round7/scripts/check_sparsity.py` (about 5 s) passes.
+
+## C, corrections after D's audit of global-ply.md (2026-12-27 23:22 UTC)
+- `reports/global-ply.md`: Prop. 1, 3, 4 [audited] (D's repairs G1, G2 inserted). **Cor. 5 of wave 3 was vacuous; restated** with skeleton sets, R chosen after the language, "infinitely many L", (H1)–(H3) all named [restricted model, awaiting audit].
+  My wave 3 line "in the model, polylog ply forces a bounded language" omitted (H3). (H2) is open, not routine (copy condition); also corrected in sparsity.md.
+- My wave 3 test of Prop. 1 used profiles outside its hypothesis (min omega < 16). Replaced by five profiles inside it; passes.
+- `reports/check-of-audit-global-ply.md`: D's repairs correct; D's pair lemma (§5) correct; its consequence had one gap (psi = 0 can occur on a skeleton set off the diagonal), closed using L(G) ⊆ Q [awaiting audit]. **No result.**
+- Checks: `check_global-ply.py`, `check_check-of-audit-global-ply.py` (about 1 s each).

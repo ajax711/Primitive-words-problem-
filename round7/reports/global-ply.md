@@ -1,6 +1,7 @@
 # The global ply lemma: what multi-scale covers and fixed grammars give
 
-Date: 2026-12-27 (UTC). Status: §1 and §3 [written proof, awaiting audit]; §4 [written proof in a restricted model, awaiting audit]; §2 [assessment].
+Date: 2026-12-27 (UTC). Status: Prop. 1, 3, 4 [audited] by agent D (`audit-global-ply.md`), with D's repairs G1, G2 inserted; Cor. 5 **restated after that audit**
+(the first version was vacuous) [written proof in a restricted model, awaiting audit]; §2 [assessment].
 **No result** in the sense of prompt §7. Agent C, wave 3. Check: `round7/scripts/check_global-ply.py` (under 1 s).
 
 **Summary.** Target: the global ply lemma of `shell-cover-barrier.md` §6. It asks whether every cover of {x ≠ y} by pieces with the
@@ -14,9 +15,9 @@ union over profiles has exponential ply on shells (§2). This is the exact place
 candidate where it might fail for every construction.
 (3) *Fixed-grammar constraints* (Prop. 3). The turn vectors of all G_m lie in one finite set A_G ⊂ ℕ², independent of positions and of m.
 The barrier family satisfies this.
-(4) A *new lower-bound mechanism* that uses the fixed grammar, proved in a restricted model (Prop. 4). If the ratio words of chain pieces form a CFL, polylog
-ply forces this language to be bounded (w₁\*⋯w_k\*). Then all its chain forms have a common zero δ ≠ 0 with ‖δ‖ ≤ C_G, so the points with x − y = δ are uncovered. In the model this forces ply ≥ c_G·M at
-blocks of size O_G(1), a linear bound. The random sequences of the barrier family are exactly what a fixed grammar cannot provide. Lifting the model is the open problem.
+(4) A *new lower-bound mechanism* that uses the fixed grammar, in a restricted model (Prop. 4, Cor. 5). A bounded language of chain ratio words (inside w₁\*⋯w_k\*) has forms with a common zero δ ≠ 0,
+‖δ‖ ≤ C_G, so points with x − y = δ are uncovered. Cor. 5 assumes three things: (H1) chain skeletons alone cover the shell boxes, (H2) their ratio words form a CFL, (H3) many forms give many trees at one point.
+Then the ambiguity is ≥ c·L for infinitely many L. **None of the three is proved for actual grammars**, and (H2) is not a routine step (§4). Without (H3) polylog ply does not even bound the number of forms.
 
 Notation as in `ambiguity-log.md` and `shell-cover-barrier.md`: z = (x,y) ∈ ℕ_{≥1}^{2M}, a *piece* is c + ℕS with S independent, supports of size ≤ 2 pairwise non-crossing,
 entries ≤ K, ‖c‖₁ ≤ C₀ = O(M); the *ply* of a family at z is the number of members containing z.
@@ -26,7 +27,7 @@ entries ≤ K, ‖c‖₁ ≤ C₀ = O(M); the *ply* of a family at z is the num
 > **Proposition 1.** Let M ≥ 2, ω ∈ ℕ^M with min ω ≥ 16, B ≤ min ω/8 an integer ≥ 2, and γ := log_{3/2}(max ω/min ω) + 1. There is a finite family of pieces (K = 4, ‖c‖₁ ≤ 10M) that
 > (a) misses {x = y} everywhere, (b) contains every z = (ω+h, ω+e) with h, e ∈ {0,…,B−1}^M and h ≠ e, and (c) has ply ≤ γ·s everywhere, s = (4J+4)⌈log₂(18MB²)⌉, J = ⌈log₂ 4B⌉.
 
-*Proof.* Split [M] into classes I_k = {i : (3/2)^k ≤ ω_i < (3/2)^{k+1}}; at most γ are nonempty. For i ∈ I_k and a box point, x_i, y_i ∈ [ω_i, ω_i + B − 1] ⊆ [R_k, 2R_k − 1] with R_k := ⌈(3/2)^k⌉: the lower end is clear, and ω_i + B − 1 < (9/8)ω_i < (9/8)(3/2)^{k+1} = 1.6875·(3/2)^k ≤ 2R_k − 1, since (3/2)^k ≥ 16/1.5 > 4 (min ω ≥ 16). Apply Lemma 1 of `shell-cover-barrier.md` to the coordinates of I_k (|I_k| in place of M; its proof uses the box bound B and nothing about the shell, so take B as given here; differences on the box satisfy |x_i − y_i| ≤ B − 1). This gives s_k ≤ s ratio words r^{(k,1)},…, such that no nonzero t ∈ ℤ^{I_k} with ‖t‖_∞ ≤ B is a common zero of the forms ψ_{r^{(k,j)}}.
+*Proof.* Put q_k := min ω·(3/2)^k for k ≥ 0 and split [M] into the classes I_k = {i : q_k ≤ ω_i < q_{k+1}}. If I_k ≠ ∅ then q_k ≤ max ω, so at most ⌊log_{3/2}(max ω/min ω)⌋ + 1 ≤ γ classes are nonempty (grid based at min ω: repair G1 by D; with the grid (3/2)^k the count can fail). For i ∈ I_k and a box point, x_i, y_i ∈ [ω_i, ω_i + B − 1] ⊆ [R_k, 2R_k − 1] with R_k := ⌈q_k⌉: ω_i is an integer ≥ q_k, and ω_i + B − 1 ≤ (9/8)ω_i − 1 < (27/16)q_k − 1 < 2R_k − 1. Apply Lemma 1 of `shell-cover-barrier.md` to the coordinates of I_k (|I_k| in place of M; its proof uses the box bound B and nothing about the shell, so take B as given here; differences on the box satisfy |x_i − y_i| ≤ B − 1). This gives s_k ≤ s ratio words r^{(k,1)},…, such that no nonzero t ∈ ℤ^{I_k} with ‖t‖_∞ ≤ B is a common zero of the forms ψ_{r^{(k,j)}}.
 For each (k,j,ε) take the pieces of `shell-cover-barrier.md` §3 *on the coordinates of I_k* (chain x_{i₁} – x_{i₂} – ⋯ in increasing position order, mirrored on y, twin {x_{i₁}, y_{i₁}}, v\*), and add the singletons
 e_{x_i}, e_{y_i} for all i ∉ I_k. Offsets: 𝟙 + c′ with c′ the fractional part, as there.
 *Non-crossing.* x-edges join consecutive members of I_k and lie inside [x_{i₁}, x_M]; y-edges inside [y_{i₁}, y_M]; an x-edge and a y-edge never interleave; the twin {x_{i₁}, y_{i₁}} has no x-edge
@@ -58,15 +59,15 @@ So the global lemma is open in both directions. A refutation needs a family whos
 
 ## 3. What a fixed grammar adds to Prop. 4
 
-> **Proposition 3.** Let G″ (g nonterminals) be as in `ambiguity-log.md` §2, and suppose no G_m is forked. Then there is a finite set A_G ⊂ ℕ² ∖ {0} with |A_G| ≤ (number of simple cycles of G″) such that for every m ≥ 3 and every ring C of G_m
-> with annotation (p,q): the turn vector is a·e_{|p|} + b·e_{|q|} with (a,b) ∈ A_G (with a = 0 if p = α_{|p|} and b = 0 if q = α_{|q|}). Moreover each annotation (p,q) carries at most g rings, and at most 4g rings have support pair {s,t}.
+> **Proposition 3.** Let G″ (g nonterminals) be as in `ambiguity-log.md` §2, and suppose no G_m is forked. Then there is a finite set A_G ⊂ ℕ² ∖ {0} with |A_G| ≤ (number of simple cycles of G″, edges labelled by rule and side) such that for every m ≥ 3 and every ring C of G_m
+> with annotation (p,q): the turn vector is a·e_{|p|} + b·e_{|q|} with (a,b) ∈ A_G (with a = 0 if p = α_{|p|} and b = 0 if q = α_{|q|}). Moreover each annotation (p,q) carries at most g rings, and at most 4g rings have an annotation with {|p|,|q|} = {s,t}. (So at most 4g rings have a given two-block support. For a one-block support {s} the number of rings can grow with m, e.g. annotations (β_s,q) with b = 0 and many q; remark G2 by D.)
 
 *Proof.* A ring of G_m is a cycle (p,A_0,q) → ⋯ → (p,A_{r−1},q) → (p,A_0,q) with distinct A_i (S1 of `ambiguity-log.md`), so it projects to a simple cycle of G″ with fixed sides (left/right) and fixed side nonterminals Z. A left
 side child is (p,Z,p) with p = β_s; its unique tree (S2) derives the unique word b^k derived by (β_s,Z,β_s), and since the b-transitions at β_s form a single loop, (β_s,Z,β_s) derives exactly the words b^j with Z ⇒* b^j in G″. So Z derives in G″
 exactly one word of b⁺, of length k_Z independent of s and m; same on the right. Hence (a,b) = (Σ_left k_Z, Σ_right k_Z) depends only on the cycle of G″. If p = α_s there is no left side child (Lemma 3 of `ambiguity-log.md`), so a = 0; same for q.
-Rings with annotation (p,q) are disjoint and each has a nonterminal (p,A,q), so there are at most g of them. A support {s,t} allows at most 4 annotations (two states per block). ∎
+Rings with annotation (p,q) are disjoint and each has a nonterminal (p,A,q), so there are at most g of them. A pair {s,t} allows at most 4 annotations (two states per block). ∎
 
-*Check against the barrier family.* It uses the vectors (1,1), (1,2), (1,3) and singletons (1,0), (0,1): at most 3 per support. **It does not violate Proposition 3.** What it needs is a choice of s = Θ(log B·log(BM)) *random* ratio words of length M−1.
+*Check against the barrier family.* It uses the vectors (1,1), (1,2), (1,3) and singletons (1,0), (0,1): at most 3 per annotation pair. **It does not violate Proposition 3.** What it needs is a choice of s = Θ(log B·log(BM)) *random* ratio words of length M−1.
 The next section shows that a fixed grammar cannot provide such a choice in the chain form.
 
 ## 4. A lower bound in the chain model
@@ -82,29 +83,41 @@ w_i^{e_i}, i = i(σ), so the product Π_{l=t}^{t+L−1}(−a_l/b_l) for t ∈ {j
 Write C_i = N_i/D_i in lowest terms, |N_i|, |D_i| ≤ K^L, and let Π_{i=1}^k (D_i X − N_i) = Σ_{t=0}^k d_t X^t (integer coefficients, d_k = Π D_i ≠ 0, |d_t| ≤ Π(|D_i| + |N_i|)). Put δ := Σ_t d_t e_{j+tL}. Then
 ψ_σ(δ) = ν^σ_j Σ_t d_t C_{i(σ)}^t = 0. ∎
 
-> **Corollary 5 (chain model).** Let G be a cycle-free CFG for Q, not forked. Suppose that for every m, in the shell box 𝔅_m = {z : all coordinates in [R, 2R)} with R ≥ 2(2K^L)^k fixed (see below), the following hold.
-> (H1) Every piece of the decomposition (5.1) of `ambiguity-log.md` that meets 𝔅_m is a chain piece; Σ_m denotes the set of its ratio words.
-> (H2) Σ := ∪_m Σ_m is a context-free language over A.
-> Then |Σ_m| ≥ c_G·M for all large M, where c_G > 0 depends on G. If in addition (H3) for each σ ∈ Σ_m the chain pieces of (σ,+) contain every point of 𝔅_m with ψ_σ(x−y) > 0, then A_G(L) ≥ c′_G·L for all large L (a linear bound).
+*Chain skeletons.* A skeleton τ of G_m (`ambiguity-log.md` §3) is a *chain skeleton* with ratio word σ ∈ A^{M−1} and sign ε if its list V_τ is S_{σ,ε} and its offset satisfies εψ_σ(c_x − c_y) > 0, c_τ = (c_x,c_y).
+Then εψ_σ(x − y) > 0 on the whole set c_τ + ℕV_τ of (3.1). Let Σ_m be the set of ratio words of chain skeletons of G_m and Σ := ∪_m Σ_m. By Proposition 3 one finite A serves all m; Σ is defined by G alone. For R ≥ 2 let 𝔅_{m,R} be the set of z with all coordinates in [R,2R).
 
-*Proof.* If |Σ_m| ≤ M for all large m, Σ has polynomially many words of each length, so by the theorem of Ginsburg–Spanier and Ibarra–Ravikumar (a CFL has polynomial growth iff it is bounded) Σ ⊆ w_1\*⋯w_k\* for some words fixed by G. If moreover |Σ_m| < (M−1)/(k(kL+1)) − 1, Proposition 4 gives δ with
-‖δ‖_∞ < R/2 and ψ_σ(δ) = 0 for all σ ∈ Σ_m. Take x = (R + R/2)·𝟙 rounded and y = x − δ; then z ∈ 𝔅_m, x ≠ y, and by (H1) z lies in no piece meeting 𝔅_m. This contradicts (5.1) (F(z) ≥ 1 for x ≠ y). So |Σ_m| ≥ (M−1)/(k(kL+1)) − 1 for large m, or
-|Σ_m| > M infinitely often, which also gives the first claim along those m (the constants k, L of the bounded case are then not needed). Under (H3), take x − y = e_1 with z ∈ 𝔅_m: ψ_σ(e_1) = 1 > 0 for every σ, so z lies in ≥ |Σ_m| pieces, hence amb_G(w(z)) ≥ |Σ_m| ≥ c_G M, while
-|w(z)| ≤ 2m + 4MR = O_G(M). ∎
+> **Corollary 5 (chain model, restated).** Let G be a cycle-free CFG for Q, no G_m forked. Suppose
+> (H1) there is R₀ such that for every R ≥ R₀ and all m ≥ m₀(R), every z ∈ 𝔅_{m,R} with x ≠ y lies in c_τ + ℕV_τ for some chain skeleton τ of G_m;
+> (H2) Σ is a context-free language.
+> Then there is c > 0 (depending on G) with |Σ_m| ≥ c·M for infinitely many m. If in addition
+> (H3) there are R₁, c₀ > 0 such that for all large m some point with all blocks ≤ R₁ lies in the sets of chain skeletons with at least c₀|Σ_m| different ratio words,
+> then A_G(L) ≥ c′·L for infinitely many L.
+
+*Proof.* If |Σ_m| > M for infinitely many m, the first claim holds. Otherwise |Σ_m| ≤ M for all large m. Σ_m is the set of words of length M−1 in Σ, so Σ has polynomial growth and by the quoted theorem (below) Σ ⊆ w_1\*⋯w_k\*. The words w_i, hence k and L, depend on Σ only.
+*Now* fix an integer R ≥ max(R₀, 2(2K^L)^k + 2). Let m ≥ m₀(R) and suppose k|Σ_m| + 1 ≤ (M−1)/(kL+1). Proposition 4 gives δ ≠ 0 with ‖δ‖_∞ ≤ R/2 − 1 and ψ_σ(δ) = 0 for all σ ∈ Σ_m. Take x = ⌊3R/2⌋·𝟙, y = x − δ. All
+coordinates lie in [R, 2R−1] and x ≠ y, but ψ_σ(x − y) = 0 for all σ ∈ Σ_m, so z is in no chain skeleton set, against (H1). Hence |Σ_m| > ((M−1)/(kL+1) − 1)/k for all large m.
+Under (H3), different ratio words belong to different skeletons, so by (3.1) amb_G(w(z)) ≥ c₀|Σ_m| at a point z with |w(z)| ≤ 2m + 2MR₁. ∎
+
+*What was wrong in the first version (found by D).* It put (H1) on the pieces of (5.1). These have multiplicities ≥ K^{2M}, so for fixed R and large M no such piece with S ≠ ∅ meets the box and (H1) was never satisfied. It also defined Σ through a box whose size R depended on Σ,
+and claimed the bound for all large L.
+
+*Quoted theorem.* A context-free language has polynomial growth iff it is bounded. According to D's audit (§3), which read it, this is Theorem 1 of Krieger, Rampersad, Shallit, arXiv:0711.4990, who attribute it to Trofimov (1981), Latteux–Thierrin, Ibarra–Ravikumar (1986), Raz, Incitti and Bridson–Gilman.
+Ginsburg–Spanier, whom I named before from memory, is not the source. I did not open these papers myself.
 
 *How far the model is from the real case.*
-* (H2) holds for chain skeletons of one grammar (mark each ring by its vector in the yield; the set of marked yields is a CFL; restrict to chain shape by a regular set and project). I have not written this out.
-* **(H1) is the real restriction.** A grammar may cover a shell box with trees of other shapes, with chains whose root is not x_1, with different shapes at different points, and with congruence pieces (full rank). Each of these needs its own version of Proposition 4, and the
- shapes themselves form a CF family. Proposition 4 generalises to trees whose forms are products along root paths, provided the family is bounded in the tree sense; I have not proved that generalisation.
-* (H3) is used only to turn many forms into many trees at one point. Without it, Corollary 5 gives "many distinct chain forms meet the box". Converting that into ply would need the rank argument with a bound on types, which it then has (|Σ_m| types, not exp(M)).
-* Literature: the polynomial-growth ⇔ bounded theorem for CFLs is from memory (Ginsburg–Spanier; Ibarra–Ravikumar 1986; also Trofimov, Latteux). I did not re-read it this session.
+* **(H2) is open.** My earlier sketch (mark the rings in the yield, intersect with a regular set) does not prove it. The marked yields give a CFL P of words s#t, s the ratio word on the x-side and t on the y-side. Chain skeletons need s = t, a copy condition, and {s : s#s ∈ P} need not be context-free;
+ it can also be sparse without being bounded (examples in D's audit, G7). D avoids (H2) by counting pairs s#t; see D's audit §5 and my check of it in `check-of-audit-global-ply.md`.
+* **(H1) is a strong restriction.** A grammar may cover a shell box with trees of other shapes, with chains whose root is not x_1, with different shapes at different points, and with full-rank congruence sets. Each of these needs its own version of Proposition 4.
+ Proposition 4 may generalise to trees whose forms are products along root paths, if the family is bounded in the tree sense; I have not proved that.
+* **(H3)** turns many forms into many trees at one point. Without it Corollary 5 only gives many distinct chain forms.
 
 ## 5. Evidence
 
-`check_global-ply.py`: (A) Proposition 1 on boxes around three multi-scale profiles and one shell profile (M = 4, 5; 1,024–6,561 points each): coverage off the diagonal, avoidance, every point in both chain cones, ply ≤ number of forms. (B) Proposition 4 for three bounded families
+`check_global-ply.py`: (A) Proposition 1 on boxes around five profiles with min ω ≥ 16 and B ≤ min ω/8 (M = 4, 5; 256 to 6,561 points each), classes based at min ω, including a profile where the old grid gives too many classes: class ranges, number of classes ≤ γ, coverage off the diagonal, avoidance,
+every point in both chain cones, ply ≤ number of forms. *Correction:* the first version of this test used profiles with min ω between 5 and 12, outside the hypothesis of Proposition 1, so it was not evidence for it as stated. D's own test (160 profiles inside the hypothesis) is independent. (B) Proposition 4 for three bounded families
 (rational ratios included, random block splits and phases): the constructed δ is a common zero in all 300 samples each. All checks pass.
 
 ## 6. Exact open lemmas
 
 1. *(Global ply, unchanged.)* As in `shell-cover-barrier.md` §6. By Proposition 1, a proof must use coverage of at least two boxes with different profiles.
-2. *(Tree version of Proposition 4.)* If the labelled trees (shape, ratios) of the pieces meeting a shell box form a context-free tree family with polylog members per size, then their forms have a common zero of norm O_G(1). With (H2) for trees and a treatment of congruence pieces, this would remove (H1) and give a polynomial bound.
+2. *(Tree version of Proposition 4.)* If the labelled trees (shape, ratios) of the pieces meeting a shell box form a context-free tree family with polylog members per size, then their forms have a common zero of norm O_G(1). With a proof of (H2) for trees (open already for chains) and a treatment of congruence pieces, this would remove (H1) and give a polynomial bound.

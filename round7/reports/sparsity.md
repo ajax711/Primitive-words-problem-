@@ -32,7 +32,7 @@ family covers only a vanishing fraction of the pairs and is **not** a counterexa
 
 ## 4. Status of the other parts of the plan
 
-* (H2) for chain skeletons, i.e. ratio words forming a CFL independent of m: plausible via marked yields (`global-ply.md` §4). Not written, and moot while (D)'s first step is open.
+* (H2) for chain skeletons, i.e. ratio words forming a CFL independent of m: **open** (corrected; I had called it plausible). Marked yields give pairs s#t, and s = t is a copy condition (`audit-global-ply.md`, G7). Moot while (D)'s first step is open.
 * H3-type transfer (many forms at one point give many trees): it fails for the same reason as in §2. Many types can meet a box while each point lies in few of them.
 * What would rescue the route: a lemma that a fixed grammar's types with low ply have weight bounded below, wt(τ) ≥ 1/poly(M), for all but polylog many types. Equivalently, the grammar cannot spread its offsets thinly over exponentially many ratio words while keeping x and y on the same word. This is a new open
  lemma. I see no approach to it that does not already need the global structure the route wanted to avoid.
