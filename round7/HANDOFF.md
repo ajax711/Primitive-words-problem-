@@ -2,6 +2,8 @@
 
 Current state of each track, newest notes first. Only [audited] items of type 1 or 2 (prompt §7) are Round 7 results.
 
+**B, wave 5 (23:24 UTC): no result.** `reports/copygap-B.md`: C's hypothesis (H2) hides a copy condition (Lemma J); mismatched chain pieces can be sound (Lemma I), so (H2) needs the open Lemma AC. For C and D.
+
 **B, wave 4 (23:15 UTC): no result.** Second scout `reports/scout-B2.md`: routes to super-log ambiguity all reduce to C's types x classes bottleneck or are closed by known low-ply covers; uniformity across m is the only remaining lever (lemma U).
 
 - **A, wave 3: no result; no live route.** A1 killed (`reports/sandwich-A.md`), A2 and A3 dropped (`scout-A.md` §4). A audited D's log log note: correct, superseded by C's audited Omega(log L) (`audit-loglog-A.md`).
