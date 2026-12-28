@@ -247,3 +247,17 @@ distinct values lies in a fixed finite union of stratified linear sets inside E�
 3-valued and 4-valued vectors, and 2·10⁶ structured vectors from V₂ + V₃ + V₅ with distinct scales, are all covered
 (almost all by (a)). Consequence: a Ginsburg–Spanier non-CF proof for F₃₀ has to use points with ≥ 3 distinct run
 values that are not near-generic. Script: `round8/scripts/check_f30-binary-C.c` (15 s).
+
+*Addendum (3-valued lifts).* I lifted each of the 1320 binary vectors without an (a)-triple by raising one or two
+coordinates to a third value: 1,761,116 primitive lifts. Of these, 73 (19 distinct up to repetition) have neither (a)
+nor (b). They are of two types:
+- I: values {1,2} on one 3-coset, 0 elsewhere;
+- II: (01)^15 with one coordinate raised to 2.
+In a non-crossing *perfect* matching every chord joins positions of opposite parity, which blocks the equality chains
+these vectors need. With *partial* matchings (free points impose nothing on V_p) all 19 are certified at once. One
+example, for 000000000100000000020000000001: chords 1-16 2-5 3-4 7-15 8-9 10-14 17-18 19-29 20-25 21-24 22-23 26-27.
+Checked by hand: 19-29 is a strict in-class loop mod 10. Mod 15 the strict chord 29→19 becomes a loop after the
+equalities are contracted, and mod 6 all classes merge.
+Script `round8/scripts/check_f30-partial-C.c`. Assessment: the evidence favours "F₃₀ is CF", consistent with
+Kászonyi–Katsura and the m ≤ 24 computations. If so, the bounded-slice route closes at 30. Larger m (210) would remain
+open.

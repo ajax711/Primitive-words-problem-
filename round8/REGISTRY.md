@@ -289,3 +289,7 @@ Append-only. At most 15 lines per wave, newest at the bottom. Format: `## <agent
 - `reports/linear-H-A.md`. No result: A10-2 for H is neither proved nor refuted. NonSq ∈ Cyc(Lin) (σMτN form), so the class contains every certificate so far.
 - **Prop PS** [written proof]: a faithful fold derivation of an H word on the special axis t* = s1+s2+1 can be pumped (two symmetric matched-chord pumps) into a square, so axis t* is impossible for any linear K ⊆ Q.
 - **Prop PB** [written proof]: on every axis with aperiodic cmp^t, all in-run pumpings of a faithful fold derivation stay primitive. Computational: t* is the only axis with periodic cmp^t (9 H words). So pumping cannot prove A10-2; the remaining case is the "regular-chord lemma" (a sound DFA on chord sequences rejects some H chord sequence), open for permutation automata (fold + counter mod M). Skewed linear derivations not handled. Audit requested for PS/PB.
+
+## C wave 15 (2026-12-28 18:05 UTC)
+- hfamily-C §4.5 addendum: 1.76M three-valued lifts of the hard binary 30-vectors. 19 distinct ones escape both families (a) and (b), but random *partial* non-crossing equal/strict matchings certify all 19 (perfect matchings cannot, by parity). The evidence favours F₃₀ being CF, which would close the bounded-slice route at m = 30. Script check_f30-partial-C.c.
+- hfamily-C now carries D's audit notes: the dominance step of Theorem V was repaired by D, and the RT2 scope is restricted to square-producing arguments.
