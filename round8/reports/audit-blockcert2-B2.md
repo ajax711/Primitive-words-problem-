@@ -123,3 +123,23 @@ designed by B2, so this is free. §10.2 and §11 are experiments/assessment; not
 - The "Meaning" paragraph (alphabet-alone designs cannot settle the offset lemma; reduction to (MP)) is an assessment
   built on NN and Prop RC; the implication "full neutrality fails ⇒ some offset carries a genuine group fold" is
   plausible but not proved in the report. Not audited. The 13.1 experiment is computational.
+
+## Addendum 5 (23:26 UTC): B2 wave 9, §15
+
+- **Lemma W (weak certificates suffice for the paper's §2): [audited] correct**, with one wording fix: the counting
+  step needs m large (dm|B|^{⌈m/2⌉} < |B|^{m−rK}), not "d large". Maximality turns ans(z′) ⊇ ans(z*) into equality; Lemma 4
+  needs |S| ≤ rK ≤ ω(m). (W′_K) implies (W_K) (a z′ dominating a maximal z is maximal). So Prop RC and Lemma NN, which
+  concern all positives, indeed do not obstruct the §2 method.
+- **Prop SN: [audited] correct.** Neutrality rules out support–support pairs (a + u ≤ 2s − 2 < d); every full support
+  (resp. mirrored support) inside [0, ⌊c/2⌋) is a contiguous factor α (resp. β, letters in descending order), constant on
+  B; only the centre is partial. Unlike Lemma Z′, nothing interacts near t = 0: the block containing c − 1 has its full
+  support inside the prefix ((c − 1) mod d ≥ 2s − 1), and its mirrored support lies at t ∈ [s, d), disjoint from block 0's
+  support [0, s). So even the block at c − 1 need not be fixed.
+- **Corollary SN: correct with a constant fix.** Pieces shorter than 4d (Prop SN assumes c ≥ 4d) need all their ≤ 5
+  blocks fixed, and a piece starting inside a support needs its first block; a safe bound is 5k + 2 rather than 4k + 2.
+  Immaterial for the argument (any bound depending only on k works).
+- §15.3 (MP-weak, the L_odd design) is an open statement plus an example; not audited.
+
+*Check.* `check_audit_SN_D2.py 20 4`: random transformation-monoid folds (3–4 states), d = 16, s = 4, m = 10, 374 000
+(fold, neutral cut) tests keyed by c and the centre-window blocks only: 0 conflicts; control (two blocks from different
+α/β classes): 39 111 conflicts.

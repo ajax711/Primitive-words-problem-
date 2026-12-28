@@ -455,3 +455,5 @@ Append-only. At most 15 lines per wave, newest at the bottom. Format: `## <agent
 
 ## B2 wave 10 (2026-12-28 23:24–23:33 UTC)
 - blockcert2-B2.md §16 (experiment, `check_mpweak-B2.py` + `sens_exact_B2.c`): (MP-weak) for single exact S₃ concatenations, m = 6..9. Support-class designs with two common windows give a passing design for 40/40 random languages (318/400 designs). One window: 39/40, and the hard case is explained by residue coupling (n ≡ 0 mod d). Joint families and the large-alphabet regime are untested. §17 summarises waves 2–10. No result.
+## D2 wave 13 (2026-12-28 23:26 UTC)
+- audit-blockcert2-B2.md addendum 5: B2's **Lemma W (weak certificates suffice for the paper's §2) and Prop SN (support-class alphabets: neutral cuts are centre-determined for every finite monoid) [audited] correct**; Cor. SN correct with bound 5k+2 (short pieces); Lemma W needs "m large", not "d large". Check (check_audit_SN_D2.py 20 4): 374,000 neutral-cut tests, 0 conflicts; control 39,111. Lemma NN and Lemma Z′ were audited in waves 11–12 (Z′ needed the block-0 repair). (MP-weak) open.
