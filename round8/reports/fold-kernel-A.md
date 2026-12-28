@@ -114,3 +114,113 @@ Skewed case, route (b): show that in a linear derivation of a random H word, eve
 than C·N tokens while the other reads fewer than N contains a pump whose partner side is empty or inside a single run.
 Then pump that stretch into a square, using Prop PS's freedom to change single runs. The remaining near-synchronous
 stretches carry bounded skew, which can be folded into finite side data on a coarser chord alphabet (pairs of blocks).
+
+## 6. The two checks the coordinator asked for (added 18:10–18:25 UTC)
+
+**(i) Accepting condition = monoid element + boundary data.** Let G be linear and let z = P · T₁ … T_h · C · T′_h … T′₁,
+where:
+- P is the fixed token (or letter) at fp1, or empty;
+- T_j, T′_j form chord j;
+- C is the central fixed token (or letter), or empty.
+
+A token-synchronous derivation of z is exactly:
+- a start step S ⇒* P X₀ (or S ⇒* X₀);
+- chord steps X_{j−1} ⇒* T_j X_j T′_j;
+- a centre step X_h ⇒* C.
+
+So z has such a derivation iff σ_P · R(T₁ ⋯ T_h) · γ_C ≠ 0, with:
+- σ_P = the row vector {X : S ⇒* P X}, which depends only on P (finitely many values);
+- γ_C = the column vector {X : X ⇒* C}, which depends only on C;
+- R(·) the relation monoid element.
+
+This is the only information acceptance depends on. For the power w^k: P is the same token, because its rotation starts
+at the same token t/2. C is the same token, because t/2 + kn/2 ≡ t/2 + n/2 (mod n) for odd k. So
+σ_P · R(s)(R(c₂ s̄ c₁) R(s))^N · γ_C = σ_P · R(s) · γ_C by Lemma K. Composition of the relations is literally composition
+of derivation pieces (X ⇒* αYβ and Y ⇒* γZδ give X ⇒* αγZδβ), so the right-hand side gives an actual derivation of
+the rotation of w^k. If the class is defined with any bounded boundary strings (S ⇒* α X₀ β with α, β fixed prefix and
+suffix pieces of z), the same holds: these pieces lie within the first and last tokens, which w and w^k share.
+
+**(ii) The fold of w^{2N+1}, both kinds of axis.** w has n tokens (n even), and x is n-periodic in w^k (kn tokens).
+- *t even* (axis through tokens t/2 and t/2 + n/2). The chords of w^k are (x_{t/2+j}, x_{t/2−j}) for j = 1, …, kn/2 − 1.
+  For 1 ≤ j < n/2 they give s. For j = n/2: (x_{t/2+n/2}, x_{t/2−n/2}) = (y, y) = c₂, since t/2 − n/2 ≡ t/2 + n/2 (mod n).
+  For j = n/2 + u (0 < u < n/2): (x_{t/2+n/2+u}, x_{t/2−n/2−u}), which is the swap of s_{n/2−u} =
+  (x_{t/2+n/2−u}, x_{t/2−n/2+u}), by periodicity. For j = n: c₁ = (x_{t/2}, x_{t/2}). Then the pattern repeats.
+  (k−1)/2 full blocks of n chords are followed by s (n/2 − 1 chords), and the centre token is x_{t/2+n/2}.
+- *t odd* (axis between tokens). Put c = (t+1)/2. The chords are (x_{c+j}, x_{t−c−j}) for j = 0, …, kn/2 − 1. For
+  0 ≤ j < n/2 they give s. For j = n/2 + u (0 ≤ u < n/2): (x_{c+n/2+u}, x_{c−1−n/2−u}), which is the swap of
+  s_{n/2−1−u} = (x_{c+n/2−1−u}, x_{c−n/2+u}), by periodicity. There are no c₁, c₂ and no centre token; the block is
+  s s̄ with s̄ the reverse-swap of s.
+
+`check_fold-kernel_A.py` builds both folds directly from the definition (random t, both parities) and compares them:
+313/313 at token level. A letter-level run (words with runs 3 and 8, random letter axes) gave 374/374 kernel cases
+that agree.
+
+## 7. Theorem F′: letter-synchronous and bounded-skew derivations [written proof; randomness step via a finite Markov chain]
+
+*Letter folds.* Axes of the letter cycle (length N = Σ(r_i + 1)), with chords (w_{c+j}, w_{c−j}) ∈ {a,b}². A derivation
+is letter-synchronous if it factors through letter chords as in (i). Sections 1, 2 and 6 go through verbatim with
+letters in place of tokens. What changes is the randomness step, because the letter chord sequence of an H word is not
+i.i.d.
+
+*Overlay chain.* Reading outward from a letter axis, let Δ = (offset of the next b on the left) − (offset of the next b
+on the right). Then:
+- Δ < 0: a (b,a) event, and Δ += r + 1;
+- Δ > 0: an (a,b) event, and Δ −= r + 1;
+- Δ = 0: a (b,b) event, and Δ += r_left − r_right.
+Here r is the type of the next run on that side, and between events the chords are (a,a). On the first half of the
+fold the run types of the two sides are independent uniform bits (left and right tokens are distinct mod m there,
+exactly as in §2), apart from O(K) forced positions. So Δ is a Markov chain on the finite set [−(L+D+1), L+D+1]. The
+chord sequence is a function of the labelled path (states and run types).
+
+*The monoid.* For a closed communicating class C of the chain and a state Δ* ∈ C, let M_{Δ*} be the set of R(y) for y the
+chord sequence of a labelled closed path at Δ*. It is a finite monoid (concatenation of closed paths). Pick y₀ = a
+closed path at Δ* with R(y₀) ∈ K(M_{Δ*}).
+
+*Proof of Theorem F′.*
+- With probability → 1, on every letter axis the chain enters a closed class C (there are finitely many, each entered
+  within a bounded number of steps with positive probability), then visits Δ*_C and follows y₀,C. The probability of
+  failing in a window of T events is ≤ 1 − p₀ < 0 uniformly over start states; windows are Markov-independent; there
+  are about m/2 events per axis, and the union bound runs over the O(m(L + D)) letter axes.
+- Split s = s₀ s_mid s₁ at the first and last visits to Δ* in the independent region. Then a′ = R(s_mid) ∈ K(M_{Δ*}),
+  since s_mid = pre·y₀·suf with pre and suf closed paths at Δ*.
+- In w^k the overlay state after c₁ equals the start state at the axis: the configuration of the next b's on both sides
+  at the copy of fp1 is the same as at fp1. So b′ = R(s₁ c₂ s̄ c₁ s₀) is the relation of a closed path at Δ* of the
+  power's overlay, and b′ ∈ M_{Δ*}.
+- Lemma K in M_{Δ*} gives R(s₀)(a′b′)^N a′R(s₁) = R(s₀)a′R(s₁). The rest is as in §2. ∎
+
+Checks: `check_overlay-chain_A.py L D` (closed classes; for example (3,5), (4,7), (6,5) have a single class of size 17,
+23 and 23; (3,4) has 4 classes, which is also fine, since the argument is per class). End-to-end letter check above.
+Status: this randomness step is a standard finite-Markov-chain argument. I wrote it at the level of detail above, not
+with explicit constants, so it is [written proof, constants not explicit].
+
+*Bounded skew.* If in a derivation the numbers of letters emitted on the left and on the right differ by at most B at
+every spine position (after a bounded start), simulate it by a synchronous derivation whose states are pairs
+(nonterminal, buffer of ≤ B pending letters). This is the standard bounded-lag construction. Relations still compose,
+so the argument applies with the axis shifted by the constant offset. Hence Theorem F′ covers every linear derivation of
+bounded skew, and together with Theorem F every certificate of Rounds 7–8 (all are synchronous with skew ≤ a constant).
+
+## 8. Still open: unbounded skew (handover, §next)
+
+**What is proved:** H escapes every finite union of Cyc(L(G_i)) ⊆ Q, with G_i linear, *as far as derivations of
+bounded skew are concerned*, for every finite side data. Theorem F covers token level; Theorem F′ covers letter level
+and bounded skew.
+
+**What is missing for A10-2:** derivations whose skew is unbounded on H words. In such a derivation one head runs ahead
+by an unbounded number of letters.
+
+**Facts for the next agent:**
+1. If the right head is silent for ≥ N + 1 consecutive spine steps, those steps contain a one-sided pump (x = ε).
+2. In the interleaving monoid (T(ω) for ω ∈ ({L,R} × {a,b})*, a homomorphism), Lemma K applies, and the power's run
+   can reuse ω_z for the copies of s and choose the connecting block's interleaving freely. What fails is only
+   T(ω_z) ∈ K: a long one-sided stretch is read by the left-only submonoid, whose kernel need not lie in K(M).
+3. Suggested route: split ω_z into maximal bounded-skew stretches and one-sided stretches. In a one-sided stretch the
+   left head reads random H material alone, so by the overlay argument with only one side its action is in the
+   kernel of the one-sided phase monoid. One then needs a version of Lemma K for an element a = u·k·v with k in the
+   kernel of a submonoid. That is false in general, so a further idea is needed. One possibility: show that a sound
+   K ⊆ Q cannot use a long one-sided stretch at all on H, because in it the one-sided pumps (fact 1) change single runs
+   freely, and Prop PS's square construction needs only that freedom at the four defect runs plus their partners.
+   I have not checked whether the four defect runs can be forced into one-sided stretches.
+
+**Battery for any proof of the skewed case:** it must not apply to NonSq (not ⊆ Q, odd powers are non-squares), nor to
+regular sound sets such as {words with exactly one b-run of length ≠ the others} ∩ … (one-sided readings, which are
+covered by Theorem U-type pumping only because their accepted words are not random).

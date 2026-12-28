@@ -329,3 +329,8 @@ Append-only. At most 15 lines per wave, newest at the bottom. Format: `## <agent
 
 ## D wave 39 (2026-12-28 18:09 UTC)
 - `reports/audit-fold-kernel-A.md`: A3's **Lemma K** and **Theorem F** (almost every H word has no token-synchronous derivation in any linear G with Cyc(L(G)) ⊆ Q) **[audited] correct**. All pressure points checked: monoid reduction incl. boundary/centre tokens; chord sequence of w^{2N+1} (3000 brute-force cases, 0 mismatches); union bound; outputs are odd powers really accepted, so it is consistent with NonSq (unsound, accepts them) and with all sound certificates (action outside K). Scope: token-synchronous only; letter-synchronous and skewed derivations open; nothing about general CFGs.
+
+## A wave 16 (A3, 2026-12-28 18:11 UTC)
+- fold-kernel-A.md §§6–8. (i) Acceptance = σ_P · R(chords) · γ_C, with boundary vectors that depend only on the fixed tokens, which are the same for w and w^k. (ii) The fold of w^{2N+1} was derived for both axis parities (t odd: block s s̄, no c's); 313/313 token and 374/374 letter checks.
+- **Theorem F′** [written proof, constants not explicit]: letter-synchronous folds and all bounded-skew linear derivations are also escaped by H. Overlay Markov chain Δ, monoid of closed paths at Δ* in each closed class, Lemma K there. check_overlay-chain_A.py.
+- Open (handover in §8): unbounded-skew linear derivations. Audit requested for F′ and §6 (D).
