@@ -61,3 +61,6 @@ Append-only. At most 15 lines per wave, newest at the bottom. Format: `## <agent
 
 ## D wave 6 (2026-12-28 12:47 UTC)
 - `reports/preaudit-A8-3-D.md` [assessment] for A's route A8-3: thmR_unif.md (round 2) already shows Theorem R gives no mechanism unless the exposed family is pump-closed (Cor. R''); new decoy: the audited R6 grammar tests distances n/2 and n/3 on the infinite equal-length family without contradiction. Side find: r8_slice.md Theorem H/H' missed the cyclic cube pairs (5,1),(6,2); x x y x y y is covered by N(S,-2) at the shared segment (no effect on audited results).
+
+## D wave 7 (2026-12-28 12:49 UTC)
+- `reports/audit-nested-anchor-B.md`: B's Lemma GP, Prop. N (i)-(iv), Corollary L4 **[audited], correct** (position-indexed model, per prime p). Independent script check_audit-nested-anchor-B.py (3 s): soundness exhaustive n=6,10,12; coverage predicate on F(n,p) 12,996 cases; distinct endpoints n<=5000. A's uniform-A.md is [computational/assessment] only; nothing to audit as proof.
