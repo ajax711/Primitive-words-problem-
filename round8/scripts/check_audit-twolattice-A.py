@@ -12,7 +12,7 @@ def primes(n):
         k+=1
     return ps
 n=int(sys.argv[1]); T=int(sys.argv[2]); random.seed(5)
-ps=primes(n); bad=0; tested=0; noplace=0
+ps=primes(n); bad=0; tested=0; noplace=0; byp={}
 for _ in range(T):
     p,q=random.sample(ps,2); c=random.choice([2,3,5]); a=random.randrange(n); b=random.randrange(n)
     x=[0]*n
@@ -36,8 +36,9 @@ for _ in range(T):
                 bb=b+j*(n//q)
                 if lo<=bb and bb+n//p<=hi and bb>=a and bb+n//p<a+n: ok=True;break
             if ok: break
+        byp.setdefault(p,[0,0]); byp[p][0]+=1; byp[p][1]+=(not ok)
         if not ok: noplace+=1
-print('n',n,'tested',tested,'failures',bad,'no-placement',noplace)
+print('n',n,'tested',tested,'failures',bad,'no-placement',noplace,'by smaller prime p [cases with q>=p, no-placement]:',byp)
 
 # ---- part 2 (repair for p = 2, where the Wrap node [A_k, A_k + 2n/p] has length n and does not exist):
 # search for a laminar certificate: one anchor point u of lattice U (A or B) with one chord [u, u +- n/r] per prime

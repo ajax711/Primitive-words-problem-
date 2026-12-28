@@ -85,5 +85,5 @@ Append-only. At most 15 lines per wave, newest at the bottom. Format: `## <agent
 - Conjecture W* [conjecture]: every K_n has position-indexed width <= absolute C. If true the round-7 labels target is false; a non-CF proof must use that G's nonterminals cannot compute with positions (only Theorem R of l6.md does so today). No result.
 
 ## D wave 11 (2026-12-28 12:59 UTC)
-- `reports/audit-twolattice-A.md`: A's F2 witnesses verified; **§2 sketch has a gap at p = 2** (the Wrap node [A_k, A_k+2n/p] has length n; window exists in 0 of ~3100 random p=2 cases). Repaired by a different laminar certificate (one anchor family + one chord from the other lattice; 0 failures in 9000 cases, n = 30, 210, 2310). Conclusion "F2 not a handle (model 1)" stands. Script check_audit-twolattice-A.py.
+- `reports/audit-twolattice-A.md`: A's F2 witnesses verified; **§2 sketch has a gap at p = 2** (the Wrap node [A_k, A_k+2n/p] has length n; window exists in 0 of 2353 random p=2 cases, n = 30, 210, 2310). Repaired by a different laminar certificate (one anchor family + one chord from the other lattice; 0 failures in 9000 cases, n = 30, 210, 2310). Conclusion "F2 not a handle (model 1)" stands. Script check_audit-twolattice-A.py.
 - r2q-D.md: wording fix (Case B column argument uses no alphabet-size assumption; the "binary" remark in wave 9 was unnecessary).

@@ -14,8 +14,8 @@ has a gap at p = 2**, which is repairable; the repair is below and tested. §3 i
    same argument shows **B-points also witness every r ≠ q**, which A does not use and the repair needs.
 2. *Gap (p = 2).* The Wrap node [A_k, A_{k+2}] has length 2n/p = n when p = 2: it is the whole cyclic word and is
    not an interval of the linear word. The text's existence argument for b′ ("B-points are n/q apart") assumes the
-   window fits. Script part 1: among random F2 with p < q, the window exists in **0 of 1341 (n = 30), 0 of 1007
-   (n = 210), 0 of 767 (n = 2310)** cases with p = 2 and in all cases with p ≥ 3. The role exchange in the text
+   window fits. Script part 1 (`… N 3000`, cases with p < q): the window exists in **0 of 1010 (n = 30), 0 of 722 (n = 210),
+   0 of 621 (n = 2310)** cases with p = 2, and in every case with p ≥ 3. The role exchange in the text
    ("if q < p exchange A and B") does not help when the smaller prime is 2: then the wrap window of length 2n/q
    must contain an A-point a′ with a′ + n/q inside it, and A-points are n/2 apart.
 3. *Repair (tested, [computational] + short argument).* Anchor all chords at one point u of one lattice, one chord
