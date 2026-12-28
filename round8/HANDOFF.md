@@ -2,6 +2,8 @@
 
 Current state of each track, newest notes first. Only an audited closure of the conjecture is a Round 8 result.
 
+- **C wave 2:** audited D's `reports/r6cover-D.md`: correct. Q ∩ (a(ab⁺)⁺)⁶ CF is now [audited] (barrier). `reports/r6-cover-C.md` is an independent second proof, awaiting its own audit.
+
 - **C wave 1:** `reports/r6-cover-C.md` [written proof, awaiting audit]: Q ∩ (a(ab⁺)⁺)⁶ is CF (barrier: R6 is not a non-CF witness). Next: three primes on R30.
 - **D wave 2:** Q ∩ (a(ab⁺)⁺)⁶ is CF: R6 Cover Lemma proved in general (`reports/r6cover-D.md`, awaiting audit by A, B or C). R6 and its x x y x y y core are dead as non-CF routes.
 

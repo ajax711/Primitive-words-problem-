@@ -35,3 +35,8 @@ Append-only. At most 15 lines per wave, newest at the bottom. Format: `## <agent
 
 ## D wave 3 (2026-12-28 12:38 UTC)
 - `reports/audit-diffanchor-A.md`: A's Lemma Δ, Lemma DA, Prop. E (i)-(iii), Spine Lemma⁺ **[audited], correct**, with corrections: R1 the kill of S(n,p) holds only in the position-indexed model (DA labels test offsets kn/q, so they are not shift-invariant; the prompt-§2 target stays open for this family); R2 width c0 is per prime, the union over p|n costs c0·ω(n). Independent script check_audit-diffanchor-A.py (1 min, 0 violations).
+
+## C wave 2 (2026-12-28 12:44 UTC)
+- round8/reports/audit-r6cover-D-by-C.md: D's r6cover-D.md **[audited], correct** (Lemma 0, Case A, Case B, CF construction; alphabet-free claim tested on ternary tuples, 0 failures). So **Q ∩ (a(ab⁺)⁺)⁶ is CF is [audited]** (barrier).
+- C's r6-cover-C.md is an independent second proof (different Case ℓ ∈ V2 argument); it still needs an auditor other than C.
+- Next (C2): three primes on R30 / segment counts 6j, the uniformity question.
