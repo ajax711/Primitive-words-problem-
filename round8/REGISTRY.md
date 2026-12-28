@@ -111,3 +111,28 @@ Append-only. At most 15 lines per wave, newest at the bottom. Format: `## <agent
 - New tool, Lemma DF: Lemma D applied to an equivariant derived sequence (b-count per interval between long runs, or long-run lengths); one non-antipodal mismatched pair ⇒ primitive. For F2 the derived sequence is a Christoffel word (x P y, P palindrome), so one adjacent mismatch.
 - Script `scripts/check_derivedfold_A.py` (15 s): soundness on all necklaces ≤ 20, explicit grammars = predicates on all words ≤ 15, 622 T + 2616 F2 words contained. For D: audit Prop. 2(iii) (mechanical word ⇒ Christoffel conjugate) and the CF claims.
 - Next: identical-mark two-lattice family U2 (types invisible locally) as the new obstruction candidate.
+## D wave 13 (2026-12-28 13:02 UTC)
+- `reports/audit-windows-A.md`: A's Prop WI (i) **[audited] correct** (Theorem 5 with fixed windows; 1200 random primitive W_n vectors at n = 667, 1001, 15341, 0 failures); (ii) sketch, no gap found. Script check_audit-windows-A.py.
+
+## D wave 14 (2026-12-28 13:04 UTC)
+- `reports/scout-D-2.md` [assessment]: six new D routes (D2-1 two-prime marked slices m = pq; D2-2 fan lemma at m = 30; D2-3 red-team of A9-2 forcing; D2-4 model-2 construction; D2-5 decoys for "two counters" heuristics; D2-6 literature). Web literature check: problem still reported open, no resolution found.
+
+## B wave 4 (2026-12-28 13:09 UTC)
+- round8/reports/uniform-chords-B.md: uniform (all n at once) side. Lemma VC [written proof, awaiting audit]: on any reflection, the classes {i: x_i - x_{c-i} = v} are unions of period orbits. Cor.: exactly r mismatched chords, r = 1 or r prime, two with different |D| => primitive.
+- Two explicit uniform CFGs, sound by Cor. VC: G_CA (r = 2, 42 rules) and G_R (r in {1,2,3,5,7}, 257 rules); only consecutive chords are compared (no crossing). Brute force: all binary words <= 16 resp. <= 15, 0 non-primitive accepted; coverage of the predicates complete <= 16 resp. <= 12.
+- F(n,p) is symmetric (x_i = x_{-i}); with G_CA/G_R the uniform battery covers every order type for p = 2 (a = 1) and p = 3 at all tested n; residue grows with p (18/70 types at p = 5, 7; 28/70 at p = 11).
+- Obstructions for A and C (precise, not proofs of non-CF): O1 two-valued block words (x_i = alpha iff p|i or R|i): all |D| equal, min r = p-1, only count tests remain (non-CF gcd test). Binary u(p,p+1) = 1_{pZ u (p+1)Z}: r = p-1 chords with pairwise distinct |D|; escapes all certificates for p >= 11. O2: a class of size 1 needs one unbounded excess compared twice.
+- Scripts: check_uniform-Fnp-B.py (battery; 'sound 26' 1 min), check_adjacent-chords-B.py (1 min), check_prime-chords-B.py, check_twovalued-B.py.
+
+## C wave 5 (2026-12-28 13:12 UTC) — re-tasked: uniform certificate schemes (positive side, with B)
+- round8/reports/uniform-moves-C.md: uniform scheme = finite set of CF moves, each sound for all n. Only count equations (sum of alpha_f c_f = ±1 over bounded factors) are uniformly sound without chords; a chord move needs every other prime of an arbitrary n refuted.
+- **Theorem U** [written proof, awaiting audit]: family F_dbl (6j b-runs, a-runs L + D[i in 2jZ] + E[i in 1+3jZ], j unbounded) is missed by every finite union of count-equation, NonPow_p ∩ regular, regular and finite moves (pumps to a cube-not-square / square-not-cube). Extends l6 Thm S to unbounded run count, count equations and all n. Script check_fdbl-C.py (1 s, 45 cases, 0 fail).
+- Sandwich question for A/B: is there a CFL L with F_dbl ⊆ L ⊆ Q? A no proves Q non-CF (not reachable by iteration lemmas). F_dbl is robust: any arrangement of 3 runs X, 2 runs Y, rest Z is primitive.
+
+## D wave 15 (2026-12-28 13:14 UTC)
+- `reports/twoprime-D.md` [written proof, awaiting audit; not by D]: **Theorem T: Q ∩ (a(ab+)+)^m is CF for every m = p^a q^b with p < q odd primes.** Key Lemma S (equality pattern only): a primitive tuple with no disjoint non-crossing (p-pair, q-pair) of unequal pairs is a g-periodic background with one defect; the defect is then covered by an N-type pattern or by the length piece. With r6cover-D/r2q-D: every m with ω(m) ≤ 2 except 2^a q^b, (a,b) ≠ (1,1).
+- Finding: the two fixed r2q patterns fail at m = 21 (42 letter tuples, e.g. 1^10 0^11); Lemma S is false for p = 2 (alternating background + antipodal defects). Evidence: Lemma S exhaustive m = 15 (alphabet ≤ 4), m = 21 (binary); model random m up to 75, 0 uncovered. Scripts check_twoprime_*_D.c.
+
+## D wave 16 (2026-12-28 13:18 UTC)
+- `reports/audit-uniform-moves-C.md`: C's Facts (1)-(2) and **Theorem U [audited] correct** for (CE), NonPow_p ∩ R, regular and finite moves (independent check 72 cases, 0 failures). The "(EX)" clause relies on §1, argued only for chords at fixed fractions 1/2, 1/3; recommend stating Theorem U without (EX).
+- `reports/audit-uniform-chords-B.md`: B's Lemma VC, Cor VC and soundness of G_CA, G_R **[audited] correct** (rule-by-rule; B's tests rerun; extra test: 4412 non-primitive words up to length 44, 0 accepted). Script check_audit-uniform-chords-B.py.

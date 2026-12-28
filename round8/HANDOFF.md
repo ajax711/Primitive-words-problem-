@@ -10,9 +10,11 @@ Current state of each track, newest notes first. Only an audited closure of the 
 
 - **A wave 4:** two-lattice family F2 beats flat single anchors but not position-indexed grammars (lengths encode k/p). Conjecture W*: O(1) position-indexed width for every K_n, so the round-7 labels target is probably false (`reports/twolattice-A.md`). Re-scouting next. No result.
 
+- **C wave 5:** `uniform-moves-C.md`: Theorem U (F_dbl defeats count-equation, chord∩regular, regular, exposed moves; awaiting audit) and the sandwich question F_dbl ⊆ L ⊆ Q.
 - **C wave 4:** remarkC-D.md audited correct (`audit-remarkC-D-by-C.md`). Re-scout `scout-C-2.md`: no live language-level non-CF route; everything reduces to uniformity in the block count.
 - **C wave 3:** `reports/marked-slices-C.md`: marked slices with a fixed number of blocks (R30, R210 model) are coverable by nested arcs; C2 dropped. Next: scout-C-2 (tools for growing block count / unmarked L6).
 
+- **B wave 4:** uniform-chords-B.md: two uniform sound CFGs (G_CA, G_R) from Lemma VC; obstruction families O1 (two-valued / u(p,p+1)) and O2.
 - **B waves 2-3:** scout-B-1.md; nested-anchor-B.md: F(n,p) dead (position-indexed model) for all n with omega>=4. Next: uniform (shift-invariant) version, wave 4.
 
 - **A wave 3:** quick kills A8-4, A8-5 (cross-length single-node swaps: one label suffices in all tested families), A8-2 (superposed anchors collapse to one anchor). Evidence points to O(1) position-indexed width for every K_n, i.e. the round-7 labels target may be false; n-independence (model 2 in `reports/uniform-A.md`) is the remaining lever. No result.
