@@ -408,3 +408,6 @@ Append-only. At most 15 lines per wave, newest at the bottom. Format: `## <agent
 ## B wave 12 (2026-12-28 22:22–22:24 UTC)
 - blockcert-B.md §7: rigid vs soft. **Marker fact [computer-verified]:** on B = {1101100010, 0111000010} no cyclic word has a palindromic or swap-mirror factor of length ≥ 8 (hereditary + 2-block check), so Pal, Pal·Pal, Cyc(Pal) and similar are constant there. Ratio-2 mirrors are bounded (l ≤ 6, m ≤ 7) [computational]. Soft group-valued concatenations tend to all-positive as d·m grows (0.98 at d = 32, m = 8) [computational + heuristic].
 - No obstruction CFL found. The remaining gap is stated as the offset-reduction lemma (§5, §7). For general CFG it implies Q not CF via the paper's Section 2 and Lemma 4, so it is as hard as the conjecture.
+
+## B wave 13 (2026-12-28 22:25–22:25 UTC)
+- blockcert-B.md §8 [assessment]: Lemma FO extends to all offsets in [0, d−2v] with a periodic common part (|M|^{2π} colours). A bounded window of 2v **bad offsets**, where the variable parts meet, always remains: pair colours there carry Θ(v log|M|) bits against v bits of variable part. At a bad offset the cut condition is even-linear over the block alphabet, so EL applies one scale up, but the obstruction recurs at every scale. A proof of offset reduction needs a Lemma-9-type prescription argument for non-commutative pair interactions. I see none.

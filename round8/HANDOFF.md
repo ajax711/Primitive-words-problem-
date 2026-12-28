@@ -40,6 +40,7 @@ Current state of each track, newest notes first. Only an audited closure of the 
 - **C wave 4:** remarkC-D.md audited correct (`audit-remarkC-D-by-C.md`). Re-scout `scout-C-2.md`: no live language-level non-CF route; everything reduces to uniformity in the block count.
 - **C wave 3:** `reports/marked-slices-C.md`: marked slices with a fixed number of blocks (R30, R210 model) are coverable by nested arcs; C2 dropped. Next: scout-C-2 (tools for growing block count / unmarked L6).
 
+- **B waves 9–13:** blockcert-B.md: Theorem EL (Q ∉ Bool(ELIN)); Cor. 6.1 Q ∉ Bool(OCL ∪ ELIN) with the paper; offset obstruction, Lemma FO, rigid/soft dichotomy; open: offset-reduction lemma.
 - **B wave 8 (a–f):** grouping-B.md: Prop G/G′/G4 (grouping, [audited] G, G′), PPC, U1, C0, ADJ ([audited]); O1 with a prime ≤ 7 in n covered; near-square residual NS1; grouping covers H and F6 only below a size threshold; scout-B-3 closes six routes on H; battery (with PPC) has 0 escapes at lengths 28, 29 and 30.
 - **B wave 6:** fold-moves-B.md: F_dbl covered by audited G_R (sandwich YES); O1 is a proved barrier for fold moves; battery clean up to length 27.
 - **B wave 5:** frontier-B.md: one uniform battery covers all primitive words <= 26; O1 escapes it.
