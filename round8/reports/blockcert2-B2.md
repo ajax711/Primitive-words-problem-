@@ -186,3 +186,67 @@ primitive φ(z), z ∈ B^m, has an accepting run in which every excursion above 
 even-linear-type mirror computation whose alignment, as in Theorem EL, is controlled by ≤ K fixed blocks.
 For L(P) = Q this is false, by Lemma 4. So the lemma is exactly as strong as the conjecture. Its smallest open case is
 Agent B's Offset lemma, which covers depth-1 long excursions at arbitrary offsets.
+
+## 8. Wave 2 (22:28–22:50 UTC): the offset-reduction lemma (coordinator's new task)
+
+Target: Agent B's offset-reduction lemma (`blockcert-B.md` §5/§7): for every CFG G there are B and a bounded offset set S*
+such that every z ∈ φ⁻¹(L(G)) ∩ B^m has a derivation whose constituent boundaries, apart from boundedly many, lie at
+offsets in S*.
+
+### 8.1 The literal statement is false; the correct form is "modulo uniform constituents" [written proof]
+Let G₀: S → xSy | ε (x, y ∈ {0,1}). L(G₀) = ({0,1}²)^* is regular, and G₀ is unambiguous. The unique derivation of a word
+of length n has constituents [i, n − i) for every i ≤ n/2, so its boundaries hit every residue class mod d about
+n/(2d) times. For any B and any S* ≠ [0, d), every z ∈ B^m with dm even therefore has unboundedly many boundaries
+outside S*, while L(G₀) ∩ φ(B^m) is all of φ(B^m) (empty certificates). So the lemma must exempt constituents whose
+behaviour is uniform on the relevant fillings. With that exemption it is the "pattern/full node" form: every positive z
+has a derivation tree with an antichain of constituents covering all but K blocks, each of which generates every
+filling of its blocks (with the same lengths and boundary blocks). This form is equivalent to bounded certificates
+via derivations, i.e. to Theorem 3 for the list. So the offset formulation adds no reduction by itself. Its value is
+the diagnosis of *where* uniformity fails: the bad offsets.
+
+### 8.2 Lemma Z: a run alphabet turns every group-valued fold into a mirrored-pair count [proof sketch + check]
+Let G be a finite group of exponent dividing e, g : {0,1}² → G, d a multiple of 2e, 0 ≤ a, a + e ≤ d − e, and
+B_run = {X₀ = 0^d, X₁ = 0^a 1^e 0^{d−a−e}}. For x ∈ {0,1}^m write w = φ(x) and F(c, x) = Π_{t<c/2} g(w_t, w_{c−1−t}) (the
+fold product of the prefix of length c, ignoring an odd centre letter). For a pair k < k′ of blocks with x_k = x_{k′} = 1
+let r be the overlap of run k with the mirror image t ↦ c − 1 − t of run k′. Let N_c(x) be the number of such pairs with
+0 < r < e. Since d > 2e, all such pairs have the same k + k′ and the same r. Then
+  **F(c, x) = R_c^{N_c(x)} · F(c, β)**, where β is the content of the boundedly many blocks at the cut, at block 0 and
+  at the fold centre, and R_c depends only on c mod d. Partial overlaps occur only for 2(e − 1) residues of c mod d.
+  At every other cut the value is independent of the interior blocks.
+*Proof sketch.* Pairs (1,0) and (0,1) come in runs of length e, so they contribute g(1,0)^e = g(0,1)^e = 1. Pairs (0,0)
+contribute powers of g(0,0). A run that meets zeros removes e of them, which is invisible because g(0,0)^e = 1. A
+partially overlapping run pair contributes the contiguous segment g(1,0)^{e−r} g(1,1)^r g(0,1)^{e−r} and removes
+2e − r zero pairs. The gaps between consecutive such segments are ≡ r (mod e). So the product is
+W·(h g(0,0)^r)^N·V with h the segment element, which has the stated form.
+*Check* (`check_runalphabet-B2.py`): S₃, e = 6, d = 24, a = 3, random g, all x ∈ {0,1}^m and all cuts ≥ 3d. Runs 10/7/1
+and 6/9/2: 124,160 + 445,440 (word, cut) pairs, **0 conflicts** in "value determined by (c, β, N mod 6)", and the ratio
+F(N+1)F(N)^{−1} is constant in every class (0 violations). (A first version counted only pairs away from the boundary
+blocks and produced conflicts. Pairs with one boundary block must be counted in N; the statement above does this.)
+
+**Consequence (exact reduction).** On B_run, membership in any finite union of concatenations E₁·E₂ of group-valued
+even-linear languages is an existential combination over cuts of conditions "N_c(x) ≡ ν (mod o)" with bounded boundary
+data, where o | e and N_c is the number of mirrored 1–1 pairs of the block bit sequence around a centre fixed by c. So,
+on this alphabet, the whole depth-1 group offset problem *is* the canonical family of mirrored-pair counts, which are
+even-linear over Z_o with pair function xy. Applying Lemma Z to that family again (runs of X₁'s of length a multiple
+of o inside an X₁- or X₀-background) gives the same family at the next scale. This makes B's self-similarity
+(`blockcert-B.md` §8) exact: after one design step nothing but mirrored-pair counts remains, and the design step maps
+the family to itself.
+
+### 8.3 Structured codes make soft languages rigid [written proof + experiment]
+**Prop RC (single-cut rigidity).** Let F_ν = {x ∈ {0,1}^j : N(x) ≡ ν (mod o)}, N(x) = #{k < j − 1 − k : x_k = x_{j−1−k} = 1},
+o ≥ 2. Every certificate (over the alphabet {0,1}) for x ∈ F_ν contains k or j − 1 − k for every k < (j − 1)/2. So it has
+size ≥ ⌊j/2⌋.
+*Proof.* If both are free, fill all other free positions arbitrarily. If the result is in F_ν, set x_{j−1−k} = 1 and
+flip x_k. This changes N by ±1 ≢ 0 (mod o), so the filling leaves F_ν. ∎
+So the run design (Lemma Z), a natural "comma-free / marker" code, converts soft group comparisons into rigid bilinear
+ones, and only the ∃-cut can rescue positivity. **Experiment** (`check_twolevel-B2.py 12 5 8 1 2`): L = E₁·E₂ with random
+S₃ pieces (odd lengths, |T_i| = 1), all fillings of two super-blocks for m = 2..5 (192-bit super-blocks). The two-level
+run design (super-blocks Y₀ = X₁^8, Y₁ = X₁X₀^6X₁) gives constant membership in **34/48** (automaton, m) cases. Two
+random blocks of the same length give **47/48**, almost always all-positive by saturation of the many cuts.
+*Reading.* For the coordinator's suggestion: markers and comma-free codes are the right tool against **rigid**
+comparisons (mirrors; B's marker fact). They are the wrong tool against **soft** group comparisons, where entropy
+in every block at every offset is what produces saturation. Any B for the offset lemma must do both at once:
+kill rigid comparisons while keeping enough entropy at every offset that soft cut conditions saturate. Random
+blocks inside a large class (as in the paper's Lemma 9) are the natural candidate. No proof of saturation is
+available: the cut events for a fixed z are determined by the 2d random bits of B, so a first-moment bound over the
+|B|^m fillings fails once m > 2d.
