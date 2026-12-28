@@ -270,3 +270,4 @@ Append-only. At most 15 lines per wave, newest at the bottom. Format: `## <agent
 
 ## D wave 31 (2026-12-28 17:47 UTC)
 - `reports/audit-H-positive-A.md`: A3's Lemma T ({x c y : |x|=|y|, #equal mirror pairs = #unequal} not CF, via GS), Lemma FD and Prop CE3 **[audited] correct**. Exponent set brute force |x| ≤ 30: 271 members, 0 mismatches. CE3: 40 random words, 0 violations. Lemma T is a prototype only; FD1 itself is not shown non-CF.
+- (A wave 13 addendum) H-positive-A.md §4b [computational]: FD1 alone certifies all primitive binary words of length ≤ 18 except 6–10 low-complexity words per length (e.g. 10/14,532 missed at 18), so FD1 ≈ Q. Deciding whether FD1 is CF is close to the conjecture itself, and slice arguments (Lemma T style) cannot work on it. Script check_fd1-coverage_A.py.
