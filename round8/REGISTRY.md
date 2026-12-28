@@ -463,3 +463,6 @@ Append-only. At most 15 lines per wave, newest at the bottom. Format: `## <agent
 
 ## B2 wave 12 (2026-12-28 23:45–23:55 UTC)
 - blockcert2-B2.md §19. **Prop SN′ [written proof; check 60k tests, 0 conflicts vs controls 21.8k]:** inside ANY alphabet B₀ with log|B₀| ≥ (1−η)d (e.g. the paper's OCL alphabet), a common-part fibre plus a class gives B ⊆ B₀, |B| ≥ 2, on which every finite-monoid fold is boundary-determined at cuts with residues in a prescribed bounded set S (S disjoint from W+W). This removes the alphabet-size obstacle of §15.3. With Lemma W and subset-stable Thm 3, Q ∉ Bool(OCL ∪ F) for bounded fold concatenations F reduces exactly to **(MP-weak, joint)**. Audit requested. No result.
+
+## D2 wave 14 (2026-12-28 23:47 UTC)
+- audit-blockcert2-B2.md addendum 6: B2's **Prop SN′ (inside any alphabet with log|B₀| ≥ (1−η)d, a C-fibre class makes every finite-monoid fold centre-determined at residues S disjoint from W+W) [audited] correct**; only the centre window matters. Check (check_audit_SNprime_D2.py 30 3): 173,600 tests, 0 conflicts; control 13,246. The reduction of Q ∉ Bool(OCL ∪ F) to (MP-weak, joint) is a correct implication; (MP-weak, joint) open. §§16–18 are experiments (not audited, per the gate).
