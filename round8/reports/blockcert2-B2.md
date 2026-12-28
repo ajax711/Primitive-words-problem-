@@ -476,7 +476,7 @@ brute force. Note that §7 itself (as opposed to the Boolean-closure extension) 
 certificate of size ≤ ω(m), not C1 bounded. In the Boolean-closure application (Cor. 9.2 style) C1 is the relevant
 quantity.
 
-## 15. Wave 9 (23:17–23:35 UTC): weak certificates suffice; most offsets neutral for every monoid
+## 15. Wave 9 (23:17–23:24 UTC): weak certificates suffice; most offsets neutral for every monoid
 
 **15.1 Lemma W (the paper's §2 needs only weak certificates) [written proof].** Let L₁, …, L_r ⊆ {0,1}*, B a block
 alphabet, and ans(z) = {i : φ(z) ∈ L_i}. Suppose that for some m with ω(m) ≥ rK:
@@ -525,3 +525,32 @@ aligned cuts every pair of mirrored blocks contributes exactly one mirrored 1–
 the right parity. Whether one design serves every finite family simultaneously (and whether it can sit inside the
 paper's OCL alphabet, which needs log|B| ≥ (1 − η)d while SN gives log|B| ≈ s < d/2) is the open question. Note that
 EL in `blockcert-B.md` is the half-support case of exactly this construction.
+
+## 16. Wave 10 (23:24–23:33 UTC): (MP-weak) for single exact concatenations (experiment)
+
+Test of (W) for one language L = E₁·E₂ (S₃ folds, free cut, both pieces tied to the ends) on support-class designs.
+The designs: d = 48, V in window [0, 8) (two V's of one (α, β) class for both folds), one or two common windows C of
+length 4, zeros elsewhere. A cut is neutral if both pieces' residues avoid (R_V + R_V) ∪ (R_V + R_C). A design passes at m if
+L ∩ φ(B^m) is empty, or everything, or contains a positive with a witness neutral for both pieces (a bounded
+certificate by Cor. SN). Script: `check_mpweak-B2.py` (uses `sens_exact_B2.c` with the NEUTRAL argument), m = 6…9.
+- One common window at 20: 39/40 random languages have a passing design among 10 (309/400 designs pass). With 60 designs
+  the remaining language (g₁ = (0,5,0,2), T₁ = 1; g₂ = (4,2,1,3), T₂ = 5) passes on 1/60.
+- Two common windows at 20 and 32: **40/40** languages pass (318/400 designs). The stuck language passes on 10/60
+  (and 8/60 with windows at 17 and 30).
+Mechanism of the hard case: g₁(1,0) = g₁(0,0) = id, so T₁ is reachable at neutral cuts only through g₁(1,1)-factors from
+C–C overlaps. With n ≡ 0 (mod d), both pieces share the residue (c − 1) mod d, so one C window couples them. A second
+window decouples them.
+Scope: single languages, |B| = 2, m ≤ 9. Joint answer patterns for several languages (needed for (W) on a family) and
+the large-alphabet regime are untested. **This is empirical support for (MP-weak), not a proof.**
+
+## 17. Summary of waves 2–10 (the offset-reduction task)
+- Literal offset lemma false (§8.1, audited). Correct target: certificates / (W).
+- Rigid (aperiodic) folds: boundary-determined at every offset (Lemma A, Theorem AP, audited), hence
+  Q ∉ Bool(OCL ∪ ELIN ∪ CAT_AP) (Cor. 9.2, audited).
+- All finite monoids: boundary-determined at a 1 − 2s/d fraction of offsets on support-class alphabets (Prop SN).
+  Group folds at the other offsets are mirrored-pair counts (Lemma Z′, full proof §12). No alphabet is neutral at every
+  offset when the fold has a bilinear part (Lemma NN). All positives (C1) can need large certificates (Prop RC, audited;
+  §14 data).
+- The paper's method needs only weak certificates (Lemma W). The remaining step is (MP-weak) (§15.3). §16 gives
+  empirical support for single languages. Joint families and compatibility with the paper's large OCL alphabet are
+  open.
