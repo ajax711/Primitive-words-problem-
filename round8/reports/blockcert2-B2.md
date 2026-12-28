@@ -452,3 +452,26 @@ offsets needs certificates ≥ ⌊j/2⌋. Bounded certificates therefore hold ex
 neutral offsets: that is (MP), and it cannot be obtained from the alphabet alone. It must come from ∃-cut saturation,
 as in §10.1. This rules out every "neutral block design" approach to the offset lemma, including comma-free codes and
 long markers: those are the alphabet-alone approach.
+
+## 14. Wave 8 (23:03–23:20 UTC): certificate complexity of exact concatenations (experiment)
+
+Experiment for the remaining instance. L = E₁·E₂ with S₃-valued folds (g₁ = (2,4,2,3), T₁ = {2}; g₂ = (5,3,2,3), T₂ = {4},
+permutation indices in lexicographic order, pairs 00, 01, 10, 11). The cut is free, but both pieces are tied to the word's
+ends. C1(m) = max over positive fillings of the least certificate. Scripts: `check_cert-exact-B2.py` (Python, exact C1,
+small m) and `sens_exact_B2.c` (C: positives, maximal sensitivity of positives (a lower bound on C1), exact C1 for
+m ≤ 14). They agree at m = 10 (410 positives, C1 = 10).
+
+| B | m | positives | max sensitivity | C1 |
+|---|---|---|---|---|
+| {101000, 110011} (d = 6) | 10, 12, 14, 16, 18 | 40%–61% | = m (isolated positives) | 10 at m = 10 |
+| run design 0^24, 0³1⁶0^15 | 8 … 14 | 86%–98% | 4–5 (also 5 at m = 15, 16) | 4, 5, 7, 6, 8, 8, 9 |
+| random d = 16 (three alphabets) | 10 … 14 | 97%–99.9% | ≤ 5 (≤ 5 up to m = 20) | 5, 3–4, 5–6, 3–5, 5–7 |
+
+Reading. (i) Some alphabets are hopeless (isolated positives: C1 = m at even m). (ii) The structured run design (Lemma
+Z′) has bounded sensitivity but C1 grows about linearly in this range. That matches §8.3: markers make the remaining
+group comparisons rigid. (iii) Random alphabets with d = 16 have C1 growing slowly (5 → 7 from m = 10 to 14); the range
+is too small to tell bounded from logarithmic. Bounded sensitivity is only a lower-bound statement. So there is **no
+empirical support for (MP) with |B| = 2** in the tested range, and the paper's regime (|B| ≥ 2^{(1−η)d}) is beyond
+brute force. Note that §7 itself (as opposed to the Boolean-closure extension) needs only *one* primitive witness with a
+certificate of size ≤ ω(m), not C1 bounded. In the Boolean-closure application (Cor. 9.2 style) C1 is the relevant
+quantity.

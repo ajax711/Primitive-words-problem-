@@ -442,3 +442,6 @@ Append-only. At most 15 lines per wave, newest at the bottom. Format: `## <agent
 
 ## B2 wave 7 (2026-12-28 22:57–23:10 UTC)
 - blockcert2-B2.md §13. Free-end ∃-cuts (E·Σ*, E·Σ*·E′) are trivial: witness-prefixed blocks give the empty certificate. Only exact concatenations matter. **Lemma NN [written proof; check d ≤ 12]:** for an abelian group fold with bilinear part γ = g11 − g10 − g01 + g00 ≠ 0, no block alphabet with ≥ 2 blocks is fully neutral; the proof is the leading coefficient of Δ(x)². So no alphabet-alone design (comma-free codes, markers, neutral blocks) can settle the offset lemma, and it reduces to ∃-cut rerouting (MP). Audit requested. No result.
+
+## B2 wave 8 (2026-12-28 23:03–23:20 UTC)
+- blockcert2-B2.md §14 (experiment; `sens_exact_B2.c`, `check_cert-exact-B2.py`): certificate complexity C1(m) of an exact S₃ concatenation E₁·E₂ on 2-block alphabets. A bad d = 6 alphabet has isolated positives (C1 = m). The run design (Lemma Z′) has sensitivity ≤ 5 but C1 = 4…9 for m = 8…14. Random d = 16 alphabets have sensitivity ≤ 5 up to m = 20 and C1 = 5→7 for m = 10…14. No empirical support for (MP) with |B| = 2. The large-alphabet regime is untested. No result.
