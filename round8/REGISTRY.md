@@ -127,3 +127,7 @@ Append-only. At most 15 lines per wave, newest at the bottom. Format: `## <agent
 ## D wave 15 (2026-12-28 13:14 UTC)
 - `reports/twoprime-D.md` [written proof, awaiting audit; not by D]: **Theorem T: Q ∩ (a(ab+)+)^m is CF for every m = p^a q^b with p < q odd primes.** Key Lemma S (equality pattern only): a primitive tuple with no disjoint non-crossing (p-pair, q-pair) of unequal pairs is a g-periodic background with one defect; the defect is then covered by an N-type pattern or by the length piece. With r6cover-D/r2q-D: every m with ω(m) ≤ 2 except 2^a q^b, (a,b) ≠ (1,1).
 - Finding: the two fixed r2q patterns fail at m = 21 (42 letter tuples, e.g. 1^10 0^11); Lemma S is false for p = 2 (alternating background + antipodal defects). Evidence: Lemma S exhaustive m = 15 (alphabet ≤ 4), m = 21 (binary); model random m up to 75, 0 uncovered. Scripts check_twoprime_*_D.c.
+
+## D wave 16 (2026-12-28 13:18 UTC)
+- `reports/audit-uniform-moves-C.md`: C's Facts (1)-(2) and **Theorem U [audited] correct** for (CE), NonPow_p ∩ R, regular and finite moves (independent check 72 cases, 0 failures). The "(EX)" clause relies on §1, argued only for chords at fixed fractions 1/2, 1/3; recommend stating Theorem U without (EX).
+- `reports/audit-uniform-chords-B.md`: B's Lemma VC, Cor VC and soundness of G_CA, G_R **[audited] correct** (rule-by-rule; B's tests rerun; extra test: 4412 non-primitive words up to length 44, 0 accepted). Script check_audit-uniform-chords-B.py.
