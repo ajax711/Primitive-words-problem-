@@ -107,3 +107,59 @@ in a finite set Q₀), the uncovered O1 words are those whose block count n = pR
 α ≠ β. The values α, β no longer matter. The sharpest sound certificate for the core that I have is §5
 (fold + residue counter), which is two-stack. Sandwich question, refined: is there a CFL L with
 {h_{α,β}(u(p,R)) : p, R primes > Q₀} ⊆ L ⊆ Q for some Q₀?
+
+## 7. Idea (a), count moves: a precise negative answer [written proof]
+
+**Prop. C0.** Let a *count certificate* be L_S = {w : (|w|_a, |w|_b) ∈ S} (or, at block level, {gap words with
+(#A-blocks, #B-blocks) ∈ S}, granting that the two block types could be told apart). Then:
+(i) L_S is sound iff S ⊆ {gcd = 1}: if gcd(m, k) = g > 1, then (a^{m/g} b^{k/g})^g is a periodic word in L_S,
+and likewise (A^{m/g} B^{k/g})^g at block level.
+(ii) L_S is CF iff S is semilinear (Parikh; L_S is commutative).
+(iii) A semilinear S ⊆ {gcd = 1} is contained in a finite union of points and lines {v₀ + t v}.
+*Proof.* A linear set v₀ + Σ t_i v_i with two non-parallel periods v₁, v₂ contains a point with gcd > 1: take a prime
+ℓ ∤ det(v₁, v₂); then v₁, v₂ span 𝔽_ℓ², so some t₁, t₂ ≥ 0 give v₀ + t₁v₁ + t₂v₂ ≡ 0 (mod ℓ). If all periods are parallel,
+the linear set lies on one line. ∎
+(iv) **O1 escapes every sound CF count certificate.** Fix (α, β), α ≠ β. For fixed p, R ↦ (#a, #b) =
+(pR, α(p+R−1) + β(p−1)(R−1)) lies on the line ℓ_p with direction (p, α + β(p−1)). The directions for p ≠ p′ are parallel
+iff (p − p′)(α − β) = 0, so the lines ℓ_p are pairwise distinct. Given S, a finite union of lines L_1..L_m and points,
+choose p (among infinitely many admissible p) with ℓ_p ∉ {L_j}. Each L_j meets ℓ_p in at most one point, so only
+finitely many R are covered and infinitely many O1 words with that p escape L_S. Block level:
+R ↦ (p + R − 1, (p−1)(R−1)) on the line of direction (1, p − 1), pairwise non-parallel; same conclusion.
+Numerically, among 1,108 O1 instances (p < R ≤ 31, 4 value pairs) gcd(#a, #b) > 1 in 932 and gcd(#A, #B) > 1 in 872,
+so even the naive "coprime counts" test misses most of them.
+
+*Consequence for idea (a).* Every sound CF count certificate (letter counts, or block-type counts) covers, for all but finitely many p, only
+finitely many R: the counts are quadratic in (p, R), which no finite union of lines can follow. Counts can only help in
+combination with structure, which is what PPC (counts that are q-powers, plus a non-q-power test) and Prop. G′ (residue
+sums) do. Both need a prime q | n.
+
+## 8. Idea (b), adjacency marking and U2 on the derived sequence: obstruction [written proof]
+
+The natural lift of Prop. U2 to gap words is the following. Let E = {i : x_i = x_{i+1}} (cyclic). Then
+"|E| = 2 and x not a square" is **sound** (E is invariant under any period d, so k = n/d divides 2), and on O1 it holds
+with |E| = c_AA = 2: AA-adjacencies are the two CRT solutions of (i ≡ 0 mod p, i ≡ −1 mod R) and the symmetric
+system. So this condition certifies **all** of O1, the core included. It fails to be CF for a precise reason:
+
+**Lemma ADJ.** M = {a b^i a b^j a b^k : i ≠ j, j ≠ k} is not CF, and neither is any language that agrees with
+{x ∈ (ab*)^n : x_i ≠ x_{i+1} for all i} (or |E| = c for a fixed c) on (ab*)^{4+c}.
+*Proof (Ogden).* Let N be Ogden's constant and z = a b^{N+N!} a b^N a b^{N+N!}, with the N middle b's marked.
+Write z = uvwxy with vx containing a marked position and vwx at most N marked positions. If v or x contains an a,
+then uv⁰wx⁰y has fewer than 3 a's, which is not in M. Otherwise v, x ⊆ b-blocks and one of them, of length s with
+1 ≤ s ≤ N, lies in the middle block. If the other one lies in the left block (or is empty or also in the middle block),
+pump with t = N!/s extra copies: the middle block becomes N + N! = k, so j = k. If it lies in the right block, the
+middle block reaches N + N! = i in the same way. Either way the pumped word is not in M. ∎
+For |E| = c on (ab*)^{4+c}: intersect with the regular set where blocks 4..4+c are b (length 1). Then the c
+fixed equalities are the c adjacent equal pairs, and on the rest the condition is "no other equal adjacency".
+Cyclically this adds x₃ ≠ x₄ = 1 and x_{4+c} = 1 ≠ x₁. Taking i, j, k ≥ 2 makes those automatic, and pumping
+by Ogden's argument as above (all lengths stay ≥ 2) gives the same contradiction. ∎
+
+*Consequence.* Lifting U2 needs every adjacency to be classified (equal or not), and verifying a relation on
+**all** adjacent pairs of an unbounded number of blocks is exactly M-type, so not CF. U2 works on the binary word
+u(p,R) only because there c_aa is a bounded-factor count (regular). On the gap word it is a count of equal
+adjacent unbounded blocks. Prop. G escapes Lemma ADJ by comparing disjoint pairs only (each block once), and that
+is why it needs the grouping prime q to divide n. So the four positive mechanisms each fail on the O1 core at an
+identified step:
+- folds: Prop. O1 (crossing chords);
+- counts: Prop. C0 (no semilinear coprime set follows the quadratic counts);
+- U2 lift: Lemma ADJ (all-adjacency classification is not CF);
+- disjoint-pair grouping: needs a fixed prime q | n (Prop. G, G′).

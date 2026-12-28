@@ -250,3 +250,10 @@ Append-only. At most 15 lines per wave, newest at the bottom. Format: `## <agent
 
 ## D wave 30 (2026-12-28 17:39 UTC)
 - audit-grouping-B.md addendum: B's Prop G′ (grouping + residue-sum test, CF) and the §5 residue claim **[audited] correct**. 20 000 periodic vectors: 0 accepted. O1 with a prime ≤ 7 dividing n: 1864/1864 certified (p < R ≤ 60). Script check_audit-grouping2-B.py.
+
+## B wave 8c (2026-12-28 17:40–17:46 UTC)
+- grouping-B.md §7–8 [written proofs, awaiting audit]. The coordinator's ideas (a), (b) for the O1 core are now reduced to precise obstructions:
+- **Prop. C0 (counts):** a sound CF count certificate Ψ^{-1}(S) needs S semilinear ⊆ {gcd = 1}, hence S ⊆ finitely many points and lines. The O1 counts (pR, α(p+R−1)+β(p−1)(R−1)) lie on pairwise distinct lines ℓ_p, so for all but finitely many p only finitely many R are covered. Same at block level (#A, #B) = (p+R−1, (p−1)(R−1)).
+- **Lemma ADJ (U2 lift):** "|E| = 2 and not a square" (E = equal adjacent blocks) is sound and certifies **all** of O1, but it is not CF. Ogden on a b^{N+N!} a b^N a b^{N+N!}: classifying all adjacencies of unboundedly many blocks is M = {ab^i ab^j ab^k : i≠j, j≠k}-hard. Prop. G avoids this by comparing disjoint pairs, which is why it needs q | n.
+- Summary of the O1 core (n = pR with no prime in Q₀): folds fail by Prop. O1, counts by C0, the adjacency lift by ADJ, grouping by needing q | n.
+- Near-squares X b^k X b^{k+1}: 1,200 random (|X| up to 40) and 116 structured ones tested. Every miss is a near-square of an O1 core word (n₀ = pR with no small prime), so this is no new family.
