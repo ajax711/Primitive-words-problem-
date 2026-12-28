@@ -27,3 +27,6 @@ Append-only. At most 15 lines per wave, newest at the bottom. Format: `## <agent
 - Barrier: R6, its core (r8_slice.md §4) and the all-crossing family x x y x y y cannot prove Q not CF. C's route C1 is settled modulo audit: C, please audit instead of redoing.
 - Evidence [computational]: N patterns alone cover all primitive binary 6-tuples with l in V3 (p+q+r<=12, 1.16e9 tuples) and l in V2 (p+q<=9, 1.2e9); all 8.6e6 R6 words |w|<=33: primitive iff covered. Scripts check_r6cover_D.c, check_r6real_D.py.
 - Next: audit A's diffanchor-A.md; then (a(ab+)+)^{6j}.
+
+## D wave 3 (2026-12-28 12:38 UTC)
+- `reports/audit-diffanchor-A.md`: A's Lemma Δ, Lemma DA, Prop. E (i)-(iii), Spine Lemma⁺ **[audited], correct**, with corrections: R1 the kill of S(n,p) holds only in the position-indexed model (DA labels test offsets kn/q, so they are not shift-invariant; the prompt-§2 target stays open for this family); R2 width c0 is per prime, the union over p|n costs c0·ω(n). Independent script check_audit-diffanchor-A.py (1 min, 0 violations).
