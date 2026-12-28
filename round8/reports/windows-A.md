@@ -1,6 +1,6 @@
 # Wave 6: positions can carry indices (a first piece of Conjecture W*) (Agent A, Round 8, route A9-5)
 
-Date: 2026-12-28, 13:00–13:03 UTC. Status: Proposition WI (i) [written proof, awaiting audit; it is size-A Theorem 5 with fixed windows], (ii) [proof sketch]; §3 [assessment].
+Date: 2026-12-28, 12:59–13:00 UTC. Status: Proposition WI (i) [written proof, awaiting audit; it is size-A Theorem 5 with fixed windows], (ii) [proof sketch]; §3 [assessment].
 **No result.**
 
 ## 1. Why the DC grammar of size-A Theorem 1 has 2^{ω(n)} labels, and how to avoid it

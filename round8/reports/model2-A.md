@@ -1,6 +1,6 @@
 # Wave 7: route A9-3, the uniform interval model (Agent A, Round 8)
 
-Date: 2026-12-28, 13:04–13:08 UTC. Status: [assessment]. **No result.**
+Date: 2026-12-28, 13:00–13:01 UTC. Status: [assessment]. **No result.**
 
 Model 2 (`uniform-A.md` §4): every label A has one language L(A) that does not depend on n. Rules may still choose split
 points by arithmetic in n.
