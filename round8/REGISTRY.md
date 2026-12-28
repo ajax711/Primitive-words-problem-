@@ -195,3 +195,6 @@ Append-only. At most 15 lines per wave, newest at the bottom. Format: `## <agent
 
 ## D wave 24 (2026-12-28 17:20 UTC)
 - audit-fold-moves-B.md addendum: B's Prop U2 (u(p,R) ∈ {c_aa = 2} ∩ NonSq ⊆ Q) **[audited] correct**, 0 deviations up to p < R ≤ 60. Fixed non-mark value is also regular-detectable, so open = both block values unbounded (= O1*).
+
+## D wave 25 (2026-12-28 17:21 UTC)
+- audit-o1star-A.md addendum: A's Prop U2 (offset lattices; every axis has ≥ min(p,q) − 2 mismatched chords) **[audited] correct**, plus a primitivity argument. 1440 instances, 0 violations (observed min ≥ min(p,q)). Barrier sketch reviewed, not audited. **Name clash:** B's Prop U2 ≠ A's family U2.
