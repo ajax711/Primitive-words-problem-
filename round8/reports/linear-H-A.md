@@ -1,6 +1,6 @@
 # Wave 14 (agent A3): route A10-2 on H — linear certificates (cyclic closures of linear CFLs) against H
 
-Date: 2026-12-28, 17:50–18:05 UTC. Status: Prop. PS, Prop. PB [written proof]; §1 [standard facts]; §2–3 checks
+Date: 2026-12-28, 17:49–17:56 UTC. Status: Prop. PS, Prop. PB [written proof]; §1 [standard facts]; §2–3 checks
 [computational]; §4 [assessment, proof sketch only]. **No result.** The A10-2 statement for H ("no finite union of
 cyclic closures of linear CFLs, each ⊆ Q, contains H") is neither proved nor refuted. What is proved: pumping alone
 cannot prove it, and the exact case that remains is a statement about finite automata reading the mirror-pair sequence
