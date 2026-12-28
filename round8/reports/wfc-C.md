@@ -17,7 +17,7 @@ Scripts: `round8/scripts/check_wfc-C.py` (stdlib; soundness, families, small cov
    has a count divisible by the exponent. This contains Lemma D of `cl5refute.md` (window 0) and B's Lemma DA*
    as special cases. Each WFC move with bounded window W and bounded exact counts ≤ R is a CF subset of Q.
 4. **A uniform candidate** [computational]: C₀ = CE_strict(3) ∪ WFC(1,6), a finite union of sound CF languages,
-   certifies **every primitive binary word of length ≤ 30** (exhaustive over Lyndon words; no bounded-slice moves
+   certifies **every primitive binary word of length ≤ 32** (exhaustive over Lyndon words; no bounded-slice moves
    used). With the looser count move and bounded slices: length ≤ 33. Soundness: 267,106 non-primitive words of
    length ≤ 34, none accepted. B's battery stopped at 26 (escapes at 27), so this is a strictly stronger battery.
    It goes to B and D as a candidate. It cannot be a grammar for Q: see 5.
@@ -90,13 +90,17 @@ window 0 this fails. Any window ≥ 1 restores it.
 
 `check_wfc-C.c` (C, FKM Lyndon enumeration). C₀ = CE_strict(3) ∪ WFC(1,6) at letter level, no other moves:
 
-| n | 20 | 24 | 26 | 27 | 28 | 29 | 30 |
-|---|---|---|---|---|---|---|---|
-| Lyndon words | 52,377 | 698,870 | 2,580,795 | 4,971,008 | 9,586,395 | 18,512,790 | 35,790,267 |
-| escapes | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| n | 20 | 24 | 26 | 27 | 28 | 29 | 30 | 31 | 32 |
+|---|---|---|---|---|---|---|---|---|---|
+| Lyndon words | 52,377 | 698,870 | 2,580,795 | 4,971,008 | 9,586,395 | 18,512,790 | 35,790,267 | 69,273,666 | 134,215,680 |
+| escapes | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+
+Smaller variants: WFC(1,2) ∪ CE_strict(3) has 0 escapes for n ≤ 26. The minimal variant CE_strict(2) ∪ WFC(1,1) (CE also
+capped at count 1) has 0 escapes for n ≤ 26 and at 28, but 6 at n = 27 (near-squares such as
+aaaaaaaabaaaaaaaabaabaabaab), so counts up to 6 or K = 3 matter there.
 
 With the looser count move (gcd of all ≤ 3-factor counts = 1) and the slices "≤ 4 b's or a's / ≤ 8 runs":
-0 escapes for n = 31, 32, 33 as well (69.3M, 134.2M, 260.3M Lyndon words).
+0 escapes for n = 33 as well (260.3M Lyndon words).
 Soundness: `sound3`-type test: every non-primitive binary word of length ≤ 34 (267,106 with repetitions) rejected
 for (K,W,R) = (3,1,6); length ≤ 30 rejected for (3,2,12). Python check: `check_wfc-C.py sound 9 1 6` (1404 vectors, 0).
 B's 27-escapes (near-squares X b^k X b^{k+1}) are covered by C₀.
