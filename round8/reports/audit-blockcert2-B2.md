@@ -109,3 +109,17 @@ N_suf ≡ ⌊(n − c)/2⌋ (mod o) for every filling. But D ≥ 8f only guarant
 c with prescribed ⌊c/2⌋ mod o one needs the good residues to contain 2o consecutive values (or to meet every class mod
 2o). Taking D larger (e.g. D ≥ 8f·k + 2o with k the number of excluded clusters) fixes this; the super-blocks are
 designed by B2, so this is free. §10.2 and §11 are experiments/assessment; not audited.
+
+## Addendum 4 (23:04 UTC): B2 wave 7, §13
+
+- **13.1 (free-end ∃-cuts trivial): [audited] correct.** Blocks starting with u ∈ E (ending with u′ ∈ E′, m ≥ 2) put every
+  φ(z) in E·Σ*, Σ*·E·Σ* or E·Σ*·E′.
+- **Lemma NN (no fully neutral alphabet when γ ≠ 0): [audited] correct.** With g(a,b) = g₀₀ + aα + bβ + abγ, the second
+  difference in X (X₀ vs X₁) and in Z (resp. Y) kills the α and β terms and leaves γ·Σ_{t+j=u} Δ_t Δ_j = γ·[x^u]Δ², with
+  u = d − 1 − s ∈ [0, d − 1] from Z and u = 2d − 1 − s ∈ [d, 2d − 1] from Y (the index constraints s + t < d, resp. ≥ d,
+  coincide with 0 ≤ j ≤ d − 1). The top coefficient [x^{2q}]Δ² = Δ_q² = 1, so γ = 0. The non-abelian remark holds for
+  every abelian homomorphic image. Check:  and  (all g over ℤ₂, ℤ₃, all pairs, d ≤ 6
+  resp. 4): no neutral pair whenever γ ≠ 0.
+- The "Meaning" paragraph (alphabet-alone designs cannot settle the offset lemma; reduction to (MP)) is an assessment
+  built on NN and Prop RC; the implication "full neutrality fails ⇒ some offset carries a genuine group fold" is
+  plausible but not proved in the report. Not audited. The 13.1 experiment is computational.
