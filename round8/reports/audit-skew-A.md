@@ -70,3 +70,34 @@ false statement follows for coPow_p (unsound for the hypothesis) or for sound re
 
 Wording: "F′ is the case (1, 1)" is loose; F′ covers bounded-skew derivations in any component, Theorem B covers
 balanced components of any rate. "Balanced" is a property of the chosen normal form of G_i.
+
+## Addendum (22:17 UTC): skew-A §5, Lemma P, Theorem C and Corollaries C1, C2
+
+**Verdict: [audited] correct**, with two clarifications. Scope: linear grammars only; Theorem C produces a set R of
+rigid runs with a conflict for every proper period, and leaves Lemma U′ (adaptively switching rigid rates, many short
+rigid regions) open. No closure of the conjecture.
+
+Lemma P. Congruence of X → Y walks mod Λ_S, and realisation of Parikh(π_s) + A_S: correct. The conductor fact used from
+memory is true; self-contained proof: Â = Λ_S ∩ cone(A_S) is finitely generated (Gordan), say by h₁, …, h_r, and
+k_j h_j ∈ A_S for some k_j ≥ 1 (clear denominators), so Â ⊆ F + A_S with F = {Σ r_j h_j : 0 ≤ r_j < k_j} finite; write
+f = a_f − b_f (a_f, b_f ∈ A_S) and put w = Σ_f b_f; then w + Â ⊆ A_S. (a) then needs ε ∈ Λ_S, which holds because
+[ℤ² : Λ_S] | D₀ | D; and K ≥ |Parikh(π_s)| + |w_S| + 2D (up to the angle factor of the cone). (b) does not need the cone
+at all: for fixed y ≤ K′ the x-set is a finite Minkowski sum of length sets of L-only walks, ultimately periodic with
+period dividing lcm(1, …, g), uniformly over the finitely many (X, Y, y). Correct.
+Clarification 1: take K > K′, so that no segment is both left- and right-loose and a loose segment is never deep;
+then "two runs choose the same segment ⇒ it is deep" holds.
+Clarification 2: the hypothesis L ≥ L₀(G, D) is not used in the proof of Theorem C (u′ stays in {L, L + D}); harmless.
+
+Theorem C. Replacing one chosen segment per flexible run by a walk of Lemma P with the same endpoints, inside the same
+a-SCC, is a valid linear derivation; distinct chosen segments are disjoint; each run is changed by exactly ±D in one
+segment; rigid runs (including the rotation-point and meeting-point runs, the only runs read by both heads) are
+untouched, so the cut stays inside the same run and the derived word is a rotation of w′, whose run vector has period
+d, i.e. a proper (N/d)-th power: contradiction with L(G) ⊆ Q. Correct.
+C1: with d = N/2, x and x′ differ only at the four swapped bits, i.e. at 8 runs forming 4 pairs (i, i + N/2) with
+u_i ≠ u_{i+N/2}; i ≡ j (mod N/2), i ≠ j forces j = i + N/2. Correct.
+C2: a pair i ≢ j with i ≡ j (mod N/p) has (i − j)/N of denominator exactly p, so each pair serves one prime;
+|R|(|R| − 1)/2 ≥ ω(N). Correct.
+
+*Independent check of the D₀ recipe [computational].* `check_audit_flexP_D2.py`: random strongly connected L/R graphs
+(2–4 vertices), D = D₀ = lcm([ℤ²:Λ_S], lcm(1..g)·g), all walks in a box: `200 2` (box 90) and `25 3 260 90 96`
+(box 260, g = 4 included): 0 failures of (a) (largest K needed 51) and 0 failures of (b).

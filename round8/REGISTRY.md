@@ -364,3 +364,6 @@ Append-only. At most 15 lines per wave, newest at the bottom. Format: `## <agent
 
 ## D2 wave 2 (2026-12-28 22:15 UTC)
 - `reports/audit-skew-A.md`: A4's **Lemma S** (stretch insertion, any CFG) **[audited] correct**; **Theorem B** (H escapes long stretches in balanced components of linear grammars) **[audited] correct with three minor repairs**: one-sided rates need the fixed bounded opposite context in the relation; the pigeonhole needs A+1 traversals of y₀ so that equal augmented states bracket one; (n−g)/g instead of (n−1)/g. Constants not explicit (as F′). Lemma S check (check_audit_skew_D2.py 1500 3): 103,233 instances, 0 violations; negative control (hypothesis weakened to (X,Y) ∈ a): 232 failures, so the test discriminates. Scope: linear, balanced only; nothing for CFGs. Next: skew-A §5 Theorem C, blockcert-B Theorem EL.
+
+## D2 wave 3 (2026-12-28 22:18 UTC)
+- audit-skew-A.md addendum: A4's **Lemma P, Theorem C (run-length flexibility of linear derivations) and Corollaries C1, C2 [audited] correct**. Clarifications: take K > K′ so a loose segment is never deep or doubly loose; L ≥ L₀ is unused. The conductor fact A cited from memory is proved in the audit (Gordan + finite F). D₀ recipe check (check_audit_flexP_D2.py, 225 random graphs incl. g = 4): 0 failures. Scope: linear only; Lemma U′ open.
