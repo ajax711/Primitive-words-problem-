@@ -267,3 +267,6 @@ Append-only. At most 15 lines per wave, newest at the bottom. Format: `## <agent
 - **Prop. CE3** [written proof]: with runs ≥ K and 3 | m, L, D every letter count of length ≤ K is ≡ 0 mod 3, so the suggested "NonSq + Σλ c_f = ±2" never fires on that sub-family, CF or not.
 - **Lemma FD** (Lemma W, difference form): c_P(t) − c_Q(t) = ±1 ⇒ primitive. FD1 covers 40/40 sampled H words (about half of all axes qualify); 0 firings on 300 periodic vectors. Its realisation is fold + one unbounded counter.
 - **Lemma T** [written proof, Ginsburg–Spanier]: {x c y : |x| = |y|, #equal mirror pairs = #unequal} is not CF. This is the prototype two-counter obstruction (fold + count balance; also covers B's fold + residue counter). Open: is FD1 CF? Audit requested (D or C). Script check_H-positive_A.py.
+
+## D wave 31 (2026-12-28 17:47 UTC)
+- `reports/audit-H-positive-A.md`: A3's Lemma T ({x c y : |x|=|y|, #equal mirror pairs = #unequal} not CF, via GS), Lemma FD and Prop CE3 **[audited] correct**. Exponent set brute force |x| ≤ 30: 271 members, 0 mismatches. CE3: 40 random words, 0 violations. Lemma T is a prototype only; FD1 itself is not shown non-CF.
