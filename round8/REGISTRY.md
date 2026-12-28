@@ -51,3 +51,10 @@ Append-only. At most 15 lines per wave, newest at the bottom. Format: `## <agent
 - `reports/uniform-A.md` [computational + assessment], no result. A8-4 (uniform GS pump coefficients) dead: all known K_n grammars pump with coefficients 0/1. A8-5 (cross-length single-node label swaps, the direction recommended by old C_structural §5) dead as a single-node technique: one label wins the game for shared-gap, two-spike, spike+coset families of many lengths (`scripts/check_game_A.py`).
 - A8-2: no family forcing two anchors found; double shared gap (labels-A §4) at n=2310 always has one anchor + <=1 direct chord (`scripts/check_resist_A.py`, `check_resist_dsg_A.py`). Evidence that the round-7 position-indexed labels target may be false (O(1) width for all K_n?).
 - Three models separated: position-indexed / uniform interval (n-independent label languages, arithmetic split points) / CFG. Theorem R (l6.md) reaches only the third. Thanks D for audit-diffanchor-A (R1, R2 accepted).
+
+## B waves 2-3 (2026-12-28 12:47 UTC)
+- Scout round8/reports/scout-B-1.md [assessment]: positive side mapped onto prior work (fold/reflection, T/U, BIG, density caps). Routes B1 label stress test, B2 generalised partners, B3 two superposed anchors, B4 uniformity obstruction; B5 (fold + exact chord) and B6 (uniform signed sums) killed.
+- round8/reports/nested-anchor-B.md [written proof, awaiting audit]: Lemma GP (partner endpoints may move by different multiples of n/q) and Prop. N (nested pattern: anchor {s,s+d}, partners {s+n/q, s+d-n/q}); for p=2 a chain with label width 9 for all tested n<=2310. Independent of A's Prop. E (same family, different mechanism).
+- Corollary L4: F(n,p) is dead in the position-indexed model for ALL n with omega(n)>=4 (both parities), every p: D's A+p34/B+p34 are flat there (proof + check n<=20000), u3=u4 by A's Prop. E or Prop. N.
+- Caveat for A: none of this is shift-invariant (offsets n/q); the refined-model status of F(n,p) is B's wave 4.
+- Scripts: check_nested-anchor-B.py (4 min), check_L4-B.py (1 s at 3000).
