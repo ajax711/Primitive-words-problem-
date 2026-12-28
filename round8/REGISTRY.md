@@ -274,3 +274,6 @@ Append-only. At most 15 lines per wave, newest at the bottom. Format: `## <agent
 
 ## D wave 32 (2026-12-28 17:49 UTC)
 - `reports/audit-hfamily-C.md`: C's H1, H2, H2′, **Theorem V** (H escapes every finite union of CE, NP, RG, FIN, WFC, BF and dominance moves), Prop RT and Cor RT1 **[audited] correct**. Repaired step: the dominance argument in V was vacuous ("+ at i is − at t−i" holds for every word); it is fixed via Lemma B's half-arc distribution (check: 3600 axes, 0 dominance). Overclaim in RT2: only square-producing arguments are excluded, not every non-CF proof through H.
+
+## D wave 33 (2026-12-28 17:50 UTC)
+- audit-grouping-B.md addendum 2: B's Prop C0 (sound CF count certificates lie on finitely many lines; O1 escapes them for fixed (α,β)) and Lemma ADJ (Ogden; the exact-adjacency-count lift is not CF) **[audited] correct**. Scope: neither bears on O1's sandwich, which exists.

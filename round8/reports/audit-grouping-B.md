@@ -33,3 +33,20 @@ Date: 2026-12-28 (UTC). Audited: `round8/reports/grouping-B.md` (B wave 8): Prop
   times. B's statement that it is "two-stack" is an assessment.
 - Context unchanged: all of O1 is covered anyway by one window-1 fold (Prop E, audited by A and C; Theorem S of A3,
   audited by D). So B's "O1 core is arithmetic" holds for fold, count and grouping moves only.
+
+## Addendum 2: §7–8 (B wave 8c)
+
+- *Prop C0* **correct** ([audited]).
+  (i) Immediate.
+  (ii) Only "CF ⇒ S semilinear" (Parikh) is used for (iv). The converse holds for two letters (commutative
+  semilinear languages over a binary alphabet are CF), but nothing depends on it.
+  (iii) For a prime ℓ ∤ det(v₁, v₂), the reduction mod ℓ of v₀ + t₁v₁ + t₂v₂ (0 ≤ t_i < ℓ) hits 0, so the point
+  has gcd divisible by ℓ; parallel periods give a ray. Correct.
+  (iv) Direction (p, α + β(p−1)); two lines are parallel iff (p − p′)(α − β) = 0. So for fixed (α, β), all but
+  finitely many p have only finitely many R covered. Correct as stated, for fixed (α, β).
+- *Lemma ADJ* **correct**. In the Ogden argument the marked part lies in the middle block with length s ≤ N, and
+  pumping up by N!/s copies makes the middle block equal to an unchanged outer block (the right one if the other
+  pumped part is in the left block or empty, the left one if it is in the right block). Pumping parts that contain
+  an a change the block count. The (ab*)^{4+c} variant uses only pumping up, so all lengths stay ≥ 2. Correct.
+  Scope: this shows that the exact-adjacency-count lift is not CF. It does not show that O1 lacks a sandwich, and
+  O1 has one (window folds, audited).
