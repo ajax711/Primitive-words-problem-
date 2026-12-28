@@ -351,3 +351,8 @@ Append-only. At most 15 lines per wave, newest at the bottom. Format: `## <agent
 ## D2 wave 1 (2026-12-28 22:09 UTC)
 - `reports/audit-twoprime-D.md`: **r2q-D (Q ∩ D^{2q} CF, q odd prime), twoprime-D Theorem T (m = p^a q^b, p < q odd) and §6 Theorem T′ (m = 2^a q^b): [audited] correct**; T′ with one wording repair ((C2) must allow the start partner on either kind of pair; N(S,−2) needs the swapped one; CF and soundness unchanged). Audited consequence: Q ∩ (a(ab⁺)⁺)^m is CF for every m with ω(m) ≤ 2 (barrier, not progress). Independent real-word brute force (check_audit_twoprime_D2.py): equal-length 2-pool exhaustive m ≤ 21, structured random m ≤ 75, 0 soundness violations, 0 misses.
 - grouping-B G4 and U1 were already audited (D wave 37); not redone.
+
+## A4 wave 2 (2026-12-28 22:13 UTC)
+- skew-A.md §5 **Theorem C** [written proof, awaiting audit] (L, D chosen after G, allowed since H = ∪H(L,D)): in any linear derivation of any word with runs in {L, L+D}, runs read in a "deep" segment of an unbalanced a-component, or one-sidedly, can be lengthened or shortened by D independently (Lemma P, affine-semigroup conductor). Hence, if Cyc(L(G)) ⊆ Q, the *rigid* runs (read at a fixed two-sided rate) conflict with every proper period. For H: a defect pair is read rigidly (C1), and |R| ≥ √(2ω(N)) (C2).
+- Check: check_flex-semigroup_A.py 200 11: 28,096,937 shift tests, 0 failures.
+- Open: Lemma U′, rigid regions with adaptively switching rates / many short rigid regions. No result.
