@@ -163,3 +163,54 @@ The gap is double:
   (§4b of wfc-C).
 
 I know of no family that avoids (ii) while staying near many powers.
+
+## 4. Negative-side map after Prop. RT (wave 13)
+
+**4.1 The standard iteration tools are dead for every family, not just H.** RESULTS_INDEX §4 and §5.3 (earlier rounds)
+record two facts:
+- Q satisfies the conclusions of the pumping lemma, Ogden's lemma and Bader–Moura. Ogden holds within fixed run
+  structures, audited.
+- Q satisfies the conclusion of the Ogden–Ross–Winklmann interchange lemma, with a constant fraction.
+
+An argument of the form "every CFL L ⊇ F satisfying lemma X contains a non-primitive word" is refuted by L = Q itself,
+since Q ⊇ F satisfies X and contains no non-primitive word. So "generalised Ogden with markings at both sites in both
+halves", "the interchange lemma for H words of one length" and "Bader–Moura" cannot work as stated, whatever the
+family. Prop. RT gives a second, independent reason in the case of H.
+
+**4.2 Prop. FW (approximate Fine–Wilf) [written proof].** Let n = p₁p₂g with p₁ ≠ p₂ primes. Let y₁ have period
+n/p₁ and y₂ have period n/p₂, with d_H(y₁, y₂) ≤ e. Then some z with period g has d_H(y₁, z) ≤ e·min(p₁, p₂).
+Consequently, if d_H(w, y₁) ≤ e₁ and d_H(w, y₂) ≤ e₂, then w is within e₁ + (e₁ + e₂)·min(p₁, p₂) substitutions of a
+(p₁p₂)-th power.
+*Proof.* Split ℤ_n into the g classes r + gℤ_n, each ≅ ℤ_{p₁p₂} ≅ ℤ_{p₁} × ℤ_{p₂} (CRT). On a class, y₁ depends only on
+the ℤ_{p₂}-coordinate and y₂ only on the ℤ_{p₁}-coordinate. Suppose y₁ takes two values on the class, in columns b₁
+and b₂. Then every one of the p₁ rows disagrees with y₂ in column b₁ or in column b₂, so the class contains ≥ p₁
+disagreements. At most e/p₁ classes contain ≥ p₁ disagreements. On the other classes y₁ is constant. Redefine y₁ to be
+constant on each bad class, at a cost of ≤ p₁p₂ substitutions per class. This gives the bound e·p₂; the symmetric
+argument gives e·p₁. ∎
+Use: suppose a length-preserving forcing operation that changes ≤ e letters must reach both a p₁-th and a p₂-th power
+from the same word, which happens when one word must serve against L ⊆ NonPow_{p₁} and against L′ ⊆ NonPow_{p₂}. Then
+that word is O(e·p)-close to a p₁p₂-th power. So it is a lattice/near-power word with a *bounded* number of copies,
+which is the fixed-slice regime: marked slices are coverable (marked-slices-C), Q ∩ (a(ab⁺)⁺)^m is CF for
+m = p^a q^b (twoprime-D, Theorem T), and the unmarked core is L6. Length-changing operations such as pumping are not
+covered by FW. I have no analogue for cyclic edit distance.
+
+**4.3 Near-6th-powers with count-preserving defects [computational].** F6: w = y₀…y₅ with y_i = z′ for i ∈ S = {0, 1}
+and y_i = z otherwise. Here z′ is z with the two context-preserving swaps, so all short counts are ≡ 0 (mod 6) and
+CE_strict fails. S is invariant under neither +2 nor +3, so w is primitive. Results against WFC(1,6) (4 random z each):
+covered 4/4 at |z| = 40 and 80, 3/4 at |z| = 160, 1/4 at |z| = 240. The Theorem V argument transfers (Lemma B with
+period |z|). For a forcing argument, F6 is the smallest shape consistent with Prop. RT:
+- against NonSq the output must be a pure cube, e.g. S → {0, 2, 4} (three copies changed, six sites);
+- against NonCube it must be a pure square, e.g. S → {0, 1, 3, 4} (two copies, four sites);
+- a 6th power is excluded in both cases.
+Pump deletion and duplication cannot turn z into z′ inside a copy while keeping copy lengths aligned. So even this
+shape needs a non-pumping operation. Script: scratch (f6.py), parameters as stated.
+
+**4.4 Summary for the negative side.**
+- Every tool I can name is excluded: iteration and interchange (4.1), any argument whose outputs come from a bounded
+  prime set on a family with a CF superset inside the matching NonPow intersection (Prop. RT), and Hamming-local
+  operations away from near-power words (4.2).
+- A valid proof needs an operation that is not an iteration property of CFLs, and the grammar has to choose its
+  output prime.
+- I have not found such an operation. **The negative side has no live route from this session.** H stays an
+  obstruction to all known positive move types (Theorem V), so the positive side needs a move outside those types:
+  A3's "count equation folded into the non-square pairing" is the natural candidate.
