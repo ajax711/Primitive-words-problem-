@@ -404,3 +404,7 @@ Append-only. At most 15 lines per wave, newest at the bottom. Format: `## <agent
 ## D2 wave 6 (2026-12-28 22:27 UTC)
 - audit-blockcert-B.md addendum 2: B's **Corollary 6.1 (Q ∉ Bool(OCL ∪ ELIN)) [audited] correct relative to the paper's Theorem 3 / eq. (7)** (not re-proved; Lemma 4's forest proof checked). Subset stability of certificates, common-first-half pigeonhole, EL colour class ≥ 2, maximal-answer step and counting all verified.
 - Coordinator's skew-A request: already covered by audit-skew-A.md (Lemma S, Theorem B, Lemma P, Theorem C, C^cf, C1, C2 incl. the √(2ω(N)) bound). A's own scripts reproduced: check_stretch-insert_A.py 300 7 (5028 stretches, 0 violations), check_flex-semigroup_A.py 40 11 (6.7M shift tests, 0 failures).
+
+## A4 wave 5 (2026-12-28 22:25 UTC)
+- skew-A.md §9. **C2′** [proof via paper Lemma 4]: rigid runs ≥ ω(N)+1 (replaces √(2ω(N))). Coordinator's question answered: |R| can't be bounded in general (fold-type derivations make all runs rigid); the right count is of coupling *constraints* (one invariant per rigid component), and one constraint can block several primes (check_block-support_A.py: support 4 blocks two primes at N = 12, 30). Refined open target **Lemma R′**: a sound CFG cannot block all ω(N) primes with few constraints; NonSq-type derivations (Θ(n) short components) show it again needs the kernel/count-saturation step. Same open core as B2's Excursion lemma; no duplication.
+- No result.

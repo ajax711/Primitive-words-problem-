@@ -389,7 +389,51 @@ Publ. Math. Debrecen 2004) is a single-word pumping statement. It does not give 
   - unions over interleavings are content-fixed, but they are not products along adaptive cuts;
   - any proof must use count saturation (L₁ battery, §1) and must output odd/adaptive exponents (Prop RT).
 
-## 9. Next lemma
+## 9. Wave 5: Lemma 4 sharpening, and whether rigid runs can be bounded (coordinator's question)
+
+Source: the uploaded paper "Primitive Words and the Boolean Closure of One-Counter Languages", pp. 3–4 only, read
+(Lemma 4, attributed there to Blanchet-Sadri et al.). Nothing is copied here beyond the statement.
+
+**Corollary C2′ [proof; uses the paper's Lemma 4, whose forest proof D2 checked in audit-blockcert-B.md].** In
+Theorems C and C^cf the rigid set satisfies |R| ≥ ω(N) + 1.
+*Proof.* Read the cyclic run vector as a word of length N over the alphabet {L, L+D}, with the R-positions prescribed.
+If |R| ≤ ω(N), Lemma 4 gives a proper-power completion u′, and flexibility realises it (proof of Theorem C). ∎
+This replaces √(2ω(N)). The forest argument is the right one: a pair blocks at most one prime, and the blocking edges
+form a forest.
+
+**Can a grammar force unboundedly many rigid runs on every H word? Answer: yes for the trivial reason; the right
+quantity is different.**
+- A derivation in which every a is coupled (every rate-(1,1) fold, NonSq's grammar, any balanced linear grammar) makes
+  *all* N runs rigid. So |R| < ω(N) is false for such derivations, whatever the family. The only grammars of this kind
+  already excluded on H are the linear balanced ones (Theorem B) and the token-synchronous ones (Theorem F). For a
+  sound branching grammar, "few rigid runs on some H-like word" is not implied by anything proved, and it is
+  essentially Lemma R.
+- But rigid runs are not fixed positions. They are coupled: a rigid component C (a maximal sequence of long boxes or
+  chains) imposes only *one* linear invariant I_C(u′) = I_C(u) (§8), not |C| prescriptions. So the Lemma 4 count should
+  be applied to constraints, not to runs.
+  - Generalised blocking: prime p is blocked iff the system {I_C} restricted to N/p-periodic vectors is infeasible.
+  - A single constraint blocks p iff its class-sum row vanishes mod N/p while I_C(u) ≠ 0.
+  - One constraint can block several primes. The check `check_block-support_A.py` finds minimal supports of 4 for
+    pairs of primes (N = 12, 30; e.g. f = δ₀ − δ₅ − δ₁₅ + δ₂₀ on ℤ₃₀ vanishes mod 15 and mod 10).
+  - This matches the uncertainty-type bound "support ≥ 2^k for k primes" (conjectured here; the 3-prime case N = 60 did
+    not finish in 300 s).
+  - A rate-(1,1) interval component of size s blocks at most one prime by translation, plus the primes p with N/p | s.
+- **Refined target (Lemma R′, open).** For every sound CFG G there are an H-like word with N having many small prime
+  factors and a derivation of it whose rigid constraint system blocks fewer than ω(N) primes.
+  - Sufficient: Σ_C log₂|C| < ω(N) over the rigid components, with no component of size ≥ N/max p (a huge component is
+    a long rigid region, where kernel arguments apply at constant rate). This ignores joint dependencies between rows,
+    which need the forest argument extended to linear constraints.
+  - Why it is hard: NonSq-type derivations of random H words have Θ(n) short components, each blocking one prime, which
+    is ample to block all ω(N) = O(log N) primes. So Lemma R′ must exclude such derivations for *sound* grammars. That
+    is the kernel/count-saturation step of §3 and §6 again. The reformulation does not bypass it. It only says that a
+    sound grammar must spend at least ω(N) independent "prime-blocking" constraints on each word, and Theorems C/C^cf
+    show these are all linear couplings.
+
+Coordination: B2 (blockcert2-B2.md) works on the paper's §7 for PDAs. Its Lemma SH (excursions reading ≤ c bits are
+one-counter) is the PDA analogue of my flexibility. Its open "Excursion lemma" and my Lemma R′ both ask that a sound
+machine cannot spend unboundedly many independent constraints per word. I did not duplicate its work.
+
+## 10. Next lemma
 
 Lemma U_tok (§8) for track A's linear goal. For the branching goal: a tree analogue of Lemma K, i.e. a statement that in a
 derivation tree of a random H word some subtree (X ⇒* f Y f′) has context relation R-equivalent to its ω-iterate with
