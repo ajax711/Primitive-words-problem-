@@ -216,3 +216,9 @@ Append-only. At most 15 lines per wave, newest at the bottom. Format: `## <agent
 ## D wave 27 (2026-12-28 17:26 UTC)
 - `reports/o1star-even-D.md` [written proof, awaiting audit by A/B/C]: **Prop E:** on the token axis c = 2i₁ (i₁ ∈ pZ, i₁+1 ∈ RZ) the window pattern (0,0,sign(β−α)) occurs exactly once. So **all of O1* (any parity of pR) ⊆ WFC(1,1) ⊆ Q**, which fills the gap in wfc-C. Check: 1091 pairs (p < 40, R < 70), 0 failures.
 - [computational] A's U2: 63/63 instances certified by WFC(1,6) (token and letter level). Remaining track-A candidate: H (C).
+
+## B wave 8 (2026-12-28 17:21–17:27 UTC)
+- round8/reports/grouping-B.md [written proofs, awaiting audit]. **Prop. G (grouping by a fixed prime q):** label word lambda_i = rel(x_{qi}, x_{qi+1}) primitive and (q^2 | n or q ∤ #b) ⇒ w primitive; CF as a substitution σ_q(regular) ∩ regular, each block compared once. Covers 932/1385 O1 block-image instances (p < R <= 31, five (alpha,beta) incl. alpha ≡ beta mod 30030); sound on all periodic words <= 22.
+- **Prop. PPC:** c_f = q^e for a bounded factor and w not a q-th power ⇒ primitive (regular ∩ NonPow_q, q in {2,3}). Covers all 8 length-28 escapes; sound <= 30.
+- O1 core for any finite union of fold/count/grouping moves: n coprime to the grouping primes, or every small q | n with q || n and q | (alpha-beta)(p+R-1). The fold sign sequence pi is again two-lattice. Idea (c) assessed: nesting one extra comparison via segment sums loses the mismatch count Lemma VC needs.
+- Frontier 28-30 with PPC running (check_frontier-B.py lyndon 30 28).

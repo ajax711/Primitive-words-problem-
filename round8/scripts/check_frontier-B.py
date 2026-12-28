@@ -122,7 +122,25 @@ def cert_VCP(w, RMAX=7, M=4, short=3):
                 if abs(L[i1] - L[j1]) != abs(L[i2] - L[j2]): return True
     return False
 
-BATTERY = U.CF_CERTS + [('CRrun', cert_CRrun), ('ODD', cert_ODD), ('LV2', cert_LV2), ('CRM', cert_CRM), ('VCP', cert_VCP)]
+def is_pow(w, q):
+    n = len(w)
+    return n % q == 0 and w == w[n // q:] + w[:n // q]
+
+def cert_PPC(w, K=6):
+    """prime-power count moves (agent B, wave 8): some factor f, |f| <= K, has cyclic count c_f = q^e with
+    q in {2, 3}, q^e <= 9, and w is not a q-th power. Sound: w = z^k forces k | c_f, so k is a power of q and w is
+    a q-th power. CF: a regular language intersected with NonPow_q (NonSquare, NonCube are CF, devil.md)."""
+    n = len(w); ww = w + w[:K]
+    found = set()
+    for k in range(1, min(K, n) + 1):
+        c = {}
+        for i in range(n): f = ww[i:i + k]; c[f] = c.get(f, 0) + 1
+        found |= set(c.values())
+    if found & {2, 4, 8} and not is_pow(w, 2): return True
+    if found & {3, 9} and not is_pow(w, 3): return True
+    return False
+
+BATTERY = U.CF_CERTS + [('CRrun', cert_CRrun), ('ODD', cert_ODD), ('LV2', cert_LV2), ('CRM', cert_CRM), ('VCP', cert_VCP), ('PPC', cert_PPC)]
 
 def lyndon(n):
     w = [-1]
