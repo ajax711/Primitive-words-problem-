@@ -118,3 +118,14 @@ sketch/assessment and are not audited. No closure: Lemma R is open.
 - The result is a derived rotation of an (N/d)-th power, contradicting L(G) ⊆ Q. C1 and C2 then follow verbatim from
   §5 (they only use the conclusion of the theorem).
 No computation needed (the argument is three substitutions); the §5 D₀ check above covers the linear analogue.
+
+## Addendum 3 (22:37 UTC): skew-A §9, Corollary C2′
+
+**C2′ (|R| ≥ ω(N) + 1 in Theorems C and C^cf): [audited] correct.** The proofs of C and C^cf work for any target u′ ∈
+{L, L+D}^N that is d-periodic for a proper divisor d and agrees with u on R. If |R| ≤ ω(N), the paper's Lemma 4 (forest
+proof checked in audit-blockcert-B.md) applied to the run word over the alphabet {L, L+D} with the R-positions
+prescribed gives such a u′ with d = N/p for an unblocked prime p; flexibility realises it, a contradiction. N ≥ 2 holds.
+**Erratum in the assessment part (not a claimed theorem):** the example "f = δ₀ − δ₅ − δ₁₅ + δ₂₀ vanishes mod 15 and
+mod 10" is wrong: its class sums mod 10 are (2, −2) on the classes of 0 and 5. A correct vector on the support the script
+reports, (0, 5, 15, 20), is f = δ₀ + δ₅ − δ₁₅ − δ₂₀ (check: classes mod 15 {0,15}, {5,20} and mod 10 {0,20}, {5,15} all sum
+to 0). `check_block-support_A.py 30 2 3` reproduces minimal support 4. The "support ≥ 2^k" statement is a conjecture.
