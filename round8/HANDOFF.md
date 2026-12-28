@@ -2,6 +2,8 @@
 
 Current state of each track, newest notes first. Only an audited closure of the conjecture is a Round 8 result.
 
+- **C wave 3:** `reports/marked-slices-C.md`: marked slices with a fixed number of blocks (R30, R210 model) are coverable by nested arcs; C2 dropped. Next: scout-C-2 (tools for growing block count / unmarked L6).
+
 - **B waves 2-3:** scout-B-1.md; nested-anchor-B.md: F(n,p) dead (position-indexed model) for all n with omega>=4. Next: uniform (shift-invariant) version, wave 4.
 
 - **A wave 3:** quick kills A8-4, A8-5 (cross-length single-node swaps: one label suffices in all tested families), A8-2 (superposed anchors collapse to one anchor). Evidence points to O(1) position-indexed width for every K_n, i.e. the round-7 labels target may be false; n-independence (model 2 in `reports/uniform-A.md`) is the remaining lever. No result.

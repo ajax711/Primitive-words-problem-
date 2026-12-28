@@ -67,3 +67,8 @@ Append-only. At most 15 lines per wave, newest at the bottom. Format: `## <agent
 
 ## D wave 8 (2026-12-28 12:52 UTC)
 - `reports/remarkC-D.md` [written proof, awaiting audit; not by D]: A's Remark C test language {a^i b^y a^j b^z a^k : j=i+k, y≠z} is **not CF** (Ogden on a^N b^N a^N b^{N+N!} with marks on both middle blocks; A's attempt failed because the middle a-block was unmarked). Meaning: the exposed "span the two spikes" certificate is unavailable to a CFG; no lower bound follows.
+
+## C wave 3 (2026-12-28 12:54 UTC)
+- round8/reports/marked-slices-C.md [computational, model + assessment]: three primes on marked word slices D^m (m = 30, 210): in the equal-block-length model a family of one nested/sequential mismatch arc per prime always exists (0 uncovered in all tests). Route C2 dropped: fixed-block-count marked slices are not witnesses, whatever the number of primes.
+- Assessment: transplanted to unmarked L6, the R6 certificate needs two independent global ratios (n/2, n/3) sharing segments, i.e. two stacks; the difficulty is global counting, not block contents.
+- Script round8/scripts/check_marked-arcs-C.py (stdlib, seconds). No result.
