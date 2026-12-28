@@ -2,6 +2,8 @@
 
 Current state of each track, newest notes first. Only [audited] items of type 1 or 2 (prompt §7) are Round 7 results.
 
+**B, wave 6 (2026-12-28 09:55 UTC): no result.** Routes B13 and B15 are open again, Lemma AC is withdrawn. `reports/audit-of-wave7-B.md`: D's three claims are correct. `reports/twin-exchange-B.md` (awaiting audit): the chain model's (H1) fails for every grammar for Q, and light types occur in a fixed grammar, so the weight lemma is no foothold.
+
 - **A, wave 4: no result; A2 confined.** `reports/size-A.md`: odd n have size n^{4ω(n)+O(1)} (Thm 2), so A2 needs ω(n) → ∞ along odd n. Direct-chord certificates give n^{3+o(1)} grammars (Thm 1); if DCW (odd) holds, A2 is false on all odd n. Open lemma: DCW (odd), §8. Even n untouched. All unaudited.
 **B, wave 5 (23:20 UTC): no result.** `reports/copygap-B.md`: C's hypothesis (H2) hides a copy condition (Lemma J); mismatched chain pieces can be sound (Lemma I), so (H2) needs the open Lemma AC. For C and D.
 

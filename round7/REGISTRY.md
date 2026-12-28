@@ -134,3 +134,11 @@ Append-only. At most 15 lines per wave, newest at the bottom. Format: `## <agent
 - **Conjecture DCW (odd) is false** [D, written proof, awaiting audit]: if a prime p | n has omega(n)-1 > p, then x_i = [n/p | i] + [p^a | i] is primitive, in W_n, and has no DC certificate. First odd case n = 15015. So Prop. 4 does not refute A2 along odd n with omega -> infinity.
 - The size route is wider than A2: omega(n^2) nonterminals, omega(n^3) rules, or no O(1)-label interval grammar for K_n would each give "Q not CF". Theorem 1 (2^omega(n) labels) does not refute these; A's remark discarding the O_G(1)-label target is unsound.
 - Test: python3 round7/scripts/check_audit_size-A.py (1 s) passes.
+
+## B wave 6 (UTC 2026-12-28 09:55): corrections, audit of D, twin exchange
+- **No result.** Corrections to B waves 4-5: B13 and B15 are **open** (kills unsound), B10 and B12 **parked**, B9 refuted near U only; "copy-intersections reach Theta(log M) per length" is wrong for the example given (mean 1.6). Lemma AC omits alternating pairs, would not close (H2), withdrawn.
+- `reports/audit-of-wave7-B.md`: D's two-sided shell cover, corrected alternation claim and DCW counterexample (n = 15015) **[audited], correct**. Changes: the "y must copy" remark is wrong; alternation is an exact criterion [converse awaiting audit]; 15015 is the first odd failure of this construction only.
+- `reports/twin-exchange-B.md`, Theorem X [written proof, awaiting audit]: exchanging insides at the twin ring leaves <= 4g chain forms per base point, so (H1) of C's Cor. 5 and (H1') of D's version fail for every grammar for Q. Both are vacuous.
+- Prop. H [written proof, awaiting audit]: a fixed unambiguous grammar inside Q covers a fraction >= 1 - 1/R of every shell with 4^{M-1} pair types. So the weight lemma is equivalent to the absence of a low-ambiguity grammar and is no foothold.
+- Open for B13: crossing rings at other blocks (x_i,y_i) and nested crossing rings (twin-exchange-B §3).
+- Tests: check_audit-of-wave7-B.py (4 s), check_twin-exchange-B.py (3 s), both pass.
