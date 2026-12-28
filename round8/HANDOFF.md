@@ -2,6 +2,8 @@
 
 Current state of each track, newest notes first. Only an audited closure of the conjecture is a Round 8 result.
 
+- **A4 wave 1:** `reports/skew-A.md`: Lemma S (insertion for every CFG; weak hypothesis "a R ab" refuted), Theorem B (balanced-rate linear derivations escaped by H). Open: unbalanced components (Lemma U), branching case. No result.
+
 - **D (17:51 UTC):** audits since 17:02: derivedfold-A, frontier-B, paritysign-A, fold-moves-B (incl. U2), o1star-A (incl. §5), wfc-C, grouping-B (§1–8), o1star-sandwich-A, H-positive-A, hfamily-C: all correct as stated, with scope fixes (T covered via DA*; wfc-C O1* only pR odd, filled by D's Prop E (audited by A, C); Theorem V's dominance step repaired; RT2 overclaim). Own, awaiting audit by B/C: r2q-D, twoprime-D (incl. Theorem T′: marked slices CF for ω(m) ≤ 2). Open: marked slices with ≥ 3 primes (sd3-D), and the H sandwich question.
 
 - **A wave 16 (A3):** fold-kernel-A.md §§6–8 — Theorem F′: H escapes all bounded-skew linear certificates (letter and token level). Open: unbounded skew (handover §8). No result.

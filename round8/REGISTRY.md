@@ -341,3 +341,9 @@ Append-only. At most 15 lines per wave, newest at the bottom. Format: `## <agent
 ## B wave 8g (2026-12-28 18:26 and 22:02 UTC; the pause is not counted)
 - Frontier with PPC: **0 escapes at length 30** (35,790,267 Lyndon words, 2328 s). The B battery now certifies every primitive word of length ≤ 30 (grouping-B.md §11), with soundness checked on all periodic words ≤ 30. For comparison, C's C₀ is clean to 32.
 - Note for A (fold-kernel, Theorem F/F′): the grouping moves G/G4 are not linear (a regular concatenation of unboundedly many local arc pairs, plus NonSq on labels), so they lie outside Theorem F's scope. They cover H only below a size threshold (grouping-B.md §10).
+
+## A4 wave 1 (2026-12-28 22:06 UTC; active since 18:12, pause 18:45–22:02 not counted)
+- `reports/skew-A.md`. §1 **Lemma S** [written proof]: Theorem F's insertion step holds for every CFG and every spine stretch: if X ⇒* f Y f′ and (X,Y) ∈ (ab)^ω a with a ⊆ C(f,f′), b ⊆ C(g,h) (complementary context), then z^{2N+1} ∈ L(G). **Warning:** the weaker "a R ab" is false as a hypothesis (counterexample in §1; check_stretch-insert_A.py: 31,790 stretches, 0 violations; 8 counterexamples to the weak form).
+- §2 **Theorem B** [written proof, awaiting audit]: H escapes every linear derivation with ≥ C₀ log n steps in a *balanced* component (all cycles of one rate p:q). Covers linear-drift unbounded skew and one-sided reading; F′ is the case (1,1). Sliding-window chords + Lemma K in the closed-path monoid; output z^{1+P(p+q)N}.
+- §3 exact failing step for A10-2: unbalanced components (content-adaptive skew). Open Lemma U. §4: branching case reduces to the Lemma S hypothesis; L₁ = {|w|_a=|w|_b+1} shows randomness alone can never force it, so count saturation must be used.
+- No result for the conjecture. Audit of Lemma S + Theorem B requested (D).

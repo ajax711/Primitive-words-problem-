@@ -1,0 +1,186 @@
+# skew-A (agent A4, Round 8 track A): stretch insertion for every CFG, rate-rigid linear derivations, and the exact failing step for unbounded skew
+
+Date: 2026-12-28, 18:12–18:45 and 22:02– UTC (the pause between is not counted). Status per section.
+**No result** for the conjecture. Script: `round8/scripts/check_stretch-insert_A.py` (stdlib).
+
+Summary.
+- §1 [written proof + computational]: **Lemma S**, the insertion step of Theorem F, for an arbitrary CFG and an arbitrary
+  spine stretch. A tempting weaker hypothesis ("a R ab") is **false**; the brute-force check found counterexamples.
+- §2 [written proof, awaiting audit]: **Theorem B.** H escapes every linear derivation that spends a long segment in a
+  *balanced* strongly connected component (all cycles have the same left:right rate p:q). This covers unbounded skew of
+  linear-drift type (rates p ≠ q, one-sided reading), and so every linear grammar whose components are all balanced.
+- §3 [exact failing step]: unbalanced components (content-adaptive skew). The kernel step fails there, and I give the
+  reason.
+- §4 [assessment]: the branching case. What Lemma S reduces it to, and battery constraints that any proof must meet.
+
+## 1. Lemma S (stretch insertion, any CFG)
+
+*Notation.* G is any CFG with nonterminal set V, g = |V|. For words f, f′ put C(f, f′) = {(X, Y) : X ⇒* f Y f′}, a
+Boolean g×g matrix (with C(ε, ε) ⊇ identity). Then C(f, f′)·C(u, u′) ⊆ C(fu, u′f′), because derivation pieces compose.
+
+**Lemma S.** Let z = P f M f′ P′ ∈ L(G), with a derivation in which S ⇒* P X P′, X ⇒* f Y f′ and Y ⇒* M. Put n = |z|,
+i = |P| + 1, i′ = |Pf|, j′ = |PfM| + 1, j = |PfMf′|, and
+  g = z[i′+1..n] z[1..i−1],  h = z[j+1..n] z[1..j′−1]
+(so gf and f′h are rotations of z). Let a ⊆ C(f, f′) and b ⊆ C(g, h) be any Boolean matrices with (X, Y) ∈ a. Let N ≥ 1 be
+a multiple of the period of ab and at least its index, so that e = (ab)^N is idempotent. If (X, Y) ∈ e·a, in particular if
+e·a = a, then z^{2N+1} ∈ L(G).
+*Proof.* a(ba)^N = (ab)^N a = e a ∋ (X, Y), and a(ba)^N ⊆ C(f(gf)^N, (f′h)^N f′). Hence
+S ⇒* P · f(gf)^N · Y · (f′h)^N f′ · P′ ⇒* P f (gf)^N M f′ (hf′)^N P′ (the word in the middle of the right side is read
+inner-first: Y ⇒* gY′h, Y′ ⇒* fY″f′, and so on). Since gf = z[i′+1..n] z[1..i′], we get z[1..i′](gf)^N = z^N z[1..i′].
+Since f′h = z[j′..n] z[1..j′−1], we get f′(hf′)^N z[j+1..n] = (f′h)^N z[j′..n] = z[j′..n] z^N. The derived word is
+z^N z[1..i′] M z[j′..n] z^N = z^{2N+1}. ∎
+
+*One-sided variant.* If f′ = ε, take h = ε as well and b ⊆ C(g, ε). The same computation gives z^{N+1}.
+
+*When does e·a = a hold?*
+- (Lemma K, audited) If a lies in the minimal ideal K(M′) of some finite monoid M′ ∋ b, then e·a = a.
+- In general, e·a = a iff a R e in the monoid of Boolean matrices. (⇐: a = e y gives e a = a. ⇒: a = e a ≤_R e, and
+  e = a·(b(ab)^{N−1}) ≤_R a.)
+- **Warning: "a R ab" is not sufficient.** It gives only a = a(bx)^n, which says nothing about (ab)^n. The check found
+  such cases where z^{2N+1} ∉ L(G). One is G with S → 1S | 32 | 33, 1 → 12, 2 → 31 | 22, 3 → 10 | 11 | 13 | 00,
+  S → a | b (nonterminals 0 = S, 1, 2, 3), z = ababbba, f = a, M = b, f′ = ε. There a = {(3,0)}, ab = {(3,1)} R a, but
+  (ab)² = 0, and z³ ∉ L(G). So any extension of Theorem F must really place a in a kernel (or prove a R (ab)^ω), not
+  just show that a single block b does not drop a.
+
+*Check.* `python3 round8/scripts/check_stretch-insert_A.py 2000 7`: random CNF grammars (2–4 nonterminals), random
+z ∈ L(G) of length 3–7, all stretches. Result: 31,790 stretches with a R (ab)^ω, z^{2N+1} verified in L(G) by CYK in
+all of them (0 violations). There were 8 stretches with a R ab but not a R (ab)^ω where z^{2N+1} is rejected (the warning
+above). Runtime 46 s.
+
+*Battery.* Lemma S only builds derivations, so it is valid for every CFG. Its output is the odd power z^{2N+1}, and the
+one-sided variant gives z^{N+1}. Against NonSq: odd powers of non-squares are non-squares (no contradiction). Against
+NonPow_p: if p divides the period of ab, then 2N+1 ≡ 1 (mod p). Otherwise N can be chosen in its residue class so that
+p ∤ 2N+1. Either way the output is not a p-th power (no contradiction). Against L₁ = {w : |w|_a = |w|_b + 1} (CF,
+⊆ Q, containing many random words): every stretch of every derivation has (X, Y) ∉ e·a, since otherwise
+|z^{2N+1}|_a − |z^{2N+1}|_b = 2N+1 ≠ 1. So **randomness alone can never force the hypothesis of Lemma S for branching
+grammars**. A proof for CFGs must use H's count saturation (Lemma H2: all short counts ≡ 0 mod Q) or something finer
+(§4).
+
+## 2. Theorem B: balanced components (rate-rigid unbounded skew)
+
+*Normal form.* G is linear with rules X → xY (an L-step), X → Yx (an R-step), and X → x | ε. Every linear grammar has
+such a form with the same language. A derivation of z is a step sequence X₀ = S, X₁, …, X_T (T ≥ n − 1) followed by a
+terminal rule. The **step graph** Γ has vertex set V and an edge X → Y labelled L or R for each step rule. Let C be a
+strongly connected component of Γ. C is **balanced with rate (p, q)** (gcd(p, q) = 1, (p, q) ≠ (0, 0)) if every cycle in
+C has (#L, #R) ∈ ℕ·(p, q). Then for every path π inside C, |q·#L(π) − p·#R(π)| ≤ Λ := (g − 1)·max(p, q), because a path
+is a simple path plus a multiset of cycles.
+
+The rates p ≠ q are unbounded skew: the left head runs ahead linearly. The case (1, 0) is one-sided regular reading.
+The case (1, 1) is F′'s bounded-skew case.
+
+**Theorem B.** Let G₁, …, G_s be linear grammars with Cyc(L(G_i)) ⊆ Q. Fix L, D. There is C₀ = C₀(G₁, …, G_s, L, D)
+such that, as m → ∞, a fraction → 1 of H words w have the following property. No derivation in any G_i of any rotation
+of w contains C₀·log n consecutive steps inside one balanced component.
+In particular: if every component of G_i in which a derivation can spend ≥ (n − 1)/g steps is balanced (for example,
+if all components are balanced), then a fraction → 1 of H lies outside Cyc(L(G_i)). (The nonterminal sequence of a
+derivation meets the components in DAG order, so some component holds ≥ (n − 1)/g consecutive steps.)
+
+*Proof.*
+1. **Sliding-window chords.** Fix a balanced C with rate (p, q). Fix a block size P with P·min_{>0}(p, q) > Λ. The
+   grid of a stretch that starts at head positions (ℓ₀, r₀) is the sequence of points (ℓ₀ + kPp, r₀ − kPq). Left block k
+   is u_k = z[ℓ₀ + (k−1)Pp + 1 .. ℓ₀ + kPp] (cyclically). Right block k is v_k, the Pq letters read by the right head
+   between grid points k−1 and k.
+   At the step where the derivation has done k·P(p+q) steps of the stretch, its head positions differ from grid point k
+   by offsets (e_L, e_R) with |e_L|, |e_R| ≤ Λ < block length. This is the deviation bound applied to the path from the
+   stretch start.
+   The chord letter at k is c_k = (u_{k−1}u_k u_{k+1}, v_{k−1}v_k v_{k+1}). Its relation R_{c_k} on V × [−Λ, Λ]²
+   relates (X, e) to (Y, e′) iff the grammar has a path from X to Y inside C that reads exactly the left letters between
+   offset e at grid point k−1 and offset e′ at grid point k, and the corresponding right letters. These letters lie
+   inside the window c_k.
+   Two properties:
+   - (i) The stretch's pair ((X_start, 0), (X_end, e_end)) lies in ∏ R_{c_k}.
+   - (ii) Any chain in ∏ R_{c_k} glues to an actual derivation piece. Consecutive pieces read adjacent letters.
+   R_{c_k} depends only on the content c_k.
+2. **Content chain and kernel.** The H word is h(v) with block length B. The content process along the grid (k ↦ the
+   h-block indices and offsets of the six blocks in the window, plus the bits v of the h-blocks they meet) is a finite
+   Markov chain Δ_k driven by the bits v.
+   Fix a stretch window where the left positions and the right positions are pairwise distinct mod m and avoid the O(k)
+   forced positions (the second copies of p, s and the swapped pairs). In such a window the bits are i.i.d. uniform, as
+   in Theorem F/F′. In a stretch of ≥ C₀ log n steps, the residue gap between the left and right position sets moves
+   by P(p+q) per grid step, so a constant fraction of the stretch lies in such windows. (If p or q is 0 there is only
+   one head, and the condition is just length < m.)
+   For each closed class of Δ and base state Δ*, let M_{Δ*} be the monoid of products ∏R_{c_k} over closed labelled
+   paths of Δ at Δ*. Fix y₀ = y₀(C, Δ*), a closed path with relation in K(M_{Δ*}). As in F′ (audited), with
+   probability ≥ 1 − n^{O(1)}·exp(−c·C₀ log n) = 1 − o(1), the following holds for all O(n²) start pairs (ℓ₀, r₀), all
+   balanced components of all G_i, and all stretches of length ≥ C₀ log n: the chain enters a closed class, visits Δ*,
+   follows y₀, and returns to Δ*. (Choose C₀ large enough for the exponent to beat n^{O(1)}.)
+3. **Pick the stretch.** Inside the long balanced segment, choose two grid points k₀ < k₁ with:
+   - the same content state Δ*;
+   - the same augmented state (X*, e*);
+   - y₀ between them, with closed paths at Δ* on both sides.
+   Finitely many states and the pigeonhole principle give these points, after enlarging C₀. Put
+   a′ = ∏_{k₀<k≤k₁} R_{c_k} ∈ K(M_{Δ*}) (an ideal). By (i), ((X*, e*), (X*, e*)) ∈ a′. The stretch reads
+   f = Pp·K₀ letters on the left and f′ = Pq·K₀ letters on the right, with K₀ = k₁ − k₀.
+4. **The connecting block.** Let K = n − K₀, g′ = the next PpK letters on the left after the stretch (periodically in z),
+   and h′ = the PqK letters on the right before it. So |g′f| = Ppn and |f′h′| = Pqn are multiples of n.
+   Let b′ be the product of R_c over the sliding windows of the block content (g′, h′). The windows at the junctions
+   (end of a′ / start of b′, and end of b′ / start of the next a′) have exactly the content of the corresponding windows
+   of z, because z^k is n-periodic and the positions are congruent mod n. For the same reason the content chain returns
+   to Δ* after b′, so b′ ∈ M_{Δ*}.
+5. **Conclude.** Lemma K in M_{Δ*} gives a′(b′a′)^N = a′ for N a multiple of the period of a′b′ and at least its
+   index. By (ii) and the computation of Lemma S (with N copies of g′f inserted on the left and N copies of f′h′ on the
+   right), the rotation z^{1 + P(p+q)N} of w^{1+P(p+q)N} is derived by G_i. This is a proper power, which contradicts
+   Cyc(L(G_i)) ⊆ Q. For a one-sided rate (q = 0), h′ = ε and the exponent is 1 + PpN. ∎
+
+*Battery.*
+- The output is the power that the grammar itself derives, so no false statement follows.
+- NonSq: its linear form (cyclic r b s a with |r| = |s|) has rate (1, 1). The output exponent 1 + 2PN is odd, so the
+  power is a non-square: consistent.
+- Sound regular sets (rate (1, 0)): the words they accept have relation outside the kernel (not random), so step 2
+  fails for them: consistent with Theorem V (RG).
+- L₁-type counters are not linear: no conflict.
+
+Relation to F′: F′ is the case (1, 1) (bounded skew). Theorem B adds every constant drift rate, and one-sided reading.
+
+## 3. Unbalanced components: the exact failing step
+
+Let C be unbalanced: it has cycles of two different rates, so the grammar can change the skew at will, depending on the
+content. Token-synchronous reading (left until b, then right until b) is of this kind; Theorem F covers it only because
+there the interleaving is a fixed function of the content.
+
+**Failing step.** Step 1 needs a decomposition of the stretch into chords whose relations depend only on content that is
+fixed in advance (independent of the derivation), so that randomness puts their product in a kernel. In an unbalanced
+component the grid point reached after a given number of steps is chosen by the derivation. Natural choices:
+- Taking M = all relations T(ω) of interleaved words: the derivation's own word ω avoids the kernel whenever M has a zero
+  (typical). It avoids kernel words by switching sides in time, like an oriented path through a random 2-D environment,
+  where cell (α, β) depends on (left content at α, right content at β).
+- Taking M = closed-path relations of C at a base point (these all contain (X*, X*), so there is no zero): b ∈ M needs a
+  closed path in C that reads the specific content (g′, h′). That content includes the material z_R read *forwards*,
+  which the given derivation only ever read backwards. Its existence is exactly what has to be proved.
+- The weak hypothesis a R ab is not enough (§1, counterexample).
+
+So A10-2 on H reduces to the following.
+
+**Lemma U (open).** Let C be an unbalanced component of a linear G with Cyc(L(G)) ⊆ Q. Then for almost every H word,
+no derivation of a rotation spends ≥ (n−1)/g steps in C.
+
+Equivalently: in a long C-segment some stretch has a R (ab)^ω for a b realisable by the complementary content.
+
+I found no counterexample candidate either. A sound grammar would have to read random content adaptively and still
+reject every power, and powers look locally random to any non-isometric pairing.
+
+## 4. The branching case [assessment]
+
+- Lemma S holds for every CFG and every spine stretch, so the only missing piece is the hypothesis (X, Y) ∈ (ab)^ω a for
+  one stretch of one derivation of one H word.
+- What replaces the chord monoid: along a spine, the one-rule contexts c_i = {(Z, Z′) : Z → A⃗ Z′ B⃗ with the A's, B's
+  deriving the side yields} take finitely many values. So the spine is a word over a finite alphabet of relations.
+  - But the side yields are cut by the parse, not by fixed positions. So the "content fixed in advance" of step 1 fails
+    for the same reason as in §3, only worse: one side subtree can swallow Θ(n) letters.
+  - And L₁ (§1) shows that no argument can force the hypothesis from randomness: L₁'s grammars read random words, and
+    the hypothesis fails at every stretch. Any proof must use that all short counts of H are ≡ 0 (mod Q).
+    Count saturation can only enter through the power: every linear count of w^k is k times that of w, so a grammar
+    that tracks counts must accept w^k when the counts allow it, and soundness forbids that.
+- A possible handle (not carried out): choose the spine through the fold centre so that both side sequences of side
+  yields cover Θ(n) letters. Group side subtrees by (nonterminal, relation of the context, Parikh-type count of the yield
+  mod a fixed M). Then show that a spine segment whose side yields are all short (≤ C log n) behaves like a linear
+  derivation, so that §2 applies to it. The hard part is spines along which almost all material is in a few huge side
+  subtrees (balanced binary parses). There the spine is short (O(log n) chords) and no kernel argument along a single
+  spine can work. One would need induction over the tree (a "kernel" for the tree automaton of contexts), which I could
+  not formulate.
+
+## 5. Next lemma
+
+Lemma U (§3) for track A's linear goal. For the branching goal: a tree analogue of Lemma K, i.e. a statement that in a
+derivation tree of a random H word some subtree (X ⇒* f Y f′) has context relation R-equivalent to its ω-iterate with
+the complementary context. By the L₁ battery item, any such statement must use count saturation.
