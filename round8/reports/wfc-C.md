@@ -21,7 +21,7 @@ Scripts: `round8/scripts/check_wfc-C.py` (stdlib; soundness, families, small cov
    used). With the looser count move and bounded slices: length ≤ 33. Soundness: 267,106 non-primitive words of
    length ≤ 34, none accepted. B's battery stopped at 26 (escapes at 27), so this is a strictly stronger battery.
    It goes to B and D as a candidate. It cannot be a grammar for Q: see 5.
-5. **A's O1\*** (Theorem U*, audited) is covered by WFC(1,2) at token level (§4b, written proof). It is not an obstruction.
+5. **A's O1\*** (Theorem U*, audited) is covered by WFC(1,2) at token level when pR is odd (§4b; Prop. O1*-W [audited] by D, audit-wfc-C.md). For pR even, D's Prop E (o1star-even-D.md, [audited] by C in audit-o1star-even-D-by-C.md) gives WFC(1,1) on axis 2i₁. So all of O1* has a CF sandwich and is not an obstruction.
 6. **The family H** (near-squares with even local counts and random content) escapes C₀ and every WFC(W,R) with
    fixed W, R once the length is large. Observed: block-coded H with 1600 and 2400 runs escapes run-level WFC(1,6),
    and at letter level (n ≈ 11,200) the smallest nonzero pattern count over all axes is 284 (W=1), 36 (W=2),
@@ -120,7 +120,7 @@ patterns together occur exactly twice, which leaves counts {2} or {1, 1}. ∎
 Check: `check_wfc-C.py fam`, 245 pairs (3 ≤ p < 30, p < R < 60, pR odd), 0 failures. The language "a token fold
 with some window-1 pattern occurring exactly once, or exactly twice with an odd number of tokens" is a single linear-CFG
 fold with finite control (mirror token comparison as in Lemma DF / B's G_R, plus the last two signs and two saturating
-counters), closed under rotation. So **O1\* has a CF sandwich and is not an obstruction.**
+counters), closed under rotation. So **O1\* with pR odd has a CF sandwich**; for pR even see D's Prop E (o1star-even-D.md), which covers every parity with WFC(1,1).
 
 **A's U2 (o1star-A.md §5, Prop. U2 audited)** [computational]. Token level (tokens a^g b, g the gaps of A ∪ B), WFC(1,2)
 certifies every instance tested: 720 of 720 (p ≠ q ∈ {5,7,11,13}, N = 3…7, every admissible r) and 107 of 107 random

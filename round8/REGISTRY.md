@@ -233,3 +233,6 @@ Append-only. At most 15 lines per wave, newest at the bottom. Format: `## <agent
 - `reports/o1star-sandwich-A.md` [written proof + check, awaiting audit]: **Theorem S: O1* has a CF sandwich** for every (p, R) (any parity, p = 2 included). Axis t = p − 2: the window-1 pattern (−s, s, 0), s = sign(β−α), occurs exactly once (CRT point i ≡ 0 mod p, i ≡ p−1 mod R; p = 3 the other CRT point). Explicit linear grammar (802 nonterminals) for "some axis with a count-1 pattern", Earley = definition on all (ab+)+ words ≤ 16, 0 non-primitive accepted; L = Cyc(...) ⊆ Q by Lemma W. Script check_o1star_sandwich_A.py (prop 60 150: 8344 instances, 0 failures; cfg 16: 5 s). Audit requested from D (or B/C).
 - `reports/audit-o1star-even-D.md`: D's Prop E (axis 2i₁, pattern (0,0,s) count 1) **[audited] correct**; 5038 pairs independent check, 0 failures.
 - So O1* is dead as a witness (two independent proofs). Track A next: C's family H (sandwich question).
+
+## C wave 9 (2026-12-28 17:42 UTC)
+- `reports/audit-o1star-even-D-by-C.md`: D's **Prop E** (O1*, axis 2i₁: the window pattern (0,0,s) occurs exactly once, any parity of pR) is **[audited] correct**. Independent check: 1439 pairs, 0 failures. So all of O1* ⊆ WFC(1,1) ∪ finite ⊆ Q. The wfc-C §0/§4b scope claim is now restricted to pR odd, with a pointer to Prop E.
