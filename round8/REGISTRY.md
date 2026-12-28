@@ -191,3 +191,4 @@ Append-only. At most 15 lines per wave, newest at the bottom. Format: `## <agent
 
 ## D wave 23 (2026-12-28 17:17 UTC)
 - `reports/audit-o1star-A.md`: A's Prop O* and Theorem U* (O1* beats every finite union of CE, NonPow_q ∩ R, regular, finite and bounded token-fold moves) **[audited] correct**. Notes: R ≡ 1 mod p is unnecessary (β − α = pℓ suffices); split runs are fine since α ≥ 2s. Letter-level Lemma D folds are not formally in BF, but the minimum letter mismatch grows with p (C check, 15 cases). O1* sandwich question open.
+- (B wave 7, addendum 17:20 UTC) Frontier of the extended battery at length 28: 8 escapes among 9,586,395 Lyndon words, e.g. aaaabaaaabaabbbaaaabaabaabbb, aababbbaabbbbaababbbaabbbbbb: near-squares with one local defect (length 28 = 4·7: needs "not a square" and "not a 7th power"). Route B2-3 (near-squares) is the next small family. Note A wave 10 (O1*, Theorem U*) and B's Prop. O1 agree: fold moves cannot cover O1*.
