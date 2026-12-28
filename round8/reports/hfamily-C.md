@@ -214,3 +214,30 @@ shape needs a non-pumping operation. Script: scratch (f6.py), parameters as stat
 - I have not found such an operation. **The negative side has no live route from this session.** H stays an
   obstruction to all known positive move types (Theorem V), so the positive side needs a move outside those types:
   A3's "count equation folded into the non-square pairing" is the natural candidate.
+
+**4.5 The only standard negative route left is the bounded slice F₃₀, and its two-valued part is covered
+[computational, exhaustive].**
+- F_m = Q ∩ (a⁺b)^m is a bounded language. By Ginsburg–Spanier it is CF iff its exponent set
+  E_m = {r ∈ ℕ_{≥1}^m : r not invariant under the shifts m/p} is a finite union of stratified linear sets.
+  A non-CF F_m proves Q non-CF (RESULTS_INDEX: m = 30 is the first open case).
+- This is a characterisation, not an iteration lemma, so neither 4.1 nor Prop. RT applies to it.
+
+Test of the two-valued points of E₃₀. Two families of stratified linear sets ⊆ E₃₀ are used:
+- (a) **Triples.** Three pairwise disjoint, non-crossing chords {i, j}, one inside a class of each prime 2, 3, 5,
+  each carrying a fixed strict inequality. Periods e_i + e_j and e_j: supports are the chords, so the set is
+  stratified, and the in-class strict chord excludes V_p.
+- (b) **Block-rainbow sign matchings.** The positions are cut into blocks of length 2, 6, 10 or 30 (any rotation),
+  and each block is matched as a rainbow (nested chords). Each chord carries either "equal" (period e_i + e_j) or a
+  strict inequality. Such a set avoids V_p iff the equal/strict system on the class quotient mod 30/p is infeasible:
+  a strict self-loop, or a directed cycle after contracting the equalities. (For a perfect matching, a feasible
+  class assignment gives a point of V_p inside the set.)
+
+Every binary primitive necklace of length 30 (35,790,267 of them) has a certificate of type (a) or (b):
+- 1320 have no (a)-triple (sparse and lattice-like vectors such as ones at {9, 14, 19, 24, 28, 29});
+- all 1320 are covered by (b).
+
+Both families depend only on the order pattern and use bounded constants. So every point of E₃₀ with at most two
+distinct values lies in a fixed finite union of stratified linear sets inside E₃₀. Random checks: 10⁶ random
+3-valued and 4-valued vectors, and 2·10⁶ structured vectors from V₂ + V₃ + V₅ with distinct scales, are all covered
+(almost all by (a)). Consequence: a Ginsburg–Spanier non-CF proof for F₃₀ has to use points with ≥ 3 distinct run
+values that are not near-generic. Script: `round8/scripts/check_f30-binary-C.c` (15 s).

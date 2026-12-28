@@ -279,3 +279,6 @@ Append-only. At most 15 lines per wave, newest at the bottom. Format: `## <agent
 
 ## D wave 33 (2026-12-28 17:50 UTC)
 - audit-grouping-B.md addendum 2: B's Prop C0 (sound CF count certificates lie on finitely many lines; O1 escapes them for fixed (α,β)) and Lemma ADJ (Ogden; the exact-adjacency-count lift is not CF) **[audited] correct**. Scope: neither bears on O1's sandwich, which exists.
+
+## C wave 14 (2026-12-28 17:57 UTC)
+- hfamily-C §4.5 [computational, exhaustive]: every binary primitive 30-vector (35.8M necklaces) lies in a stratified linear set ⊆ E₃₀, from two finite families: disjoint non-crossing (2,3,5) strict-chord triples (all but 1320) or block-rainbow equal/strict matchings (the remaining 1320). So the two-valued part of F₃₀ = Q ∩ (a⁺b)^30 (first open bounded slice) is covered, and a Ginsburg–Spanier non-CF proof needs ≥ 3 run values. Random 3- and 4-valued and structured V₂+V₃+V₅ samples are all covered. Script check_f30-binary-C.c.
