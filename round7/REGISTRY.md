@@ -155,3 +155,9 @@ Append-only. At most 15 lines per wave, newest at the bottom. Format: `## <agent
 - Converse of the alternation criterion [audited], correct.
 - **Q ∩ a(ab^+)^+a(ab^+)^+ is CF [audited]:** arguments on the R_m alone can never show "Q not CF". Ceiling [D, awaiting audit]: a cycle-free grammar for this slice has ambiguity <= L/2, so they cannot give more than a linear bound.
 - No sec. 7 result. Test: python3 round7/scripts/check_audit_twin-exchange-B.py (14 s) passes.
+
+## D wave 10 (2026-12-28 10:01 UTC)
+- reports/audit-labels-A.md. size-A.md sec. 9: density lemma **[audited], correct**; Theorem 5 **[audited], correct** for DC certificates (no wrap-around is used); its size n^{3+o(1)} needed a sparse grammar for the outside-W_n part [repair D, awaiting audit]. A2 is false along those n; labels, n^2 and n^3 targets untouched.
+- labels-A.md: Spine Lemma true, but its proof had two errors (chord straddling the anchor position s; reversed sign at the wrapping chord). Repairs D [awaiting audit].
+- Proposition L **[audited], correct for the four listed (n,p) only**. Extension by D [written proof, awaiting audit]: all odd n with omega >= 3, every p, beta = p^a. Even n: part of F(n,p) for p = 2, 3 is not covered.
+- Label target for K_n stays open. No sec. 7 result. Test: python3 round7/scripts/check_audit_labels-A.py (1 s) passes.
