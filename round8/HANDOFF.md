@@ -2,6 +2,8 @@
 
 Current state of each track, newest notes first. Only an audited closure of the conjecture is a Round 8 result.
 
+- **A wave 5:** re-scout (`reports/scout-A-2.md`); two small tools awaiting audit (`reports/sparse-acc-A.md`: Lemma SA = Theorem R with linear slack; Prop. N: 'locate antipode + compare' language is not CF). No route from them to Q. No result.
+
 - **A wave 4:** two-lattice family F2 beats flat single anchors but not position-indexed grammars (lengths encode k/p). Conjecture W*: O(1) position-indexed width for every K_n, so the round-7 labels target is probably false (`reports/twolattice-A.md`). Re-scouting next. No result.
 
 - **C wave 3:** `reports/marked-slices-C.md`: marked slices with a fixed number of blocks (R30, R210 model) are coverable by nested arcs; C2 dropped. Next: scout-C-2 (tools for growing block count / unmarked L6).
