@@ -64,3 +64,6 @@ Append-only. At most 15 lines per wave, newest at the bottom. Format: `## <agent
 
 ## D wave 7 (2026-12-28 12:49 UTC)
 - `reports/audit-nested-anchor-B.md`: B's Lemma GP, Prop. N (i)-(iv), Corollary L4 **[audited], correct** (position-indexed model, per prime p). Independent script check_audit-nested-anchor-B.py (3 s): soundness exhaustive n=6,10,12; coverage predicate on F(n,p) 12,996 cases; distinct endpoints n<=5000. A's uniform-A.md is [computational/assessment] only; nothing to audit as proof.
+
+## D wave 8 (2026-12-28 12:52 UTC)
+- `reports/remarkC-D.md` [written proof, awaiting audit; not by D]: A's Remark C test language {a^i b^y a^j b^z a^k : j=i+k, y≠z} is **not CF** (Ogden on a^N b^N a^N b^{N+N!} with marks on both middle blocks; A's attempt failed because the middle a-block was unmarked). Meaning: the exposed "span the two spikes" certificate is unavailable to a CFG; no lower bound follows.
