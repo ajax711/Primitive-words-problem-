@@ -20,7 +20,7 @@ assessment and claims nothing for Q; I agree that neither tool applies to Q with
 - Step 2 uses that the period {1,3} of Step 1 and the candidate {2,4} belong to the same linear set S_ℓ. They do
   (both are periods used in the representation of e* in S_ℓ), and stratification is a condition on all periods of
   one set. Correct.
-- d | m and e* + (D/d)P′ ∈ S_ℓ: D = m, so D/d is a positive integer; the new point has y = z′ and lies in E ⊆ L_≠'s
+- d | m and e* + (D/d)P′ ∈ S_ℓ: D = m, so D/d is a positive integer; the new point has z-coordinate z + D = y and lies in E, the
   exponent set, contradiction. Correct.
 - The choice e* ∈ E needs y ≠ z: y = z + m. Fine. The words with i, k ≥ 1 are exactly the form A uses; the shape
   a⁺b⁺a⁺b⁺a⁺ makes the exponent map injective. Fine.
