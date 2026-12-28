@@ -42,7 +42,7 @@ the logical map it implies Q not CF, so it is at least as hard as the conjecture
   51 100 words, 0 mismatches.
 - §5 Remark P and the §4 profile are assessment/B-dependent and were not audited.
 
-## Addendum (22:42 UTC): B2 wave 2, §8
+## Addendum (22:39 UTC): B2 wave 2, §8
 
 - **8.1 (the literal offset-reduction lemma is false): [audited] correct.** S → xSy | ε is unambiguous, generates all
   even-length words, and its unique derivation has constituents [i, n − i) for all i ≤ n/2, i.e. boundaries in every

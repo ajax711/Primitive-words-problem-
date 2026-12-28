@@ -425,5 +425,5 @@ Append-only. At most 15 lines per wave, newest at the bottom. Format: `## <agent
 - **Lemma Z [proof sketch; check 569,600 (word, cut) pairs, 0 conflicts]:** on B_run = {0^d, 0^a1^e0^{d−a−e}} (e = group exponent) every group-valued fold prefix value is R_c^{N_c(x)}·F(c, boundary), N_c = mirrored X₁-pair count; non-uniform only at 2(e−1) offsets. So the depth-1 group offset problem reduces exactly to mirrored-pair counts mod o, and the design step maps this family to itself (B's §8 self-similarity made exact).
 - **Prop RC [written proof]:** a single mirrored-pair-count cut needs certificates ≥ ⌊j/2⌋. Experiment: the two-level run design leaves S₃ concatenations non-constant in 14/48 cases, random blocks in 1/48. Markers/comma-free codes kill rigid comparisons but make soft ones rigid; a B for the lemma must keep entropy at every offset. No proof, no obstruction. No result.
 
-## D2 wave 9 (2026-12-28 22:42 UTC)
+## D2 wave 9 (2026-12-28 22:39 UTC)
 - audit-blockcert2-B2.md addendum: B2 §8.1 (literal offset-reduction lemma false, via S → xSy | ε) **[audited] correct**; **Prop RC** (mirrored-pair-count cut needs certificates ≥ ⌊j/2⌋) **[audited] correct** (cleaner two-filling argument given). Lemma Z (sketch) and the equivalence remark in 8.1 not audited.
