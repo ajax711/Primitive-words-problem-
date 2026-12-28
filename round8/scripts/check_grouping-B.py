@@ -36,6 +36,20 @@ def cert_G(x, nb, qs=QS):
             if unique_factor(lam): return True
     return False
 
+def cert_G2(x, qs=QS):
+    """G'_q (wave 8b): q | n; label word lambda (groups at a rotation s) has a factor of length <= 4 occurring once;
+    and (q^2 | n or B_0 != B_1), where B_t = sum of x_i over block indices i = s + t (mod q)."""
+    n = len(x)
+    for q in qs:
+        if n % q or n < 2 * q: continue
+        for s in range(q):
+            lam = ''.join(rel(x[(s + q * i) % n], x[(s + q * i + 1) % n]) for i in range(n // q))
+            if not unique_factor(lam): continue
+            if n % (q * q) == 0: return True
+            B0 = sum(x[(s + q * i) % n] for i in range(n // q)); B1 = sum(x[(s + q * i + 1) % n] for i in range(n // q))
+            if B0 != B1: return True
+    return False
+
 def main():
     mode = sys.argv[1] if len(sys.argv) > 1 else 'sound'
     if mode == 'sound':
@@ -49,11 +63,21 @@ def main():
                     if x is None: continue
                     cnt += 1
                     if cert_G(x, w.count('b')): bad += 1; print('UNSOUND', w)
+                    if cert_G2(x): bad += 1; print('UNSOUND G2', w)
         print('sound: %d periodic words <= %d tested, accepted %d' % (cnt, LMAX, bad))
+        import random
+        rnd = random.Random(8); bad2 = 0; T = 200000
+        for _ in range(T):
+            d = rnd.randrange(1, 31); k = rnd.choice([2, 3, 4, 5, 6, 7, 9, 10, 14, 15])
+            m = rnd.choice([2, 3, 6])
+            z = [rnd.randrange(0, m) for _ in range(d)]
+            x = z * k
+            if cert_G(x, sum(x)) or cert_G2(x): bad2 += 1; print('UNSOUND random', z, k)
+        print('sound: %d random periodic gap vectors (n <= 450 blocks), accepted %d' % (T, bad2))
     else:
         PMAX = int(sys.argv[2]) if len(sys.argv) > 2 else 31
         AB = [(4, 5), (5, 4), (3, 9), (2, 2 + 210), (7, 7 + 2 * 3 * 5 * 7 * 11 * 13)]
-        tot = cov = 0; esc = []
+        tot = cov = cov2 = 0; esc = []; esc2 = []
         for p in range(2, PMAX + 1):
             for R in range(p + 1, PMAX + 1):
                 if gcd(p, R) != 1: continue
@@ -63,10 +87,14 @@ def main():
                     nb = sum(x); tot += 1
                     if cert_G(x, nb): cov += 1
                     else: esc.append((p, R, al, be))
+                    if cert_G2(x): cov2 += 1
+                    elif any(n % q == 0 for q in QS): esc2.append((p, R, al, be))
         print('O1 block images: %d tested, covered by G_q (q in %s): %d' % (tot, QS, cov))
         sq = [e for e in esc if all(((e[0] * e[1]) % (q * q)) for q in QS)]
         small = [e for e in esc if any((e[0] * e[1]) % q == 0 for q in QS)]
         print('escapes: %d; with n divisible by a prime q <= 7: %d; examples %s' % (len(esc), len(small), esc[:8]))
+        nosmall = sum(1 for p in range(2, PMAX + 1) for R in range(p + 1, PMAX + 1) if gcd(p, R) == 1 and all((p * R) % q for q in QS)) * len(AB)
+        print("G'_q: covered %d; escapes with some q <= 7 dividing n: %d %s; instances with no prime <= 7 in n: %d" % (cov2, len(esc2), esc2[:5], nosmall))
 
 if __name__ == '__main__':
     main()

@@ -58,3 +58,52 @@ replaced by one segment-sum equality. With sums, the chords in between are no lo
 mismatch count r of Lemma VC is lost. For example, x and x + δ(e_i − e_{c−i} + e_j − e_{c−j}) have the same
 segment sums. So "nesting the comparison" costs exactly the information that Lemma VC needs. I have not turned
 this into a theorem.
+
+## 5. A sound certificate for O1 that needs a fold plus one counter [written proof of soundness; not CF]
+
+Let q be a prime with q | p (so q | n), and fold O1 on an axis c ∈ pℤ∖{0}. The + ends of the mismatched chords are
+Rℤ∖{0} = {kR : 1 ≤ k ≤ p − 1} (fold-moves-B.md §3), and their residues mod q are those of k·R. Let N_s be the number of
++ ends at positions ≡ s (mod q). Since k runs over 1..p−1 and q | p, N_0 = p/q − 1 and N_s = p/q for s ≠ 0
+(R is invertible mod q).
+
+**Claim.** For any word and any axis: if N_s − N_{s'} = ±1 for some residues s, s' mod a prime q | n, then w is
+primitive. *Proof.* Let x have period d < n, k = n/d. The + set is invariant under +d (Lemma VC). If q | d, each
+⟨d⟩-coset lies in one residue class mod q and has k elements, so k | N_s for all s, and k | (N_s − N_{s'}) = ±1.
+If q ∤ d, then q | k, and each coset meets every residue class exactly k/q times, so all N_s are equal. ∎
+
+The claim certifies every O1 word with a prime factor q of p (or of R, with an axis c ∈ Rℤ), with no condition on α,
+β. But it needs the fold (one stack for the chord equalities) **and** a counter for N_s − N_{s'}. That is the
+pattern {u c u^R : |u|_a = |u|_b}, whose intersection with a*b*cb*a* is {a^i b^i c b^i a^i}, which is not CF.
+Pairing the + chords of classes s and s' by excess arcs instead crosses the matched chords in between. Also q must
+range over the prime factors of n, which are unbounded. So this is the sharpest "one-fold" certificate I found for
+O1, and it is two-stack.
+
+## 6. Prop. G′: the residue-sum test replaces condition (2) [written proof]; O1 reduced to n without small primes
+
+**Prop. G′.** Fix a prime q | n and a cut at a block start s. Let λ be as in Prop. G and B_t = Σ_{i ≡ s+t (mod q)} x_i.
+If λ is primitive and (q² | n or B_0 ≠ B_1), then w is primitive.
+*Proof.* Periods d with q | d are excluded by λ as in Prop. G. If q ∤ d, then x has period n/q. If q² | n, Prop. G
+applies. Otherwise n/q is invertible mod q, the shift by n/q permutes the residue classes cyclically and fixes x,
+so all B_t are equal, contradicting B_0 ≠ B_1. ∎
+
+*CF.* Abstractly a word is a sequence of groups "A T" (label =), "A p⁺ T" (label >), "A T m⁺" (label <), plus
+q − 2 free blocks. Let K be the set of such sequences whose label word lies in the regular C and with #p ≠ #m
+(a regular language ∩ a one-counter language, so CF). The substitution A ↦ a, T ↦ {b^y a b^y}, p, m ↦ b,
+free ↦ (ab*) gives exactly the words of σ_q(C) with Σ_i (x_{s+qi} − x_{s+qi+1}) = B_0 − B_1 ≠ 0: the excess b^δ sits
+outside the internal equality arc of its group, so the global count never crosses a group's arc. CF languages are
+closed under substitution, regular intersection and Cyc. Each block is still compared at most once.
+
+**On O1.** Let q | p, q ∥ n. The class of residue 0 mod q (relative to absolute positions) contains R + p/q − 1
+elements of A, every other class p/q. So B_t − B_{t+1} = (α − β)·(difference of these counts), which is ≠ 0 for every
+α ≠ β whenever the two compared classes are 0 and ±1. Whether λ (which depends only on the order of α, β) has a
+unique factor of length ≤ 4 for a suitable cut was checked: `round8/scripts/check_grouping2-B.py`: **all 3,466 O1
+order types with 2 ≤ p < R ≤ 80, gcd = 1 and some prime q ≤ 7 dividing n are covered by G′_q, for every α ≠ β**
+(the B condition is proved, the λ condition computed). `check_grouping-B.py o1 31`: G′ covers 1,280 of the 1,385
+instances with 5 value pairs, and exactly the 105 instances whose n has no prime factor ≤ 7 escape. Soundness:
+all periodic words ≤ 22 and 200,000 random periodic gap vectors (up to 450 blocks): 0 accepted.
+
+**The O1 core is now arithmetic only.** For any finite union of fold, count and grouping moves (grouping primes
+in a finite set Q₀), the uncovered O1 words are those whose block count n = pR has **no prime factor in Q₀**, for all
+α ≠ β. The values α, β no longer matter. The sharpest sound certificate for the core that I have is §5
+(fold + residue counter), which is two-stack. Sandwich question, refined: is there a CFL L with
+{h_{α,β}(u(p,R)) : p, R primes > Q₀} ⊆ L ⊆ Q for some Q₀?

@@ -241,3 +241,9 @@ Append-only. At most 15 lines per wave, newest at the bottom. Format: `## <agent
 
 ## C wave 10 (2026-12-28 17:38 UTC)
 - wfc-C §4: uniform candidate C0 = CE_strict(3) ∪ WFC(1,6) (no slices) has **0 escapes for every primitive word of length ≤ 32** (134M Lyndon words at 32). The minimal variant CE_strict(2) ∪ WFC(1,1) first escapes at 27 (6 near-squares). Wave 8/9 timestamps corrected.
+
+## B wave 8b (2026-12-28 17:30–17:37 UTC)
+- grouping-B.md §5–6 [written proofs, awaiting audit]. **Prop. G':** grouping labels + residue-sum test B_0 != B_1 (B_t = sum of block lengths in residue class t mod q) is sound and CF (substitution of group internals into a one-counter token language; each block compared once). For O1 the B test holds for every alpha != beta (class 0 has R + p/q - 1 elements of A, the others p/q).
+- **Effect: every O1 word whose block count n = pR has a prime factor <= 7 is covered, for all alpha != beta** (lambda condition computed for all 3,466 order types with p < R <= 80; B condition proved). The 105 escapes among 1,385 instances are exactly n with no prime <= 7.
+- **O1 core is arithmetic:** for any finite union of fold/count/grouping moves, the uncovered O1 words are those with n coprime to the grouping primes, whatever alpha, beta are. §5: the sharpest sound certificate for the core (fold + residue counter N_s - N_s' = ±1) is two-stack.
+- Frontier with PPC: **0 escapes at length 28** (9,586,395 Lyndon words); the battery certifies every primitive word <= 28. Length 29 is running.
