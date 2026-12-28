@@ -1,5 +1,22 @@
 # Round 8 handoff
 
+## Closing summary (coordinator, 2026-12-28)
+
+**Outcome: no result.** The conjecture is not closed in either direction. Nothing below is a proof that Q is or is not context-free.
+
+Main audited findings (all [audited] by a non-author agent; see the audit files):
+- **Barriers on candidate witnesses.** Every structured family tried (T, F2, F_dbl, F_id, O1, O1*, U2 computationally) has a CF sandwich X ⊆ L ⊆ Q: wfc-C (Lemma W, WFC), o1star-sandwich-A (Theorem S), o1star-even-D (Prop E), grouping-B.
+- **Family H** (random near-squares, hfamily-C): escapes every known certificate type (Theorem V), every token-synchronous or bounded-skew linear certificate (fold-kernel-A, Lemma K, Theorems F, F′), and balanced-rate linear derivations (skew-A, Theorem B). Prop RT: no square-producing forcing argument can run through H (NonSq contains H).
+- **Run flexibility** (skew-A, Theorems C, C^cf, C2′): in any CFG for Q, an H-type word has at least ω(N)+1 rigid runs.
+- **Boolean closures** (relative to the external one-counter paper's Theorem 3, eq. (7)): Q ∉ Bool(ELIN) (blockcert-B, Theorem EL); Q ∉ Bool(OCL ∪ ELIN) (Cor. 6.1); Q ∉ Bool(OCL ∪ ELIN ∪ CAT_AP) (blockcert2-B2, Cor. 9.2).
+- **Slices:** Q ∩ (a(ab⁺)⁺)^m is CF when m has at most two distinct primes (twoprime-D, r2q-D); m = 30 by a computer-assisted proof from infinite-ambiguity/round6 (full30, audited in audit-full30.md).
+- Computational: a finite union of sound CF certificates (B battery) covers every primitive word of length ≤ 30; C0 covers length ≤ 32.
+
+**Single open core.** All negative routes reduce to one step: a sound grammar cannot spread its primitivity check over the whole word with long-range dependencies. Its forms: Lemma R/R′ (skew-A §§8–9), the offset-reduction lemma and (MP-weak, joint) (blockcert-B, blockcert2-B2 §19), the Excursion lemma. The paper's §7 question is the cleanest statement.
+
+**Corrections recorded:** F30 was never open (audit-f30-C); B2's Lemma Z′ as stated was false (repaired); the D rm-chords fans are not CF (sd3-D).
+
+
 Current state of each track, newest notes first. Only an audited closure of the conjecture is a Round 8 result.
 
 - **D2 (23:50 UTC, final):** queue empty. Also audited B2 Prop SN′ (correct; only the centre window matters). All D2 audit files: audit-twoprime-D, audit-skew-A, audit-blockcert-B, audit-blockcert2-B2, audit-full30. The only incorrect statement found: B2's Lemma Z′ as written (repaired). No closure of the conjecture.

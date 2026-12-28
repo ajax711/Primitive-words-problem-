@@ -16,5 +16,6 @@ what is proved, the barriers, the open targets and the corrections. Open it in a
 | `infinite-ambiguity/` | Can an infinitely ambiguous grammar generate Q? Codex investigation (Nov 17–18) and Claude rounds 4–5 (Nov 18) | Open |
 | `polynomial-ambiguity/` | Is Q polynomially ambiguous? Claude campaign (Nov 18–19); Theorem P (ambiguity Ω(√(log L / log log L))) | Open |
 | `round7/` | Broad route search (Dec 27–28): audited bound A_G(L) = Ω(log L) for every cycle-free CFG for Q | Q CF: open |
+| `round8/` | Closing attempt (Dec 28): barriers on witness families, Q ∉ Bool(OCL ∪ ELIN ∪ CAT_AP), slices with ≤ 2 primes and m = 30 CF; no closure | Q CF: open |
 
 Agent transcripts were not saved in the repository; the agent reports are.

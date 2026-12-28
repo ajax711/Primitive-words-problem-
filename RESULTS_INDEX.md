@@ -37,6 +37,9 @@ Sections 9 and 10 cover the round 4–5 and polynomial-ambiguity campaigns. Sect
 | **Theorem P**: every cycle-free CFG for Q has ambiguity A_G(L) = Ω(√(log L / log log L)) | Audited, correct with repairs (Round 7); superseded by the row below | `round7/reports/audit-theorem-P.md`; `PA/POLY_FINAL.md` §1, `PA/poly_P.md`, `PA/poly_G3.md`, `PA/poly_G4.md`, `PA/poly_T2b.md` |
 | **Log bound (Round 7)**: every cycle-free CFG for Q has ambiguity A_G(L) ≥ c_G·log L for all large L | Audited (not peer reviewed, not in Lean) | `round7/reports/ambiguity-log.md`, `round7/reports/audit-ambiguity-log.md` |
 | Q ∩ a(ab⁺)⁺a(ab⁺)⁺ is CF, so the slices R_m alone can never prove "Q is not CF" | Audited | `round7/reports/twin-exchange-B.md`, `round7/reports/audit-twin-exchange-B.md` |
+| Q ∉ Bool(OCL ∪ ELIN ∪ CAT_AP) (Round 8; extends an external one-counter manuscript's Theorem 1, relies on its Theorem 3) | Audited (Round 8) | `round8/reports/blockcert-B.md`, `round8/reports/blockcert2-B2.md`, `round8/reports/audit-blockcert2-B2.md` |
+| H (random near-squares) escapes every token-synchronous and bounded-skew linear certificate inside Q (Round 8; a barrier, not a non-CF proof) | Audited (Round 8) | `round8/reports/fold-kernel-A.md`, `round8/reports/audit-fold-kernel-A.md` |
+| Q ∩ (a(ab⁺)⁺)^m is CF for m with at most two distinct primes, and for m = 30 (computer-assisted) | Audited (Round 8) | `round8/reports/twoprime-D.md`, `round8/reports/audit-twoprime-D.md`, `round8/reports/audit-full30.md` |
 | Is Q polynomially ambiguous? | **Open** | `PA/POLY_FINAL.md` §2, §5–7; later work and current gap: `polynomial-ambiguity/round2/REGISTRY.md` (round 20 synthesis), `polynomial-ambiguity/round2/RESEARCH_NOTE.md` §3 |
 
 ## 2. Finite-ambiguity proof: its lemmas
