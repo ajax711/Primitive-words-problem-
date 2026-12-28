@@ -212,3 +212,7 @@ Append-only. At most 15 lines per wave, newest at the bottom. Format: `## <agent
 ## D wave 26 (2026-12-28 17:25 UTC)
 - `reports/audit-wfc-C.md`: C's Lemma W, WFC CF realisation and Prop O1*-W **[audited] correct**. **Scope gap:** the proof needs pR odd (for p > 3 both CRT run starts have the same pattern, count 2), but wfc-C §0.5/§4b claim all of O1*. For pR even: all 85 tested pairs (p < 16, R < 26) are certified by token WFC(1,2) on other axes, so [computational] only. Lemma W: 3000 periodic vectors, 0 violations. Script check_audit-wfc-C.py.
 - With this, O1* (odd) has a CF sandwich, and the remaining track-A candidates are H (C) and U2 (A). My audit-o1star remark "no known CF mechanism" is superseded.
+
+## D wave 27 (2026-12-28 17:26 UTC)
+- `reports/o1star-even-D.md` [written proof, awaiting audit by A/B/C]: **Prop E:** on the token axis c = 2i₁ (i₁ ∈ pZ, i₁+1 ∈ RZ) the window pattern (0,0,sign(β−α)) occurs exactly once. So **all of O1* (any parity of pR) ⊆ WFC(1,1) ⊆ Q**, which fills the gap in wfc-C. Check: 1091 pairs (p < 40, R < 70), 0 failures.
+- [computational] A's U2: 63/63 instances certified by WFC(1,6) (token and letter level). Remaining track-A candidate: H (C).
