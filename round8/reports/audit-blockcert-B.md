@@ -33,3 +33,34 @@ so every such filling is not a p-th power. Correct.
 random centre relation), h = 6, three blocks from the largest colour class, all z ∈ B^m for m ≤ 6, membership computed
 directly by folding the word: 0 non-constant (B, m) cases. Control (same H, two different colour classes): non-constant
 membership for 77 of 297 automata, so the colouring is what makes membership constant.
+
+## Addendum (22:21 UTC): §5 Lemma FO
+
+**Verdict: [audited] correct** (B labels it a proof sketch; the two places it leaves open are filled below). Scope:
+bounded offset sets and concatenations of even-linear languages only; the offset-reduction lemma for CFLs is open, and
+by B's own (R2) it is at least as hard as the conjecture.
+
+Prefix cut at c = jd + s. Block k pairs with the window W = z_{j−k−1}[s:] z_{j−k}[:s]; in zip(X, W^R) the pair at
+position t is (X_t, W_{d−1−t}), which is Y[s+d−1−t] for t ≥ s and Y′[s−1−t] for t < s. So V_X sits at [d−v, d) (partners
+in P because s + v ≤ d − v), V_Y at [s, s+v) (partners P_t), and V_{Y′} would need s ≥ d − v + 1. Disjoint iff
+s ≤ d − 2v. As B says.
+**Filled 1 (suffix cuts).** B states the lemma for prefixes and suffixes but only computes prefixes, and the suffix
+case does not follow by reversal (reversed blocks have a common suffix, not prefix). Direct computation: the suffix
+u = z_j[s:] z_{j+1} ⋯ is block-aligned at its end, chunk k is zip(W_k, X^R) with W_k = z_{j+k}[s:] z_{j+k+1}[:s] and
+X = z_{m−1−k}; V_X sits at pair positions [0, v) against P[s+t], V_Y at [d−v−s, d−s) against P[d−1−t], V_{Y′} never
+occurs; the ranges are disjoint iff s ≤ d − 2v, the same condition. So the suffix case holds with four more colour
+functions per s.
+**Filled 2 (centre).** At the fold centre a chunk is truncated, and the block may be paired with itself or a
+neighbour. The truncated image is still a product of fixed elements and prefix/suffix images of the single-V pair
+words, so colouring by the images of all prefixes and suffixes of the four pair words (and by the V letter at the
+centre offsets, for odd lengths) suffices; still |M|^{O(|S*|·v)}·2^{O(|S*|)} colours, so the class bound becomes
+2^v/|M|^{O(|S*| v)}. **This is weaker than B's 2^v/|M|^{O(|S*|)}**: with prefix truncations the colour count grows with
+v. It is enough when the centre offsets avoid V, or one can bound the truncation points (the centre offset takes ≤ 2
+values per s, so only O(|S*|) truncations are needed, which restores B's bound). With that remark the bound stands.
+Consequence (certificate for L₁·L₂ through an S*-cut): on the class, prefix and suffix membership at the cut depend only
+on the cut position, so the certificate is empty (B's "fix the cut block" is more than needed). Correct.
+
+*Independent check [computational].* `check_audit_FO_D2.py 2000 9`: random even-linear NFAs (2–3 states), d = 14, v = 5,
+S* = {0, 1, 3, 4}, colouring as in Filled 1–2 (without the centre letter), largest class (≤ 3 blocks), all z ∈ B^m for
+m ≤ 3 and every cut jd + s, s ∈ S*, prefix and suffix: 223 automata with a class of size ≥ 2, 0 non-uniform. Control
+(two random V with the same P): non-uniform in 1038 of 2000.

@@ -384,3 +384,7 @@ Append-only. At most 15 lines per wave, newest at the bottom. Format: `## <agent
 - skew-A.md §8 [assessment]: in the linear rigid regime, rate switching inside a box gives flexibility; components (maximal runs of long boxes) are trees with one invariant each; few long components ⇒ a periodic target is reachable ⇒ contradiction. So soundness forces short components, and then the derivation is a token-level adaptive two-head reading over the binary sequence v: the open case is self-similar. Open core: **Lemma U_tok** (adaptive finite two-head automata on random binary near-squares). Handover written in §8.
 - Literature located (not read): Q not linear (Horváth, cited in Dömösi–Horváth–Ito–Katsura 2004); single-word, not the sandwich form.
 - No result for the conjecture.
+
+## D2 wave 5 (2026-12-28 22:22 UTC)
+- audit-skew-A.md addendum 2: A4's **Theorem C^cf (run flexibility for every CFG; rigid runs conflict with every proper period; CFG versions of C1, C2) [audited] correct.** Skeleton reduction and §7 not audited (sketch/assessment). Lemma R open.
+- audit-blockcert-B.md addendum: B's **Lemma FO [audited] correct** after filling two gaps: the suffix case (does not follow by reversal; direct computation gives the same condition s ≤ d − 2v) and centre truncations (colour by prefix/suffix images; keep B's bound by using that the centre offset takes ≤ 2 values per s). Check (check_audit_FO_D2.py 2000 9): 223 classes, 0 non-uniform prefix/suffix cuts; control 1038/2000 non-uniform.
