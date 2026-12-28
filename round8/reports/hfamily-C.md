@@ -1,0 +1,165 @@
+# hfamily-C: the family H made precise, Theorem V proved, and why near-squares cannot carry a pumping proof
+
+Date: 2026-12-28, C waves 11–12 (17:40 UTC on). Status per section. **No result** for the conjecture.
+Scripts: `round8/scripts/check_hfamily-C.py` (stdlib), `round8/scripts/check_hfamily-C.c` (letter-level WFC on one word).
+Split with A3: A3 works on the positive side for H (a CF sandwich), and C on the negative side. §3 is the main negative-side
+finding: **the two-pump forcing statement is false as stated**, and so is every square-producing forcing argument on H.
+
+## 1. The family H [definition + lemmas with proofs]
+
+Parameters: L, D ≥ 1 (run lengths), k ≥ 1 (context length), m (half length, 3 | m).
+
+- **Binary core.** x = A p 01 s B p 10 s C ∈ {0,1}^m with |p| = |s| = k, and x′ = A p 10 s B p 01 s C (the two
+  context-preserving swaps: the pair 01 at site 1 and the pair 10 at site 2 trade places). v = x x′ ∈ {0,1}^Q, Q = 2m.
+- **Genericity (G1).** v is primitive and not anti-periodic: there is no c with v_{j+c} = 1 − v_j for all j.
+- **Block code (constant length).** h(0) = a^L b a^{L+D} b, h(1) = a^{L+D} b a^L b, block length B = 2L + D + 2,
+  w = h(v), n = QB. The run vector is u = (L + D v_j, L + D(1 − v_j))_{j ∈ ℤ_Q}.
+- H_bin = {x x′} (all parameters, G1). H(L, D) = h(H_bin).
+
+The near-square shape x ≠ x′ (differing only at the two sites) was meant for a square-producing pumping argument.
+§3 shows that this purpose fails. Theorem V below does not use the near-square shape at all: it holds for random
+block-coded words in general.
+
+**Lemma H1 (primitivity).** w is primitive iff (G1) holds. More generally, exponent(h(v)) = exponent(v) whenever v is
+not anti-periodic.
+*Proof.* w = ∏ a^{u_i} b with all u_i ≥ 1, so exponent(w) = exponent(u). If u has an even period 2d, then v has
+period d, and conversely. If u has an odd period 2c + 1, then comparing u_{2j} = L + D v_j with
+u_{2j+2c+1} = L + D(1 − v_{j+c}) gives v_{j+c} = 1 − v_j for all j. So the minimal period of u is twice that of v. ∎
+
+**Lemma H2 (short counts, block level).** If |f| ≤ L, the cyclic count c_f(w) is ≡ 0 (mod Q).
+*Proof.* b's are at least L apart, so f contains at most one b. If f = a^t: every block has one run L and one run
+L + D, so c_f = Q[(L − t + 1) + (L + D − t + 1)]. If f = a^s b a^t (s + t + 1 ≤ L): every b has ≥ L a's on each side,
+so c_f = 2Q. ∎
+
+**Lemma H2′ (short counts, binary level).** If |f| ≤ k + 1, then c_f(v) is even.
+*Proof.* Both half boundaries read …C|A…, so crossing windows come in equal pairs. A window of length ≤ k + 1 that
+meets a swapped pair lies inside p·(pair)·s. The site-1 windows of x are the site-2 windows of x′, and vice versa.
+All other windows of x and x′ coincide. ∎
+
+Check: `python3 round8/scripts/check_hfamily-C.py 10 12 3 150 1` reports H1 exponent 1, H2 True, H2′ True, and the
+pump-target exponents 2 and 3 used in §2.
+
+## 2. Theorem V [written proof, awaiting audit]
+
+**Move types** (each move is a language ⊆ Q):
+- (CE) subsets of {w : Σ_{|f|≤K} λ_f c_f(w) = ±1}, or of {w : the counts c_f(w) ≤ R (|f| ≤ K) have gcd coprime to |w|}.
+  This includes CE_strict(K) of wfc-C.
+- (NP) NonPow_p ∩ R, with R regular and p prime.
+- (RG) regular.
+- (FIN) finite.
+- (WFC) WFC(W, R) at letter level or at token level (tokens a^r b).
+- (BF) bounded folds: a letter- or token-level reflection with between 1 and r₀ mismatched chords, with any extra
+  condition. Also dominance folds: a reflection whose mismatches all have one orientation.
+
+**Theorem V.** Let 𝓜 be a finite set of moves of these types. Let s bound the DFA sizes and put ℓ = s!. Choose
+- L ≥ max(s, K, 2W + 1),
+- D a positive multiple of ℓ,
+- k ≥ 1.
+
+For x uniform (A, B, C, p, s i.i.d. uniform bits of fixed proportional lengths), the probability that the block-aligned
+word h(x x′) satisfies (G1) and lies in no move of 𝓜 tends to 1 as m → ∞ (3 | m). In particular ∪𝓜 misses a word
+of H(L, D).
+
+*Proof.*
+
+**(CE).** By H2, every count with |f| ≤ K ≤ L is ≡ 0 (mod Q). So no integer combination equals ±1. Once Q > R, no count
+is ≤ R, so the small-count gcd is undefined (no certificate).
+
+**(RG).** Assume w ∈ R. For a DFA with ≤ s states, the state reached after a^x from any state depends only on
+x mod ℓ once x ≥ s. Every run of w is L or L + D, and changing a run between these two values keeps every run ≥ s
+and the same mod ℓ, so membership in R is unchanged. So w″ = h(0^Q) = (a^L b a^{L+D} b)^Q ∈ R. This word is not
+primitive, which contradicts R ⊆ Q.
+
+**(NP).** Assume w ∈ NonPow_p ∩ R. Take p′ ∈ {2, 3}, p′ ≠ p, and d = Q/p′ ≥ 3. Put v′ = (1 0^{d−1})^{p′}. Then v′ has
+exponent exactly p′, and it is not anti-periodic because it has fewer ones than zeros. By H1, w′ = h(v′) has exponent
+exactly p′, so it is a p′-th power and not a p-th power. As in (RG), w′ ∈ R. So w′ ∈ (NonPow_p ∩ R) ∖ Q, which
+contradicts soundness. (Check: the script prints exponents 2 and 3 for these targets.)
+
+**(FIN).** Take m large.
+
+**(WFC), (BF).** Two lemmas.
+
+*Lemma A (locality).* Letter level, 2W + 1 ≤ B: write the position as i = jB + o. The window w_{i−W..i+W} lies in
+blocks j − 1, j, j + 1, so it is a function of o and v_{j+[−1,1]}. For an axis t, write t − o = κ_o B + o′. Then the
+mirrored window w_{t−i−W..t−i+W} is a function of o′ and v_{κ_o−j+[−1,1]}. So the window pattern of the comparisons
+at i is Φ_{t,o}(v_{j+[−1,1]}, v_{κ_o−j+[−1,1]}). Token level is the same with radius ρ = ⌈W/2⌉ + 1 blocks and
+o ∈ {0, 1}.
+
+*Lemma B (anti-diagonal richness).* Fix ρ ≥ 1. There is c = c(ρ) > 0 such that, with probability
+≥ 1 − Q·4^{2ρ+1}·exp(−c m), the following holds: for every κ ∈ ℤ_Q and every α, β ∈ {0,1}^{2ρ+1},
+#{j ∈ ℤ_Q : v_{j+[−ρ,ρ]} = α, v_{κ−j+[−ρ,ρ]} = β} ≥ c·m.
+*Proof.*
+- Let y_j = x_{j mod m}. Then v = y except at the 4 swapped positions of the second half (both halves start with A
+  and end with C).
+- Fix κ and put κ′ = κ mod m. For j in the arc J = (κ′/2 + ρ, κ′/2 + m/2 − ρ) of ℤ_m, the forward index window
+  j + [−ρ, ρ] lies in (κ′/2, κ′/2 + m/2), and the backward window κ′ − j + [−ρ, ρ] lies in the complementary arc.
+  So they are disjoint.
+- Take j ∈ J in steps of 2ρ + 1. Drop the O(k + ρ) values whose windows touch p, s or the swapped pairs (the
+  repeated or fixed bits).
+- The remaining N ≥ m/(2(2ρ+1)) − O(k + ρ) values read pairwise disjoint sets of i.i.d. uniform bits. So the events
+  {windows = (α, β)} are independent with probability 4^{−(2ρ+1)} each.
+- Chernoff gives fewer than N·4^{−(2ρ+1)}/2 successes with probability ≤ exp(−N·4^{−(2ρ+1)}/8). Take a union bound
+  over κ and (α, β). ∎
+
+*Conclusion.* Assume the event of Lemma B holds and c·m > max(R, r₀). Let t be an axis and P a non-zero window pattern
+with c_P(t) > 0. Then c_P(t) = Σ_o #{j : Φ_{t,o}(…) = P}. Some o and some (α, β) give Φ_{t,o}(α, β) = P, so
+c_P(t) ≥ #{j : windows = (α, β) at κ_o} ≥ c·m > R. This gives:
+- **(WFC)** fails: no pattern count is ≤ R.
+- The number of mismatched chords is either 0 or ≥ c·m > r₀, so **(BF)** fails.
+- A + at i is a − at t − i, so both orientations occur whenever any mismatch does, and **dominance** fails.
+
+Finally, (G1) holds with probability → 1 (anti-periodicity or a period forces Θ(m) bit equalities). ∎
+
+Numbers (L = 10, D = 12):
+- Letter level, m = 150 (n = 10,200): minimum nonzero pattern count over all axes 48 for W = 1 and W = 2, no
+  certificate. At m = 24 and m = 40, certificates exist (counts 2–3); m = 60 already has none. The threshold is
+  far below the lemma's constant.
+- Lemma B at m = 1500: minimum 4 over all κ, α, β, against a mean of 47. This is consistent with the lemma's
+  worst-case arc count m/(6·64).
+
+So Theorem V is now a proof (formerly a sketch). The concentration step works because the constant-length code makes
+every pattern count a sum of anti-diagonal window statistics of v. The earlier code a^{L+Dv} b had random positions,
+and the proof did not go through for it.
+
+## 3. The two-pump forcing statement is false; consequences for the negative side [written proof]
+
+The statement under test (coordinator, wave 2): *for every CFL L with H ⊆ L, some word of H has a derivation with two
+pumpable pairs at corresponding positions of both halves at both swap sites that can be removed together, producing a
+square in L.*
+
+**Prop. RT (red team).** The statement is false. More generally: let F ⊆ Q be any family, P a finite set of primes,
+and 𝒜 any argument scheme of this form: "for every CFL L ⊇ F, some word of L obtained from a word of F by the
+operations of 𝒜 is a non-primitive word whose exponent is divisible by a prime of P". If some CFL L_P satisfies
+F ⊆ L_P ⊆ ∩_{p∈P} NonPow_p, then 𝒜 is invalid.
+*Proof.* Apply 𝒜 to L = L_P. The output word is in L_P, so it is not a p-th power for any p ∈ P. But 𝒜 says its
+exponent is divisible by some p ∈ P, a contradiction. For H and P = {2}, take L_P = NonSq. NonSq is CF and contains H,
+because H ⊆ Q ⊆ NonSq. Every square-producing forcing argument (two-pump, generalised Ogden with markings at both
+sites, interchange, Bader–Moura) would therefore prove that NonSq is not CF. ∎
+
+**Corollary RT1.** Any valid forcing argument must, for each L, output a power whose prime is chosen *adaptively*.
+- Against L = NonPow_p it must output a power with exponent coprime to p, for every prime p.
+- Against any CF superset of F inside NonSq ∩ NonCube it must output a power with a prime ≥ 5.
+- So if F has a CF superset inside ∩_{p ≤ P₀} NonPow_p for every P₀, no argument with a bounded prime set works.
+  The output primes must be unbounded along F. This is the brief's "two primes at once", sharpened to "unboundedly
+  many primes, chosen by the grammar".
+
+**Corollary RT2 (H is not a negative-side witness for iteration-type arguments).** Iteration operations act on H words.
+For an argument to succeed, the outputs would have to include odd-exponent powers. A word of H has random content x
+(G1, Lemma B), and an iteration lemma alters only boundedly many places, so it cannot make the word close to an odd
+power. The only non-primitive words reachable by repairing the two sites are squares, and Prop. RT excludes those.
+[The step "cannot make it close to an odd power" is an assessment, not a proof: iterated pumps can insert long blocks.
+The square half is a proof.] H keeps its role as an obstruction to the known positive move types (Theorem V). A
+non-CF proof cannot run through H.
+
+**What a negative-side family must look like (derived from RT1).** Words close to p-th powers for many primes p
+at once, such as u^N with N having many prime factors, perturbed by count-preserving swaps on a mark set S ⊆ ℤ_N.
+Repairing marks can then reach a p-th power for several p, and the grammar decides which. This is exactly the F_dbl
+shape (marks on 2jℤ ∪ (1 + 3jℤ)), and every such lattice family met so far has a CF sandwich (wfc-C, o1star-even-D).
+The gap is double:
+- (i) a bounded number of pumps repairs O(1) marks, while the lattice families need Θ(j) marks changed (Theorem U's DFA
+  argument changed all runs at once). A CFG offers this only through many disjoint pumpable subtrees, whose
+  positions and contents the argument does not control.
+- (ii) every lattice family with a bounded number of lattices has CRT-unique local configurations, which WFC sees
+  (§4b of wfc-C).
+
+I know of no family that avoids (ii) while staying near many powers.

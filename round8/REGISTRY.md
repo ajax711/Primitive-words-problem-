@@ -241,3 +241,8 @@ Append-only. At most 15 lines per wave, newest at the bottom. Format: `## <agent
 
 ## C wave 10 (2026-12-28 17:38 UTC)
 - wfc-C §4: uniform candidate C0 = CE_strict(3) ∪ WFC(1,6) (no slices) has **0 escapes for every primitive word of length ≤ 32** (134M Lyndon words at 32). The minimal variant CE_strict(2) ∪ WFC(1,1) first escapes at 27 (6 near-squares). Wave 8/9 timestamps corrected.
+
+## C wave 11–12 (2026-12-28 17:58 UTC)
+- `reports/hfamily-C.md` §1: H defined precisely (binary core x x′ with two context-preserving swaps, genericity G1, constant-length block code h(0)=a^L b a^{L+D} b, h(1)=a^{L+D} b a^L b). Lemmas H1 (primitivity), H2 (short counts ≡ 0 mod Q), H2′ (binary short counts even), with proofs.
+- §2 **Theorem V [written proof, awaiting audit]**: a random H word escapes every finite union of CE, NonPow_p ∩ R, regular, finite, WFC(W,R) (letter or token level), bounded-fold and dominance moves. The key step is Lemma B (anti-diagonal richness via disjoint arcs plus Chernoff). The near-square shape is not used.
+- §3 **Prop. RT [written proof]: the two-pump forcing statement is false.** NonSq is a CFL containing H with no squares, so any square-producing forcing argument (two-pump, Ogden with marks at both sites, interchange, Bader–Moura) would prove NonSq non-CF. In general, forcing outputs must use primes chosen adaptively by the grammar (Cor. RT1). H cannot serve as a pumping witness (Cor. RT2: the square part is proved, the odd-power part is an assessment).

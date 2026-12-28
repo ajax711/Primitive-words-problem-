@@ -19,6 +19,7 @@ Current state of each track, newest notes first. Only an audited closure of the 
 
 - **A wave 4:** two-lattice family F2 beats flat single anchors but not position-indexed grammars (lengths encode k/p). Conjecture W*: O(1) position-indexed width for every K_n, so the round-7 labels target is probably false (`reports/twolattice-A.md`). Re-scouting next. No result.
 
+- **C wave 11–12:** `hfamily-C.md`: H made precise, Theorem V proved (awaiting audit). Red team: the two-pump forcing lemma is false (NonSq ⊇ H is CF), so negative-side arguments on H are dead. Arguments need adaptive, unboundedly many output primes.
 - **C wave 9:** D's Prop E audited correct: all of O1* is covered by WFC(1,1). U2 is covered computationally (wave 8). The one remaining candidate is H (wfc-C §5). The missing tool is a two-pump forcing lemma.
 - **C wave 7:** `wfc-C.md`: windowed fold counts (Lemma W). A's O1* and F_dbl/F_id are all covered (O1* by a window-1 token fold with count ≤ 2). Uniform candidate C0 has 0 escapes up to length 30. The remaining candidate obstruction is H (random near-squares with even local counts).
 - **C wave 5:** `uniform-moves-C.md`: Theorem U (F_dbl defeats count-equation, chord∩regular, regular, exposed moves; awaiting audit) and the sandwich question F_dbl ⊆ L ⊆ Q.
