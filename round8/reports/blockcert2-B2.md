@@ -355,7 +355,7 @@ the unique negative word (v1 inspection, `tmp` debug run), so positivity in the 
 offsets. A correct design must make the reachable (β, residue) pairs available at super-good offsets in every
 filling. I did not find one, and random blocks (which saturate) have no proof.
 
-## 11. Wave 5 (22:51–23:00 UTC): one alphabet for rigid and soft folds
+## 11. Wave 5 (22:51–22:54 UTC): one alphabet for rigid and soft folds
 
 **Lemma Z′ (periodic background) [proof as Lemma Z; check].** Replace the zero background by a p-periodic word C (random
 content of one period). Put X₀ = C|_{[0,d)} and X₁ = X₀ with a p-aligned run 1^{pe} inserted at a (e the group exponent,
@@ -372,3 +372,48 @@ offsets. In every variant, the residue is the same object: **∃-cut combination
 set of bad offsets**. Making them uniform needs Θ(v) group conditions on v free bits (B's §8 count), and the
 background-sweep argument (§10.1) needs boundary data that the fillings control. This is the precise remaining
 instance of the offset lemma at concatenation depth 1.
+
+## 12. Wave 6 (22:54–22:56 UTC): full proof of Lemma Z/Z′
+
+**Lemma Z′ (precise).** Let G be a finite group whose exponent divides e, g : {0,1}² → G, p ≥ 1, E = pe, d a multiple of 2E
+with d ≥ 4E, and 0 ≤ a with a ≡ 0 (mod p) and a + E ≤ d. Let C be p-periodic (p = 1 and C = 0^∞ is Lemma Z). Let
+X₀ = C[0, d) and let X₁ be X₀ with the letters in [a, a + E) replaced by 1. For x ∈ {0,1}^m put w = φ(x) and
+F(c, x) = Π_{t=0}^{⌊c/2⌋−1} g(w_t, w_{c−1−t}) (ordered by t). Call a block K *boundary* (for c) if its run interval
+[Kd + a, Kd + a + E) or its mirror image under t ↦ c − 1 − t meets one of the points 0, ⌊c/2⌋, c − 1. Then there are
+P, Q ∈ G depending only on c and the bits of the boundary blocks, and R ∈ G depending only on c, such that
+F(c, x) = P·R^{N}·Q, where N = N_c(x) is the number of pairs K < K′ of non-boundary blocks with x_K = x_{K′} = 1 whose
+run intervals I^L_K = [Kd + a, Kd + a + E) and I^R_{K′} = c − 1 − [K′d + a, K′d + a + E) overlap in r positions with
+0 < r < E. (r is the same for all such pairs. If no residue c mod d admits 0 < r < E, then N = 0 and F depends only on
+c and the boundary bits.)
+*Proof.*
+1. *Periodicity.* The background pair sequence b_t = (C_t, C_{c−1−t}) is p-periodic in t. So the product β(u, u′) of b_t
+   over t ∈ [u, u′) equals 1 whenever u′ − u ≡ 0 (mod E). Indeed it is (a cyclic rotation of one period's product)^{e·k},
+   and the e-th power of every element is 1.
+2. *Intervals.* For an active non-boundary block K (x_K = 1), the t with w_t in its run form I^L_K, and the t with w_{c−1−t}
+   in its run form I^R_K. Each is a full interval of length E inside [0, ⌊c/2⌋). The I^L are pairwise disjoint, and so
+   are the I^R. I^L_K ∩ I^R_{K′} ≠ ∅ forces |(K + K′)d + 2a + E − c| < E. Since d ≥ 2E, this fixes σ = K + K′, and the overlap
+   r = E − |(K+K′)d + 2a + E − c| is the same for all such pairs. A component of the union of the intervals is therefore
+   a single interval (isolated) or one pair I^L_K ∪ I^R_{σ−K} of length 2E − r.
+3. *Isolated intervals are invisible.* On an isolated I^L_K the pairs are (1, C_{c−1−t}). This sequence is p-periodic of
+   length E, so its product is 1 (step 1). The background product over the same interval is also 1. Replacing one by the
+   other inside the ordered product changes nothing. The same holds for I^R.
+4. *Overlapping components.* All overlapping components start at positions s_K ≡ s* (mod E), because d ≡ 0 (mod E).
+   They have the same length 2E − r and the same internal pattern. So they all have the same product h, and the same
+   background product B. Write the ordered product as
+   F = β(0, s₁) · h · β(e₁, s₂) · h ⋯ h · β(e_N, ⌊c/2⌋), with e_i = s_i + 2E − r.
+   By step 1, β(s_i, s_{i+1}) = 1. Hence β(e_i, s_{i+1}) = B^{−1}, and β(e_N, ⌊c/2⌋) = B^{−1}β(s_N, ⌊c/2⌋), where
+   β(s_N, ⌊c/2⌋) = β(s*, s* + ((⌊c/2⌋ − s*) mod E)) depends only on c. Also β(0, s₁) = β(0, s*′) with s*′ ≡ s* the
+   first admissible start, a function of c. So F = P (hB^{−1})^N Q with P, Q functions of c. The boundary blocks enter
+   only through the finitely many truncated intervals at 0, ⌊c/2⌋ and c − 1, which modify P and Q. ∎
+Status: this upgrades Lemma Z/Z′ from sketch to [written proof]. It agrees with the checks of §8.2 and §11, which
+count pairs involving boundary blocks in N and put boundary bits into the key. That is equivalent, because a pair with a
+boundary block whose intervals are full contributes the same factor h.
+
+**What remains for the depth-1 group case, stated exactly.** On B_*, for each bad residue c mod d the prefix condition
+is "P_β R^{N_c(x)} Q_β ∈ T", i.e. N_c(x) ∈ A_β (mod ord R), with β ranging over the boundary configurations. A positive
+answer whose witnesses are all at bad residues needs (Prop RC, audited) certificates ≥ half the mirrored pairs *for
+that cut*. So the depth-1 group offset lemma on B_* is equivalent to:
+**(MP)** for every finite family of conditions (N_pre(c) ∈ A, N_suf(c) ∈ A′, β ∈ 𝔅) over cuts c, there are super-blocks
+over {X₀, X₁} on which every positive answer has a bounded certificate.
+§10.1 proves (MP) when 𝔅 contains the all-background configuration. The failures in §10.2 are exactly the cases where
+it does not.
