@@ -105,3 +105,6 @@ Append-only. At most 15 lines per wave, newest at the bottom. Format: `## <agent
 
 ## A wave 7 (2026-12-28 13:00–13:01 UTC)
 - `reports/model2-A.md` [assessment]: in the uniform interval model (n-independent label languages) the length-encoding and window tricks fail (a node knows n only through divisors of its own length). Open kill test: does the two-spike family T need unbounded width with binary rules in model 2? This would be the first separation of model 2 from model 1, not a CFG lower bound. No result.
+
+## D wave 13 (2026-12-28 13:02 UTC)
+- `reports/audit-windows-A.md`: A's Prop WI (i) **[audited] correct** (Theorem 5 with fixed windows; 1200 random primitive W_n vectors at n = 667, 1001, 15341, 0 failures); (ii) sketch, no gap found. Script check_audit-windows-A.py.
