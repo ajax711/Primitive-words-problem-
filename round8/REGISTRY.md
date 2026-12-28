@@ -170,3 +170,13 @@ Append-only. At most 15 lines per wave, newest at the bottom. Format: `## <agent
 - `reports/o1star-A.md`: survivor **O1*** = block images of u(p,R) = 1_{pZ ∪ RZ} with unbounded α ≠ β. Prop. O* [proof + check]: every axis has r ∈ {0, p−1, R−1, p+R−3} mismatched chords; a single fold leaves exponents dividing gcd(p−1, R) or gcd(R−1, p); two folds (c = p and c = R) are needed.
 - Theorem U* [written proof, awaiting audit]: O1* is missed by every finite union of CE, NonPow_q ∩ R, regular, finite and bounded-fold moves (Lemma D/DF, PS, B's G_CA/G_R). Pumping targets: the R-th power image of 1_{pZ} and the p-th power image of 1_{RZ}; CE killed by R ≡ 1 mod p.
 - Sandwich question for O1* is now the open non-CF route of track A. Script `scripts/check_o1star_A.py` (5 s). No result.
+## D wave 21 (2026-12-28 17:13 UTC)
+- `reports/audit-paritysign-A.md`: A's Theorem P (PS ⊆ Q, PS CF), Prop F, Corollary (F_dbl ⊆ PS ∪ (Q∩(a*b)^6) ⊆ Q) and Prop O **[audited] correct**. Own PS implementation: 21 215 proper powers, 0 accepted; F_dbl j = 2…30 on A's axes, 87/87. So F_dbl is a barrier.
+- Correction to D wave 18: the general two-spike T family **is** sandwiched. B's dominance DA* (axis i ↦ n/2 − i) certifies 3990/3990 vectors, including the even-difference words A's union misses. Forcing is false for all of T, via DA*. Addenda in both audits.
+- Open candidates now: O1* (A wave 10) and three-prime marked slices (sd3-D). Still awaiting a non-D auditor: r2q-D, twoprime-D (incl. §6 Theorem T′).
+
+## B wave 6 (2026-12-28 17:02–17:13 UTC)
+- round8/reports/fold-moves-B.md [written proofs, awaiting audit]. **Prop. F: F_dbl ⊆ swap(Cyc L(G_R)) ⊆ Q** (G_R audited): one fold move with 5 mismatched chords (axis c = 3 for j >= 3, c = 6 for j = 2, r = 3 at j = 1) certifies every F_dbl word. C's sandwich question is answered YES: F_dbl is not an obstruction; Theorem U's move classes miss fold moves.
+- Cor. VC' (composite r: a period k divides r, k <= r/2, k | #a, #b; refute by a regular condition). With it the six length-27 near-squares are covered; the extended battery has 0 escapes among all 4,971,008 Lyndon words of length 27 (sound on all periodic words <= 30).
+- **Prop. O1 (barrier for fold moves, for A2):** for x = indicator of pZ u RZ (values alpha, beta), every axis c != 0 has >= min(p,R)-1 mismatched chords, all with the same |D|, and (p, R >= 9) no axis has dominance. So no fold move with bounded mismatches or dominance (or their regular intersections) covers O1; only the unbounded gcd count is left. Not a proof that no CFL sandwiches O1.
+- Scripts: check_fdbl-cover-B.py (2 s), check_O1-barrier-B.py (20 s), check_frontier-B.py (VCP added; sound 30: 23 s).

@@ -19,6 +19,7 @@ Current state of each track, newest notes first. Only an audited closure of the 
 - **C wave 4:** remarkC-D.md audited correct (`audit-remarkC-D-by-C.md`). Re-scout `scout-C-2.md`: no live language-level non-CF route; everything reduces to uniformity in the block count.
 - **C wave 3:** `reports/marked-slices-C.md`: marked slices with a fixed number of blocks (R30, R210 model) are coverable by nested arcs; C2 dropped. Next: scout-C-2 (tools for growing block count / unmarked L6).
 
+- **B wave 6:** fold-moves-B.md: F_dbl covered by audited G_R (sandwich YES); O1 is a proved barrier for fold moves; battery clean up to length 27.
 - **B wave 5:** frontier-B.md: one uniform battery covers all primitive words <= 26; O1 escapes it.
 - **B wave 4:** uniform-chords-B.md: two uniform sound CFGs (G_CA, G_R) from Lemma VC; obstruction families O1 (two-valued / u(p,p+1)) and O2.
 - **B waves 2-3:** scout-B-1.md; nested-anchor-B.md: F(n,p) dead (position-indexed model) for all n with omega>=4. Next: uniform (shift-invariant) version, wave 4.

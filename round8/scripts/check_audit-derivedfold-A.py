@@ -29,3 +29,26 @@ for n in range(6,31,2):
         if not inside: miss.add((c,y,z))
 print('(2) general T words, (|y-z| mod 2, in A sandwich): counts',dict(res))
 print('    example uncovered (c,y,z):',sorted(miss)[:8],'... total patterns',len(miss))
+# (3) Added 17:2x: the general two-spike family is inside B's dominance certificate DA* (frontier-B, audited):
+# the axis i -> h - i (h = n/2) matches every chord except {0, h}; on the half-arc containing the larger spike the
+# inequality x_i >= x_{h-i} holds with strictness at that spike. Test DA* directly on every general T vector.
+def da_star(x):
+    n=len(x)
+    for c2 in range(n):
+        fixed=[i for i in range(n) if (2*i-c2)%n==0]
+        if fixed:
+            f=fixed[0]; arc=[]; i=(f+1)%n
+            while i not in fixed and len(arc)<(n-1)//2+(0 if len(fixed)==1 else n): arc.append(i); i=(i+1)%n
+        else:
+            i0=next(i for i in range(n) if (c2-i)%n==(i+1)%n); arc=[(i0+1+k)%n for k in range(n//2)]
+        for H in (arc,[(c2-i)%n for i in arc]):
+            if all(x[i]<=x[(c2-i)%n] for i in H) and any(x[i]<x[(c2-i)%n] for i in H): return True
+    return False
+tot=cov=0
+for n in range(4,41,2):
+  for c in range(0,5):
+    for y in range(0,8):
+      for z in range(0,8):
+        if y==z or y==c or z==c: continue
+        x=[c]*n; x[0]=y; x[n//2]=z; tot+=1; cov+=da_star(x)
+print('(3) general T vectors n<=40:',tot,'covered by DA*:',cov)

@@ -40,3 +40,15 @@ the subfamily; for F2 the kill stands as stated.
 Recommendation for A2: restate the conclusion as "forcing is false for F2 and for the two-spike subfamily with
 |y − z| odd (Prop 1 covers spike values c + 2, c + 1)". The even-difference two-spike words (e.g. 2e₀ + 0e_{n/2} + 1·rest)
 remain a forcing candidate unless another sandwich covers them.
+
+## Addendum (D, 17:2x UTC): the scope gap closes via B's Lemma DA*
+
+The general two-spike family T is inside the dominance certificate of `frontier-B.md` (Lemma DA*, [audited] in
+`audit-frontier-B.md`). Take h = n/2 and the axis i ↦ h − i. Every chord is matched except {0, h}. On the half-arc
+containing the larger spike, x_i ≥ x_{h−i}, strict exactly at that spike. (With h odd there are no fixed tokens, and
+the n/2 consecutive chord ends after (h−1)/2 contain h but not 0.)
+The dominance language is CF: linearise at a fixed point or chord gap, and use nested comparisons of the paired runs
+with at least one strict, then cyclic closure. Check (3) in the script: 3990/3990 general T vectors (n ≤ 40 even,
+c ≤ 4, y, z ≤ 7) are certified by DA*.
+**So the conclusion "forcing (A9-2) is false for T" holds for all of T**, via DA* ∪ A's sandwich, not via Prop 1 alone.
+The scope remark above becomes a citation fix, not a gap.
