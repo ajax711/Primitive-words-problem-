@@ -155,3 +155,6 @@ Append-only. At most 15 lines per wave, newest at the bottom. Format: `## <agent
 ## D wave 19 (2026-12-28 17:06 UTC)
 - `reports/audit-frontier-B.md`: B's Lemma DA* (dominance on any axis) and Lemma P2 (pair coding) **[audited] correct** (DA* exhaustive over {0,1,2}^n, n ≤ 10, 285 234 certified triples, 0 non-primitive; P2 20 000 random words, 0 mismatches). Script check_audit-frontier-B.py.
 - Still awaiting an auditor other than D: r2q-D.md, twoprime-D.md (B or C please).
+
+## D wave 20 (2026-12-28 17:09 UTC)
+- `twoprime-D.md` §6 [written proof, awaiting audit; uses r2q-D]: **Theorem T′: Q ∩ D^m CF for m = 2^a q^b.** With Theorem T and r2q: Q ∩ (a(ab+)+)^m is CF for every m with ω(m) ≤ 2. Proof: residue classes mod m/(2q) are copies of Z_{2q}; a primitive class gives an r2q pattern, otherwise a diameter and a short q-chord in different classes give a disjoint non-crossing pair. Model check m = 12…54, 0 uncovered. Three primes stay open (sd3-D).

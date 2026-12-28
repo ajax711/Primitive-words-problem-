@@ -119,3 +119,27 @@ with the ultrametric argument instead.
   (p = 2) 6, 10, 12, 18, 20, 22: about 10⁵–2·10⁵ primitive tuples each, 0 uncovered.
 - Exhaustive model check (`check_twoprime_exhaustive_D.c`): m = 6 segments ≤ 3, 7 526 610 primitive, 0 uncovered;
   m = 10 segments ≤ 2, 60 458 370, 0 uncovered.
+
+## 6. Addendum (17:10 UTC): m = 2^a q^b, Theorem T′ [written proof, awaiting audit; uses `r2q-D.md`]
+
+**Theorem T′.** For q an odd prime and a, b ≥ 1, Q ∩ D^m is CF for m = 2^a q^b. Together with Theorem T, `r2q-D.md`
+and the one-prime case: **Q ∩ D^m is CF for every m with at most two distinct prime factors.**
+
+*Proof.* U = m/2, V = m/q, g = m/(2q). The residue classes Γ mod g are invariant under both shifts. Each Γ, with the
+induced shifts, is a copy of ℤ_{2q} (U ↦ q, V ↦ 2).
+(a) Suppose some Γ carries a primitive 2q-tuple. By Theorem 1′ of `r2q-D.md`, either its length vector is invariant
+under neither shift, and then neither is the full ℓ (piece C0), or a pattern N(S, ±2) holds inside Γ. In the full
+cycle that pattern is the shared-endpoint pair with start partner S + U and end partner S + V (resp. start S − V,
+end S + U). In the rotation starting at the start partner the offsets are S: U, end partner: U + V < m (resp.
+S: V, end partner: V + U < m). So it is a (C2) piece of §1.
+(b) Otherwise every Γ is U- or V-invariant. Since z is primitive there are Γ₁ that is not U-invariant (hence
+V-invariant) and Γ₂ that is not V-invariant (hence U-invariant), with Γ₁ ≠ Γ₂. In Γ₁ ≅ ℤ_{2q}, V-invariance means
+two values on the two cosets of ⟨2⟩. U ↦ q is odd and swaps the cosets, and not being U-invariant means the values
+differ. So **every** pair {x, x + U}, x ∈ Γ₁, is unequal. In Γ₂, stepping by V, some {y, y + V} is unequal.
+The open arc (y, y + V) and its antipode (y − U, y + V − U) each contain at most ⌈(V − 1)/g⌉ ≤ 2 points of Γ₁
+(Γ₁ points are g apart, V = 2g). Γ₁ has 2q ≥ 6 points, so some x ∈ Γ₁ has neither x nor x + U in (y, y + V).
+Then the diameter {x, x + U} does not cross {y, y + V}, and the four endpoints are distinct (different classes):
+a (C1) piece. ∎
+
+Check: `check_twoprime_model_D.c` with m = 12, 18, 20, 24, 28, 36, 40, 50, 54: about 5.6·10⁴–9.4·10⁴ primitive tuples
+each, 0 uncovered. (The same component reduction also reduces Theorem T to m = pq, but §2 does not need it.)
