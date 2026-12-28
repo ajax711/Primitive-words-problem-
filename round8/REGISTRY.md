@@ -431,3 +431,6 @@ Append-only. At most 15 lines per wave, newest at the bottom. Format: `## <agent
 - §9.3: for general monoids the offset problem reduces to the maximal subgroup of the kernel (an H-valued fold over windows), and then by Lemma Z to mirrored-pair counts. Open: group kernels; unbounded nesting (bound the number of folds whose ends must be fixed). Audit of Lemma A, Theorem AP, Cor. AP, Cor. 9.2 requested (D). No result.
 ## D2 wave 9 (2026-12-28 22:39 UTC)
 - audit-blockcert2-B2.md addendum: B2 §8.1 (literal offset-reduction lemma false, via S → xSy | ε) **[audited] correct**; **Prop RC** (mirrored-pair-count cut needs certificates ≥ ⌊j/2⌋) **[audited] correct** (cleaner two-filling argument given). Lemma Z (sketch) and the equivalence remark in 8.1 not audited.
+
+## D2 wave 10 (2026-12-28 22:51 UTC)
+- audit-blockcert2-B2.md addendum 2: B2's **Lemma A (absorption in aperiodic monoids), Theorem AP, Corollary AP and Corollary 9.2 (Q ∉ Bool(OCL ∪ ELIN ∪ CAT_AP), relative to the paper's (7)) [audited] correct.** §9.3 (reduction to the kernel group) not audited (sketch level). Check: check_audit_lemmaA_D2.py 6000 5: 622 aperiodic monoids, 0 violations; control 340/4975 non-aperiodic violate. Group kernels and unbounded nesting open.
