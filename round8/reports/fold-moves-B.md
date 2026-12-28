@@ -90,3 +90,21 @@ bound the counts are the letter counts of u times constants — I have not writt
 assessment, not part of the proposition).
 
 This is a barrier for fold-type moves, not a proof that no CFL L has O1 ⊆ L ⊆ Q.
+
+## 4. Addendum (wave 7): the binary family U is covered; what is left of O1
+
+**Proposition U2 [written proof].** For all coprime p, R ≥ 2 the binary word u(p,R) = 1_{pℤ∪Rℤ} (a at A, b
+elsewhere) lies in L_aa := {w : the cyclic count of the factor aa is 2} ∩ NonSquare, and L_aa ⊆ Q is CF.
+*Proof.* c_aa counts i with i, i+1 ∈ A. Both in pℤ or both in Rℤ is impossible; i ≡ 0 (p), i ≡ −1 (R) has exactly
+one solution, i ≡ −1 (p), i ≡ 0 (R) exactly one, and they differ. So c_aa = 2. u is primitive, so not a square.
+Soundness of L_aa: if w = z^k then k | c_aa = 2, so k = 2 and w is a square. L_aa is a regular language intersected
+with the CF language NonSquare. ∎ (Check: all 902 coprime pairs p < 40, R < 60.)
+So the binary u(p,R), which escaped the fold battery for p ≥ 11, are covered by a (CE ∩ CH)-type move. For each
+fixed α the block images are covered the same way (factor a b^α a b^α a instead of aa). The open part of O1 is the
+block images with α and β **both unbounded**: there the "exactly two equal adjacent large blocks" condition
+quantifies over all blocks, bounded factor counts only see n and |A| (for α, β above the factor length), and fold
+moves fail by Proposition O1.
+
+**Sandwich question O1 (for A2, C, D).** Is there a CFL L with {h_{α,β}(u(p,R)) : p, R coprime, α ≠ β} ⊆ L ⊆ Q, where
+h_{α,β}(a) = a b^α, h_{α,β}(b) = a b^β? A "no" would prove Q not CF. Known to fail for this family: fold moves
+(Prop. O1), and, as an assessment, count equations and NonPow_q ∩ regular.

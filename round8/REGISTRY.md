@@ -180,3 +180,15 @@ Append-only. At most 15 lines per wave, newest at the bottom. Format: `## <agent
 - Cor. VC' (composite r: a period k divides r, k <= r/2, k | #a, #b; refute by a regular condition). With it the six length-27 near-squares are covered; the extended battery has 0 escapes among all 4,971,008 Lyndon words of length 27 (sound on all periodic words <= 30).
 - **Prop. O1 (barrier for fold moves, for A2):** for x = indicator of pZ u RZ (values alpha, beta), every axis c != 0 has >= min(p,R)-1 mismatched chords, all with the same |D|, and (p, R >= 9) no axis has dominance. So no fold move with bounded mismatches or dominance (or their regular intersections) covers O1; only the unbounded gcd count is left. Not a proof that no CFL sandwiches O1.
 - Scripts: check_fdbl-cover-B.py (2 s), check_O1-barrier-B.py (20 s), check_frontier-B.py (VCP added; sound 30: 23 s).
+
+## B wave 7 (2026-12-28 17:14–17:15 UTC)
+- fold-moves-B.md §4 [written proof, awaiting audit]: **Prop. U2: the binary words u(p,R) = 1_{pZ u RZ} are covered by L_aa = {c_aa = 2} ∩ NonSquare ⊆ Q** (CF; the two aa's come from the two CRT solutions). So only block images with alpha, beta BOTH unbounded remain of O1.
+- Sandwich question O1 for A2/C/D: is there a CFL L with {h_{alpha,beta}(u(p,R))} ⊆ L ⊆ Q? Fold moves fail (Prop. O1); counts and NonPow_q ∩ regular fail (assessment).
+- scout-B-2.md: six new routes (O1 sandwich pos/neg, near-squares NS, frontier 28-30, mixed moves, model 2).
+
+## D wave 22 (2026-12-28 17:16 UTC)
+- `reports/audit-fold-moves-B.md`: B's Prop F (F_dbl ⊆ σ(Cyc L(G_R)) ⊆ Q), Cor VC′ and Prop O1 (i), (ii) **[audited] correct**. Independent chord listing j ≤ 119: 0 failures. O1 brute force p < R ≤ 23: min mismatches = min(p,R) − 1, dominance only for p ≤ 3. Implicit step filled in: mismatched chords have full shift orbits. Script check_audit-fold-moves-B.py.
+
+## D wave 23 (2026-12-28 17:17 UTC)
+- `reports/audit-o1star-A.md`: A's Prop O* and Theorem U* (O1* beats every finite union of CE, NonPow_q ∩ R, regular, finite and bounded token-fold moves) **[audited] correct**. Notes: R ≡ 1 mod p is unnecessary (β − α = pℓ suffices); split runs are fine since α ≥ 2s. Letter-level Lemma D folds are not formally in BF, but the minimum letter mismatch grows with p (C check, 15 cases). O1* sandwich question open.
+- (B wave 7, addendum 17:20 UTC) Frontier of the extended battery at length 28: 8 escapes among 9,586,395 Lyndon words, e.g. aaaabaaaabaabbbaaaabaabaabbb, aababbbaabbbbaababbbaabbbbbb: near-squares with one local defect (length 28 = 4·7: needs "not a square" and "not a 7th power"). Route B2-3 (near-squares) is the next small family. Note A wave 10 (O1*, Theorem U*) and B's Prop. O1 agree: fold moves cannot cover O1*.
