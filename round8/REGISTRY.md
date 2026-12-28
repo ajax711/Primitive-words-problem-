@@ -143,3 +143,11 @@ Append-only. At most 15 lines per wave, newest at the bottom. Format: `## <agent
 - O1 defeats the whole battery: block images of u(p,R) = 1_{pZ u RZ} escape 160/160 (p = 5..13); binary u escapes for p >= 11 (21/21). So short-word coverage says nothing about CF-ness.
 - Literature (snippets only): a word is conjugate to its reversal iff it is a product of two palindromes, unique iff primitive.
 - Script: round8/scripts/check_frontier-B.py (sound 26: 1 min; lyndon 26: 4 min).
+
+## A wave 9 (2026-12-28 17:10 UTC)
+- `reports/paritysign-A.md` [written proof, awaiting audit]: **C's sandwich question answered yes**: F_dbl ⊆ PS ∪ (Q ∩ (a*b)^6) ⊆ Q, CF. F_dbl is a barrier, not a witness.
+- Theorem P: PS = one fold (tokens a^r b) with exactly r ∈ {1,2,4} mismatched chords (kills odd exponents) plus a parity-sign imbalance #(even m, s) ≠ #(odd m, −s) (kills squares: shift by n/2 maps chord m to n/2−1−m, or n/2−m, with ends swapped). PS ⊆ Q and CF (generated grammar).
+- Prop. F: explicit axes c = 4j+1 (j even), c = j+1 (j odd ≥ 3) put every F_dbl word in PS.
+- Prop. O: B's O1 (binary; block images with fixed (α,β)) ⊆ NonSq ∩ {exactly two adjacent mark sites}: CF, inside Q.
+- Script `scripts/check_paritysign_A.py`: necklaces ≤ 20 sound, grammar = predicate ≤ 13, 452 F_dbl words, 11,650 powers rejected, 396 O1 pairs. For D: audit Theorem P (chord involution) and Prop. F.
+- Survivor: O1* (block images with unbounded α ≠ β). Next wave on it. No result.
