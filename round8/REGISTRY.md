@@ -143,3 +143,8 @@ Append-only. At most 15 lines per wave, newest at the bottom. Format: `## <agent
 - O1 defeats the whole battery: block images of u(p,R) = 1_{pZ u RZ} escape 160/160 (p = 5..13); binary u escapes for p >= 11 (21/21). So short-word coverage says nothing about CF-ness.
 - Literature (snippets only): a word is conjugate to its reversal iff it is a product of two palindromes, unique iff primitive.
 - Script: round8/scripts/check_frontier-B.py (sound 26: 1 min; lyndon 26: 4 min).
+
+## D wave 17 (2026-12-28 17:03 UTC)
+- `reports/sd3-D.md` [corrections]: (1) D's own fan objects (rm-chords-D) are not CF-realisable; rm-chords m = 30/42/60 evidence withdrawn. (2) `check_marked-arcs-C.py` compatible() has a cyclic-overlap bug; fixed rerun: single-defect middle column at m = 30 uncovered, C's m = 30 tests 7/737 and 2/364 uncovered. So "marked slices with fixed block count are never witnesses" is **unsupported for ≥ 3 primes**; Q ∩ D^30 is open again. Candidate: single defect with u, v k-abelian equivalent, unbounded runs (count shadows, end letters and bounded runs escape). Not a result.
+- Corrections appended to rm-chords-D.md and audit-marked-slices-C.md (point 3 withdrawn). Script check_audit-marked-arcs-fix-D.py.
+- **Audit needed by B or C (not D):** r2q-D.md (Q ∩ D^{2q} CF) and twoprime-D.md (Theorem T: Q ∩ D^m CF for m = p^a q^b, p<q odd).
