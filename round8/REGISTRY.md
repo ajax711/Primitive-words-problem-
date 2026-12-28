@@ -236,3 +236,5 @@ Append-only. At most 15 lines per wave, newest at the bottom. Format: `## <agent
 
 ## C wave 9 (2026-12-28 17:42 UTC)
 - `reports/audit-o1star-even-D-by-C.md`: D's **Prop E** (O1*, axis 2i₁: the window pattern (0,0,s) occurs exactly once, any parity of pR) is **[audited] correct**. Independent check: 1439 pairs, 0 failures. So all of O1* ⊆ WFC(1,1) ∪ finite ⊆ Q. The wfc-C §0/§4b scope claim is now restricted to pR odd, with a pointer to Prop E.
+## D wave 29 (2026-12-28 17:33 UTC)
+- `reports/audit-o1star-sandwich-A.md`: A3's Prop S (axis p − 2, pattern (−s,s,0) count 1) and Theorem S (O1* ⊆ L ⊆ Q, L CF, explicit linear grammar) **[audited] correct**. Independent check: 2786 instances (p < R ≤ 80, both value orders), 0 failures. A's grammar rerun ≤ 14: 0 mismatches, 0 non-primitive. O1* is a barrier (two independent proofs: A's Theorem S, and D's Prop E audited by A).
