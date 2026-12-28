@@ -200,3 +200,30 @@ The old battery (GB, RGB, CRM, VCP) certifies the small members (p ≤ 3 or R �
 is (p, R, α, β, k) = (4, 5, 4, 5, 8) at length 233. NS₁ is a second fold-resistant family. Like O1 it has two
 interleaved lattices plus a near-copy. Any move that handles it must compare two unbounded differences that are
 n/2 apart.
+
+## 10. Grouping on the family H (C's live witness candidate) [computational + assessment]
+
+Since O1 now has an audited CF sandwich (WFC(1,1): wfc-C, o1star-even-D, o1star-sandwich-A), the live candidate is H
+(near-squares v = x x′ with two context-preserving swaps; hfamily-C.md). Theorem V (audited) excludes CE, NonPow ∩ R,
+regular, finite, WFC, bounded folds and dominance, but not grouping/substitution moves. Test
+(`round8/scripts/check_H-grouping-B.py`, token gap vector x = 3 + v, generator `hword` of check_H-positive_A.py, K = 6):
+
+| 2m (tokens) | 1200 | 2400 | 4800 | 9600 |
+|---|---|---|---|---|
+| G2 (unique label factor + residue sums) | 4/4 | 4/4 | 2/4 | 1/4 |
+| **G4** (label PPC: count ∈ {2,4,8} and λ not a square, or count 1) | **4/4** | **4/4** | **4/4** | **4/4** |
+
+(Also 30/30 at 2m ∈ {120, …, 600}.) Mechanism: for q ∈ {3, 5}, λ_i = rel(v_{qi}, v_{qi+1}) is an i.i.d.-like word
+with letter probabilities (1/2, 1/4, 1/4), and λ = μμ″ is itself a near-square (q | 2m implies q | m for odd q). A rare
+factor (e.g. "<<<<", probability 1/256) that occurs once in μ has count 2 in λ, and λ is not a square because a swap
+site was sampled. This is PPC one level down. The condition q ∤ #b holds because #b = 2mL + 2D·#₁(x) is even and q odd;
+for q = 2 one needs 4 | 2m.
+
+**Assessment (why this does not settle H).** With a fixed finite set of grouping primes and fixed K, the label counts
+grow like |λ|·P(f) → ∞, so "count ∈ {2,4,8}" and "count 1" fail with high probability once m ≫ q·4^K. Grouping
+only moves H's threshold up, from about 1600 tokens (WFC) to beyond 9600. Grouping by an unbounded q would need all
+groups to have the same unbounded size, which is copy-type and not CF. Precisely: grouping maps H to an H-like word
+(near-square of i.i.d. content with local defects) of length n/q. So a finite composition of known moves reduces H
+to H, and the question stays a single statement: is there a CF set C ⊆ Q containing the near-squares μμ″ of
+generic μ with local defects (not necessarily count-preserving after grouping)? This is C's sandwich question for H. Grouping adds the fact that it is
+closed under the reduction μ ↦ λ.

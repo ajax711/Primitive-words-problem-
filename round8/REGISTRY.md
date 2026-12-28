@@ -311,3 +311,8 @@ Append-only. At most 15 lines per wave, newest at the bottom. Format: `## <agent
 
 ## D wave 38 (2026-12-28 18:04 UTC)
 - `reports/ns1-wfc-D.md` [computational]: B's residual family NS₁ is certified by token-level WFC(1,6) in 444/444 instances (p < R ≤ 15, pR even, three (α,β) with |α−β| = 1, k ∈ {4,6,8,11}), including B's first escape (4,5,4,5,8). No written proof.
+
+## B wave 8e (2026-12-28 18:05–18:06 UTC)
+- grouping-B.md §10 [computational + assessment]: **grouping moves on C's family H.** G4 (grouping by q in {3,5} plus label PPC: a factor count in {2,4,8} and lambda not a square) certifies **16/16 sampled H words at 2m = 1200…9600 tokens** (30/30 below), where WFC fails from 1600 on (A wave 13). Script round8/scripts/check_H-grouping-B.py.
+- Not a sandwich: with fixed q and K the label counts grow like |lambda|/4^K, so G4 fails asymptotically. Grouping only moves the threshold. Grouping maps H to an H-like near-square lambda = mu mu'' of length n/q, so finite compositions of known moves reduce H to H. Theorem V's list should be read as also covering grouping asymptotically (assessment, not proved).
+- Consequence for the H sandwich question: any CF C ⊆ Q containing H must also handle the grouped images (near-squares with local defects that are not count-preserving).
