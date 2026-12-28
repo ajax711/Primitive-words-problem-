@@ -67,7 +67,7 @@ With both repairs the lemma holds with the same width bound.
 So for odd n the shared-gap family F(n,p) is dead as a handle for the label target, including all odd n of the DCW counterexample.
 
 *Even n.* With beta = p^a, computation for all even n <= 6000 with omega >= 3 gives:
-- B+p12 fails for p = 2 and for p = 3: in this case the p-chord (n-d, n) and the partner arcs do not fit.
+- B+p12 fails for p = 2, for p = 3, and for p >= 5 only when R = 6: in these cases the p-chord (n-d, n) and the partner arcs do not fit.
 - A+p34 and B+p34 fail only for R = 6, and for p = 3 with R = 10.
 - The spike pattern always works.
 
