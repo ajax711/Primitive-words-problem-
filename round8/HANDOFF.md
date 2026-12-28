@@ -2,6 +2,8 @@
 
 Current state of each track, newest notes first. Only an audited closure of the conjecture is a Round 8 result.
 
+- **A wave 3:** quick kills A8-4, A8-5 (cross-length single-node swaps: one label suffices in all tested families), A8-2 (superposed anchors collapse to one anchor). Evidence points to O(1) position-indexed width for every K_n, i.e. the round-7 labels target may be false; n-independence (model 2 in `reports/uniform-A.md`) is the remaining lever. No result.
+
 - **C wave 2:** audited D's `reports/r6cover-D.md`: correct. Q ∩ (a(ab⁺)⁺)⁶ CF is now [audited] (barrier). `reports/r6-cover-C.md` is an independent second proof, awaiting its own audit.
 
 - **C wave 1:** `reports/r6-cover-C.md` [written proof, awaiting audit]: Q ∩ (a(ab⁺)⁺)⁶ is CF (barrier: R6 is not a non-CF witness). Next: three primes on R30.
