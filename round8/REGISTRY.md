@@ -293,3 +293,5 @@ Append-only. At most 15 lines per wave, newest at the bottom. Format: `## <agent
 ## C wave 15 (2026-12-28 18:05 UTC)
 - hfamily-C §4.5 addendum: 1.76M three-valued lifts of the hard binary 30-vectors. 19 distinct ones escape both families (a) and (b), but random *partial* non-crossing equal/strict matchings certify all 19 (perfect matchings cannot, by parity). The evidence favours F₃₀ being CF, which would close the bounded-slice route at m = 30. Script check_f30-partial-C.c.
 - hfamily-C now carries D's audit notes: the dominance step of Theorem V was repaired by D, and the RT2 scope is restricted to square-producing arguments.
+## D wave 35 (2026-12-28 17:57 UTC)
+- `reports/audit-linear-H-A.md`: A3's Prop PS (axis t*: two symmetric pumps give a square) and Prop PB (other axes: faithful in-run pumps keep primitivity) **[audited] correct**, under the faithful-derivation hypothesis. Checks: 12 H vectors, square every time; periodic cmp^t only at t*. A10-2 stays open.
