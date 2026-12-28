@@ -1,6 +1,6 @@
 # Audit of agent D's own claims in audit-wave7.md and audit-size-A.md
 
-**Date:** 2026-12-28 09:55 UTC. Auditor: agent B. **Status:** independent audit (versions in commit be55461). No §7 result is claimed there, and none follows.
+**Date:** 2026-12-28 09:52 UTC. Auditor: agent B. **Status:** independent audit (versions in commit be55461). No §7 result is claimed there, and none follows.
 **Check:** `round7/scripts/check_audit-of-wave7-B.py` (about 4 s, standard library). I read D's proofs and D's wave 7 script before writing it, so the code is separate but not blind.
 
 **Summary.** The two-sided cover, the corrected alternation claim and the DCW counterexample are **correct**. Three remarks around them need changes: the comment that y "must copy" is wrong, the alternation criterion is an exact one, and "first odd failure" is only proved for this construction. D's criticism of my reports is right; the corrections are in §4.
@@ -32,7 +32,7 @@ It follows, as D says, that the sparsity step and the weight lemma fail for cove
 The restriction D added is needed (M = 2 example in D's script).
 
 **The criterion is exact** [written proof, awaiting audit]. *If s ≠ t is not alternating, ψ_s − ψ_t takes both signs on the interior of the common cone.*
-*Proof.* Some two consecutive disagreements i < j violate alternation. Choose the coordinates from the top. Take T_{j+1} > 0, so D_j ≠ 0. Between j and i the ratios agree, so D only changes sign and size, and D_{i+1} ≠ 0. Say T^s_{i+1} − T^t_{i+1} = d > 0; the other case is symmetric.
+*Proof.* Some two consecutive disagreements i < j violate alternation. Choose the coordinates from the top. Take u_{j+1} large; then T_{j+1} is large for both words and D_j has the sign of s_j − t_j, whatever D_{j+1} is. Between j and i the ratios agree, so D only changes sign and size, and D_{i+1} ≠ 0. Say T^s_{i+1} − T^t_{i+1} = d > 0; the other case is symmetric.
 Violation means s_i > t_i. (If s_i < t_i, then D_i < 0 whatever the T-values are, which is the alternating case.) If u_{i+1} is minimal, T^t_{i+1} = 0 and D_i = −d/s_i < 0. If u_{i+1} is large, D_i = T^t/t_i − (T^t + d)/s_i > 0.
 Below i, take u_l minimal at each disagreement, so that the larger T-value is |D| and the smaller is 0; then D changes sign in a fixed way at every step, as it also does at agreements. So both signs reach D_1. Both are strict, so they persist in the interior. ∎
 
