@@ -39,7 +39,11 @@ All other windows of x and x′ coincide. ∎
 Check: `python3 round8/scripts/check_hfamily-C.py 10 12 3 150 1` reports H1 exponent 1, H2 True, H2′ True, and the
 pump-target exponents 2 and 3 used in §2.
 
-## 2. Theorem V [written proof, awaiting audit]
+## 2. Theorem V ([audited] by D in audit-hfamily-C.md, with one repair)
+
+*Audit note.* My dominance step below is vacuous: "+ at i is − at t − i" holds for every word, so it says nothing about the
+orientation of chords. D repaired it using Lemma B's half-arc distribution (audit-hfamily-C.md). The rest of the proof
+stands.
 
 **Move types** (each move is a language ⊆ Q):
 - (CE) subsets of {w : Σ_{|f|≤K} λ_f c_f(w) = ±1}, or of {w : the counts c_f(w) ≤ R (|f| ≤ K) have gcd coprime to |w|}.
@@ -143,7 +147,8 @@ sites, interchange, Bader–Moura) would therefore prove that NonSq is not CF. �
   The output primes must be unbounded along F. This is the brief's "two primes at once", sharpened to "unboundedly
   many primes, chosen by the grammar".
 
-**Corollary RT2 (H is not a negative-side witness for iteration-type arguments).** Iteration operations act on H words.
+**Corollary RT2 (H is not a negative-side witness for iteration-type arguments).** *(D's audit: what is proved is
+only that square-producing arguments are excluded, not every non-CF proof through H.)* Iteration operations act on H words.
 For an argument to succeed, the outputs would have to include odd-exponent powers. A word of H has random content x
 (G1, Lemma B), and an iteration lemma alters only boundedly many places, so it cannot make the word close to an odd
 power. The only non-primitive words reachable by repairing the two sites are squares, and Prop. RT excludes those.
@@ -211,7 +216,8 @@ shape needs a non-pumping operation. Script: scratch (f6.py), parameters as stat
   operations away from near-power words (4.2).
 - A valid proof needs an operation that is not an iteration property of CFLs, and the grammar has to choose its
   output prime.
-- I have not found such an operation. **The negative side has no live route from this session.** H stays an
+- I have not found such an operation. **Apart from the bounded-slice route F₃₀ (4.5), the negative side has no live
+  route from this session.** H stays an
   obstruction to all known positive move types (Theorem V), so the positive side needs a move outside those types:
   A3's "count equation folded into the non-square pairing" is the natural candidate.
 
