@@ -1178,3 +1178,6 @@ Theorem N1.
 
 ## Flexible contexts
 - [written proof] [Flexible contexts](reports/elastic-contexts.md) proves a zero for isolated interruptions with arbitrary padding if the participating variables support a common open interval of speeds. Includes phase buffers and an application to prefix-suffix dense linear languages. Written proof awaiting review. Run `python3 scripts/check_elastic_contexts.py`. Mixed speeds and branching remain.
+
+## Affine spines
+- [written proof] [Affine spines](reports/affine-spines.md) uses independent prime phases and local semilinear transfers to rule out any bounded number of approximately straight parse paths, even with arbitrary rotations, slopes and sublinear errors. Written proof awaiting review. Run `python3 scripts/check_affine_spines.py`. Unbounded changes of direction or branches remain.
