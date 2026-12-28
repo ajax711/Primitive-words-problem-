@@ -131,3 +131,58 @@ The vector-class equivalence and use of a prefix mismatch as an end
 mismatch in §3 rely on equal lengths. Section 1 applies without that
 hypothesis, but does not establish coverage. This report does not
 resolve the full marked slice or unrestricted Q.
+
+## 5. Unequal sections and a single changed section
+
+There is a useful extension independent of the solver. Fix any frame
+size s ≥ 1 and take r ≥ 2 copies of a frame of s sections. The section
+lengths **within a frame are arbitrary**. Replace one section in just
+one copy by any different section of the same length. One fixed CFL
+inside Q covers all these words simultaneously over all r, all frames
+and all allowed replacements, for the chosen s.
+
+We use the elementary fact that changing exactly one symbol of a proper
+power makes a primitive word, over any alphabet. Otherwise the two words
+have prime exponents p,q. If p=q, the Hamming distance is a multiple
+of p. If distinct, the two shifts by n/p and n/q are independent.
+At the changed site the other three corners obtained by these shifts
+are unchanged. Following the p equality in the old word, then the
+q equality in the new word, then the p equality in the old, then the
+q equality in the new shows that the changed site agrees as well.
+
+Let B be the common circle of section starts. The set of changed bits
+is nonempty and lies in one section of length L. Choose an axis c
+so that a point of c−B coincides with the first changed bit and its
+next point clockwise is at least L steps later. This is possible
+because c−B has the original multiset of gap lengths, including L.
+Consequently the sample sees **exactly one** changed bit. Before
+replacement the sample repeats a length-s list r times, since the
+frame translation preserves both the letters and the starts. The new
+sample is primitive by the elementary fact. Moreover the language
+of lists differing in exactly one bit from some s-block repeated at
+least twice is regular for fixed s (finite union over the blocks,
+tracking phase and mismatch count). Apply §1 with this language.
+
+More generally, if only one residue class of sections modulo s varies
+and the varying sections have equal length, choose a column in these
+sections. Under a spacing condition an axis can isolate that column in **every** frame by
+placing the reflected copy of the active section's gap appropriately.
+For precision, in the quotient circle of one frame the reflected
+boundary set must meet the active interval at the chosen offset and
+nowhere else. This is guaranteed when the two neighboring reflected
+gaps at the chosen point are both at least L. A single gap of length
+L alone need not suffice for an interior offset. Under the two-gap
+condition the sample has one potentially nonconstant residue class.
+If its length-r column is primitive, so is the sample. Any symmetry
+must preserve the unique nonconstant residue class, thus advance by
+a multiple of s, then preserve the column. This gives another CF
+sandwich when s and r are fixed.
+
+Finally for **fixed m=sr** a single replacement of different length
+also has a CF sandwich. The length tuple differs in exactly one
+coordinate from a power, so is primitive. Use the fixed-m length test
+of [all counts](all-counts.md), mapping each tagged section to one
+marker and a unary tally of its length. This is a finite-state
+transduction and primitive length tuple implies primitive word.
+Together these arguments cover a single arbitrary section change
+in any repeated tuple for fixed m, without a common length assumption.

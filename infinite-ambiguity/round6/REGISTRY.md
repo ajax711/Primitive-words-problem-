@@ -1190,3 +1190,6 @@ Theorem N1.
 
 ## Reflected columns
 - [written proof] [Reflected columns](reports/reflected-columns.md) gives a uniform CF test covering interior single-defect columns at all section counts. With 1,620 disjoint and 1,680 shared clauses Z3 rules out a missed equal-length primitive 30-section word. Written proof plus solver check awaiting review. Run `python3 scripts/check_reflected_columns.py` with z3-solver. Unequal lengths remain.
+
+## Full 30-section slice
+- [written proof] [Full 30](reports/full30.md) proposes a CF proof for the complete 30-section marked slice, including unequal lengths. Uses reflected-columns §5 and Round 8 R6. Z3 returned unsat on both cases. Run `python3 scripts/check_full30.py`, `python3 scripts/check_reflected_columns.py` and `python3 scripts/check_reflected_defect.py`. Written proof and solver checks awaiting independent audit.
