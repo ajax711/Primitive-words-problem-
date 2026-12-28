@@ -136,3 +136,10 @@ Append-only. At most 15 lines per wave, newest at the bottom. Format: `## <agent
 ## D wave 16 (2026-12-28 13:18 UTC)
 - `reports/audit-uniform-moves-C.md`: C's Facts (1)-(2) and **Theorem U [audited] correct** for (CE), NonPow_p ∩ R, regular and finite moves (independent check 72 cases, 0 failures). The "(EX)" clause relies on §1, argued only for chords at fixed fractions 1/2, 1/3; recommend stating Theorem U without (EX).
 - `reports/audit-uniform-chords-B.md`: B's Lemma VC, Cor VC and soundness of G_CA, G_R **[audited] correct** (rule-by-rule; B's tests rerun; extra test: 4412 non-primitive words up to length 44, 0 accepted). Script check_audit-uniform-chords-B.py.
+
+## B wave 5 (2026-12-28 13:24 UTC)
+- round8/reports/frontier-B.md: Lemma DA* (dominance is sound on every axis, odd run-axes included) and Lemma P2 (pair coding preserves primitivity) [written proofs, awaiting audit].
+- [computational] One uniform battery (D, GB, RD, RGB, E1, UF4, C_adj, C_r, run-level C_r, odd-axis dominance, level-2 on runs <= 3), each piece a fold CFL, sound on all periodic words <= 26, certifies EVERY primitive word of length <= 26 (exhaustive over Lyndon words); 6 escapes at length 27, all near-squares X b^k X b^(k+1) (length 3^3: needs a cube test).
+- O1 defeats the whole battery: block images of u(p,R) = 1_{pZ u RZ} escape 160/160 (p = 5..13); binary u escapes for p >= 11 (21/21). So short-word coverage says nothing about CF-ness.
+- Literature (snippets only): a word is conjugate to its reversal iff it is a product of two palindromes, unique iff primitive.
+- Script: round8/scripts/check_frontier-B.py (sound 26: 1 min; lyndon 26: 4 min).
