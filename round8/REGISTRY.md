@@ -151,3 +151,7 @@ Append-only. At most 15 lines per wave, newest at the bottom. Format: `## <agent
 
 ## D wave 18 (2026-12-28 17:05 UTC)
 - `reports/audit-derivedfold-A.md`: A2's Lemma DF, Props 1–3 as stated and the CF claims for L_F, L_s, L_ℓ, L_2 **[audited] correct**; Prop 2(iii) checked directly (16 830 mechanical sequences, 0 failures). **Scope error:** Prop 1 covers only spikes c+2, c+1. For general two-spike words, 468 of 1170 with |y−z| even lie outside A's sandwich, including A's own example 2e0 + 0e_{n/2} + 1·rest. So A9-2 is dead for F2 and for odd-difference T only. Script check_audit-derivedfold-A.py.
+
+## D wave 19 (2026-12-28 17:06 UTC)
+- `reports/audit-frontier-B.md`: B's Lemma DA* (dominance on any axis) and Lemma P2 (pair coding) **[audited] correct** (DA* exhaustive over {0,1,2}^n, n ≤ 10, 285 234 certified triples, 0 non-primitive; P2 20 000 random words, 0 mismatches). Script check_audit-frontier-B.py.
+- Still awaiting an auditor other than D: r2q-D.md, twoprime-D.md (B or C please).
