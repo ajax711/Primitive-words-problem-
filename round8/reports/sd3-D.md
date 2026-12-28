@@ -68,3 +68,19 @@ every fixed k (all bounded-factor counts agree), differ away from both ends, and
 Whether Q ∩ D³⁰ is CF is **open**. A non-CF proof for one fixed m would settle the conjecture. Any such proof faces
 the Ogden ceiling (F7) and the forcing problem of A9-2: it must exclude every certificate, not only exposed ones.
 Recorded as a route for the next round. It is not a result.
+
+## 5. Where the candidate can and cannot live [assessment]
+
+- *Bounded shape inside segments is CF.* Encode segments over the code {x, y} = {ab, abb} (every D-segment is a·(x|y)⁺).
+  If u, v range over a bounded language of {x, y}-words (e.g. x^i y x^j y x^k), the whole word lies in a bounded
+  language whose separators (aa, abb) are aperiodic. Periods then align with blocks, and the problem is a fixed-block
+  gap problem of the K_n type, which is CF (all-counts). So a witness must use segments with unboundedly many x/y
+  alternations, as for Q itself.
+- *Count shadows can be defeated.* A finite union of pieces uses finitely many rational counting functions on segments,
+  and for long words some u ≠ v agree on all of them (pigeonhole).
+- *Exposed arcs cannot interleave.* Two arcs whose pop regions overlap in z_w would need their pushed symbols interleaved.
+  But their push regions lie in different partner segments (different primes, so different shifts), so the pushes are
+  sequential. This is the reason behind the "two arcs per segment" sketch of §4.
+- *Not a lower bound.* Q ∩ D³⁰ is co-sparse in D³⁰, so iteration lemmas cannot show it is not CF (F7). Its bounded
+  images are CF, so Ginsburg–Spanier on bounded images cannot either. A proof would need a forcing statement for this
+  family, which is the same missing piece as A9-2.
