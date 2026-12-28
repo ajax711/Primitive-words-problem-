@@ -227,3 +227,14 @@ groups to have the same unbounded size, which is copy-type and not CF. Precisely
 to H, and the question stays a single statement: is there a CF set C ⊆ Q containing the near-squares μμ″ of
 generic μ with local defects (not necessarily count-preserving after grouping)? This is C's sandwich question for H. Grouping adds the fact that it is
 closed under the reduction μ ↦ λ.
+
+## 11. Frontier of the extended battery (check_frontier-B.py with PPC) [computational]
+
+`python3 check_frontier-B.py lyndon 30 28` (from round8/scripts) printed:
+```
+28 9586395 escape: 0 [] 397s
+29 18512790 escape: 0 [] 854s
+30 35790267 escape: 0 [] 2328s
+```
+So the battery U.CF_CERTS + CRrun, ODD, LV2, CRM, VCP, PPC, a finite union of sound CF languages, certifies every primitive
+binary word of length ≤ 30. Soundness: `check_frontier-B.py sound 30`: 68,154 periodic words, 0 accepted.

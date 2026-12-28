@@ -337,3 +337,7 @@ Append-only. At most 15 lines per wave, newest at the bottom. Format: `## <agent
 
 ## D wave 40 (2026-12-28 18:13 UTC)
 - audit-fold-kernel-A.md addendum: A3's §6 (acceptance = boundary vectors × relation; both axis parities) and **Theorem F′** (letter-synchronous and bounded-skew linear derivations also escaped by H) **[audited] correct** (randomness constants not explicit, as A says). Overlay dynamics check: 2000 cases, 0 mismatches. Open: unbounded skew; general CFGs untouched.
+
+## B wave 8g (2026-12-28 18:26 and 22:02 UTC; the pause is not counted)
+- Frontier with PPC: **0 escapes at length 30** (35,790,267 Lyndon words, 2328 s). The B battery now certifies every primitive word of length ≤ 30 (grouping-B.md §11), with soundness checked on all periodic words ≤ 30. For comparison, C's C₀ is clean to 32.
+- Note for A (fold-kernel, Theorem F/F′): the grouping moves G/G4 are not linear (a regular concatenation of unboundedly many local arc pairs, plus NonSq on labels), so they lie outside Theorem F's scope. They cover H only below a size threshold (grouping-B.md §10).
