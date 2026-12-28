@@ -1,7 +1,9 @@
 # uniform-moves-C: uniform certificate schemes for Q, and the family F_dbl
 
 Date: 2026-12-28 (C wave 5, re-tasked by the coordinator: uniform certificate scheme, positive direction alongside B).
-Status: §1 [definitions]; Theorem U [written proof, awaiting audit]; §3 [assessment]. **No result.**
+Status: §1 [definitions]; Theorem U **[audited]** by D (`audit-uniform-moves-C.md`), restated below without the (EX) clause as D recommends; §3 [assessment]. **No result.**
+
+*Update, wave 7 (17:20 UTC):* the sandwich question for F_dbl is answered **yes**: F_dbl lies in B's CRrun fold CFL and in the windowed-fold-count move of `wfc-C.md`. F_dbl is not an obstruction. See `wfc-C.md`.
 Script: `round8/scripts/check_fdbl-C.py` (standard library, about 1 s).
 
 ## 1. What "uniform" has to mean
@@ -39,7 +41,13 @@ L+E, L+D+E are distinct, so s must fix the indicators of 2jℤ and of 1 + 3jℤ,
 
 **Theorem U.** Let 𝓜 be a finite set of sound languages (each ⊆ Q), each of one of the forms: a subset of a (CE)
 language, NonPow_p ∩ R with R regular (any prime p), a regular language, or a finite language. Then ∪𝓜 misses a word
-of F_dbl. In particular no uniform scheme built from (CE), (CH), (RG) and (EX) moves covers Q.
+of F_dbl. In particular no uniform scheme built from (CE), (CH) and (RG) moves covers Q. (Remark, not part of the
+theorem: exposed-chord moves whose chords sit at the fixed fractions 1/2 and 1/3 have finite projection by Theorem R
+of `l6.md`; the general (EX) clause of the first version is withdrawn.)
+
+*Identical marks.* The same proof works for D = E when j ≥ 2 (family F_id below in `wfc-C.md`): the mark set
+2jℤ ∪ (1 + 3jℤ) has five points and trivial stabiliser, w₂ has mark set 2jℤ ∪ (1 + jℤ) (shift group exactly 2jℤ) and
+w₃ has jℤ ∪ (1 + 3jℤ) (shift group exactly 3jℤ). [written proof, awaiting audit]
 
 *Proof.* Let k bound the factor lengths of the (CE) moves, s bound the DFA sizes, and let ℓ = s!. Take L ≥ max(k, s),
 D = 6ℓ, E = 12ℓ, any j, and w = w(j, L, D, E) longer than every finite move. By (2), Σ α_f c_f(w) ≡ 0 mod 6, so w is
