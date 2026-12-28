@@ -118,7 +118,7 @@ designed by B2, so this is free. §10.2 and §11 are experiments/assessment; not
   difference in X (X₀ vs X₁) and in Z (resp. Y) kills the α and β terms and leaves γ·Σ_{t+j=u} Δ_t Δ_j = γ·[x^u]Δ², with
   u = d − 1 − s ∈ [0, d − 1] from Z and u = 2d − 1 − s ∈ [d, 2d − 1] from Y (the index constraints s + t < d, resp. ≥ d,
   coincide with 0 ≤ j ≤ d − 1). The top coefficient [x^{2q}]Δ² = Δ_q² = 1, so γ = 0. The non-abelian remark holds for
-  every abelian homomorphic image. Check:  and  (all g over ℤ₂, ℤ₃, all pairs, d ≤ 6
+  every abelian homomorphic image. Check: `check_audit_NN_D2.py 2 6` and `check_audit_NN_D2.py 3 4` (all g over ℤ₂, ℤ₃, all pairs, d ≤ 6
   resp. 4): no neutral pair whenever γ ≠ 0.
 - The "Meaning" paragraph (alphabet-alone designs cannot settle the offset lemma; reduction to (MP)) is an assessment
   built on NN and Prop RC; the implication "full neutrality fails ⇒ some offset carries a genuine group fold" is
