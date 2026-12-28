@@ -196,3 +196,61 @@ Bool(OCL) [the last claim is an assessment, not checked].
 The same argument works for any class X whose members are *constant* on φ(B′^m) for some B′ inside every large block
 alphabet that has a common first half. So the real target is a class where neither constancy nor bounded certificates
 are known: concatenations with offsets (§3, §5).
+
+## 7. Rigid versus soft comparisons: why no obstruction CFL turned up (B wave 12)
+
+The test cases split into two kinds.
+
+**(a) Rigid (equality) comparisons, killed by block design.** Mirror factors are the rigid comparisons a CFL can make
+at arbitrary offsets. They are palindromes u = u^R and swap-mirrors u = swap(u^R).
+*Marker fact [computer-verified finite check].* For B = {1101100010, 0111000010}, no cyclic word of B^m (m ≥ 2) has a
+mirror factor of either kind of length ≥ 8.
+*Proof.* Mirror factors are hereditary: deleting the first and last letter keeps the property. So a long one
+contains one of length 8 or 9. That factor lies inside two consecutive blocks (d = 10), and all four 2-block windows
+occur in the words of B^5 that were checked (`check_blockcert-marker-B.py 10 5 1500 1` prints the pair and the
+maximum 7, also at m = 7, 9). ∎
+So on this B, Pal, Pal·Pal, Cyc(Pal), "has a mirror factor of length ≥ n/2" and their swap versions are empty or
+constant from small m on. Ratio-2 mirrors (x_i = y^R_{2i}, the simplest drifting comparison) are bounded by l ≤ 6 on
+the same B for m ≤ 7 [computational only; this property is not hereditary, so there is no finite-check proof].
+
+**(b) Soft (group-valued) comparisons become all-positive.** For L_odd·L_odd (S₃ fold products), the fraction of
+positive words on random two-block B grows towards 1 with d and m (`check_blockcert-soft-B.py`; mean 0.54 at d = 6,
+m = 4; 0.98 at d = 32, m = 8; at d = 32 between 1 and 3 of 12 alphabets are all-positive at every m tested). Heuristic:
+there are about dm/2 cuts, and each is good with probability 1/36. The fillings cannot spoil all cuts at once, so
+large blocks make soft languages constant. Lemma FO also makes one chosen offset uniform. [assessment, no proof]
+
+**What a genuine obstruction would need.** A CFL whose comparisons are rigid at unboundedly many offsets and
+cannot be killed by any block alphabet. In a CFL, rigid comparisons are nested equalities: mirrors with bounded
+drift rates, killable by markers in the cases tested. Constituent boundaries fixed by patterns lie at boundedly many
+offsets. Boundaries fixed by length arithmetic lie at offsets in (1/D)·d·ℤ for a bounded D (semilinearity). So in
+every case I could construct, the offsets that matter form a bounded set, and Lemma FO applies. Turning this into a
+proof is the **offset-reduction lemma** of §5. Proving it for general CFLs would, by Section 2 of the paper and
+Lemma 4, prove that Q is not CF. So it is as hard as the conjecture, and I have no proof.
+
+**Exact unresolved lemma (stated for D/A/C):** for every CFG G there is a block alphabet B (|B| ≥ 2) and a bounded
+set S* of offsets such that every z ∈ φ⁻¹(L(G)) ∩ B^m has a derivation all of whose constituent boundaries, except
+boundedly many, lie at offsets in S*. Together with Lemma FO extended to nested constituents, this gives Theorem 3
+for CFLs.
+
+## 8. The offset obstruction is self-similar across scales [assessment, with one exact computation]
+
+Try to push Lemma FO to *all* offsets.
+1. **Periodic common part.** Take P periodic with a small period π. Then the windows P[s:s+v] take only π values, so
+   all offsets in [0, d − 2v] need only |M|^{2π} colours (full φ_s, ψ_s; the fold's centre falls in one block, which
+   the certificate can fix instead of colouring truncations). Pigeonhole works once v > 2π log₂|M|. This leaves the
+   **bad offsets** (d − 2v, d), where V_X meets V_Y directly: a bounded set of 2v offsets.
+2. **Bad offsets carry more colour than the variable part.** At a bad offset the variable parts interact pairwise. The
+   colour of a pair (V, V′) over the 2v bad offsets lies in M^{Θ(v)}, i.e. Θ(v log|M|) bits, while V has only v bits.
+   Moving V (e.g. to the middle of the block, or to two places) only moves the bad window (to s ≈ 2a − d, a₁ + a₂ − d, …).
+3. **One scale up.** At a fixed bad offset, membership of a prefix is a fold condition on the *block* sequence (pairs
+   (z_k, z_{j−k−1}) coloured in M). So φ⁻¹(·) restricted to that cut is an even-linear language over B. Theorem EL at
+   the next scale (super-blocks of B-blocks with a common first half) makes it uniform. The super-blocks then have
+   their own offsets (cuts at block positions inside super-blocks), and the same obstruction reappears. Uniformity
+   at every scale would need unbounded depth, i.e. unbounded block length, which is incompatible with Theorem 3.
+
+So a positive proof cannot come from uniformity alone. It needs, at the bad offsets, either the paper's device
+(random prescriptions on residues so that every repeated pattern has a successful trial, Lemma 9), or the soft/rigid
+dichotomy of §7 (rigid ⇒ killable, soft ⇒ eventually all-positive). Lemma 9 handles additive counter weights. For
+non-commutative interactions (group-valued pair colours) I see no analogue, because the effect of a prescribed letter
+depends on the unprescribed letters around it. This is where I stop. The open lemma is the offset-reduction lemma of
+§5/§7, and its hardest instance is a finite-index CFL with group-valued pair interactions at bad offsets.
