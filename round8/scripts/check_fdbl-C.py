@@ -38,3 +38,19 @@ for j in (1,2,3,4,5):
               if is_pow(w2,p) and not is_pow(w2,3): ok=False
       if not ok: bad+=1; print('FAIL',j,L,D,E)
 print('F_dbl checks',tot,'fail',bad)
+
+# Identical marks (D = E), j >= 2: same pumps.
+bad=tot=0
+for j in (2,3,4,5,6,7):
+  for L in (3,4):
+    for D in (6,12):
+      E=D; r=vec(j,L,D,E); w=word(r); tot+=1
+      ok=is_prim(w)
+      g=0
+      for v in cyc_counts(w,L).values(): g=gcd(g,v)
+      ok&= g%6==0
+      w2=word(vec(j,L,D,E,[(i,E) for i in range(6*j) if (i-1)%j==0 and i%(3*j)!=1]))
+      w3=word(vec(j,L,D,E,[(i,D) for i in range(6*j) if i%j==0 and i%(2*j)!=0]))
+      ok&= is_pow(w2,3) and not is_pow(w2,2) and not is_pow(w2,9) and is_pow(w3,2) and not is_pow(w3,3) and not is_pow(w3,4)
+      if not ok: bad+=1; print('FAIL id',j,L,D)
+print('F_id (identical marks) checks',tot,'fail',bad)

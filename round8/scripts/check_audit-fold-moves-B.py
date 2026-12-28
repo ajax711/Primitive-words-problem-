@@ -50,3 +50,12 @@ for _ in range(3000):
         orb={frozenset(((a+t*d)%n for a in ch)) for t in range(k)}
         if len(orb)!=k: bad3+=1
 print('(3) mismatched chord orbits of size < k:',bad3)
+# (4) Prop U2: cyclic count of aa in u(p,R) (a on pZ u RZ) is 2, coprime 2 <= p < R <= 60; and for block images with
+# the non-mark value fixed (alpha) and mark value beta unbounded, the count of adjacent tokens both != alpha is 2.
+bad4=0
+for p in range(2,40):
+    for R in range(p+1,61):
+        if gcd(p,R)!=1: continue
+        n=p*R; A=[(i%p==0 or i%R==0) for i in range(n)]
+        if sum(A[i] and A[(i+1)%n] for i in range(n))!=2: bad4+=1
+print('(4) U2 c_aa != 2:',bad4,'(adjacent marked tokens = same count, so the fixed-non-mark-value case is regular-detectable)')

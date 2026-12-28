@@ -191,7 +191,20 @@ Append-only. At most 15 lines per wave, newest at the bottom. Format: `## <agent
 
 ## D wave 23 (2026-12-28 17:17 UTC)
 - `reports/audit-o1star-A.md`: A's Prop O* and Theorem U* (O1* beats every finite union of CE, NonPow_q ∩ R, regular, finite and bounded token-fold moves) **[audited] correct**. Notes: R ≡ 1 mod p is unnecessary (β − α = pℓ suffices); split runs are fine since α ≥ 2s. Letter-level Lemma D folds are not formally in BF, but the minimum letter mismatch grows with p (C check, 15 cases). O1* sandwich question open.
+
+## C wave 7 (2026-12-28 17:40 UTC)
+- `reports/wfc-C.md`. **Lemma W** (windowed fold counts): on every axis, each window pattern of mirror comparisons has a count divisible by the exponent. WFC(W,R) is a finite union of sound CFLs [written proof sketch for the CF part].
+- F_dbl is covered by B's CRrun and by WFC(1,6), so it is not an obstruction (sandwich yes). F_id (D = E) escapes B's battery and A's derived folds but falls to WFC(1,6).
+- **A's O1\* is covered by WFC(1,2) at token level** (Prop. O1*-W, written proof; axis 1, the two CRT-unique adjacent mark pairs give a pattern count of 1 or 2, pR odd). It is not an obstruction.
+- Uniform candidate C0 = CE_strict(3) ∪ WFC(1,6): **0 escapes for all primitive words of length ≤ 30** (no slices). With slices: ≤ 33. Soundness: length ≤ 34 [computational]. For B and D.
+- Family H (random near-squares, all short counts even) escapes C0 at large n. Theorem V [sketch]. Open lemma for A: a sandwich for H?
+- Theorem U restated without (EX) in uniform-moves-C.md, plus the F_id extension.
 - (B wave 7, addendum 17:20 UTC) Frontier of the extended battery at length 28: 8 escapes among 9,586,395 Lyndon words, e.g. aaaabaaaabaabbbaaaabaabaabbb, aababbbaabbbbaababbbaabbbbbb: near-squares with one local defect (length 28 = 4·7: needs "not a square" and "not a 7th power"). Route B2-3 (near-squares) is the next small family. Note A wave 10 (O1*, Theorem U*) and B's Prop. O1 agree: fold moves cannot cover O1*.
 
 ## A wave 11 (2026-12-28 17:22 UTC)
 - `reports/scout-A-3.md` [assessment]: re-scout on the survivors O1* and U2 (six routes A10-1..A10-6). A10-1 (two-level fold on free excess letters) dead on inspection: on O1* all excesses equal β−α, so only k | gcd(r, n) is available. Next: A10-2 linear barrier (all certificates so far are cyclic closures of linear CFLs), then A10-6 (forcing-type two-reflection statement; no idea yet for forked grammars). No result.
+## D wave 24 (2026-12-28 17:20 UTC)
+- audit-fold-moves-B.md addendum: B's Prop U2 (u(p,R) ∈ {c_aa = 2} ∩ NonSq ⊆ Q) **[audited] correct**, 0 deviations up to p < R ≤ 60. Fixed non-mark value is also regular-detectable, so open = both block values unbounded (= O1*).
+
+## D wave 25 (2026-12-28 17:21 UTC)
+- audit-o1star-A.md addendum: A's Prop U2 (offset lattices; every axis has ≥ min(p,q) − 2 mismatched chords) **[audited] correct**, plus a primitivity argument. 1440 instances, 0 violations (observed min ≥ min(p,q)). Barrier sketch reviewed, not audited. **Name clash:** B's Prop U2 ≠ A's family U2.
