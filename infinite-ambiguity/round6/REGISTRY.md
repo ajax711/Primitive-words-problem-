@@ -1175,3 +1175,6 @@ Theorem N1.
 
 ## Stack cost
 - [written proof] [Stack cost](reports/stack-cost.md) extends the one-counter certificate argument to arbitrary path endpoints. Semilinearity forces linear prediction errors on every accepting run on a high-rate block domain, for any fixed finite stack predictors and fixed buffering. Written proof awaiting review. Run `python3 scripts/check_stack_cost.py`. Errors may occur at different times, and the domain depends on the predictors.
+
+## Flexible contexts
+- [written proof] [Flexible contexts](reports/elastic-contexts.md) proves a zero for isolated interruptions with arbitrary padding if the participating variables support a common open interval of speeds. Includes phase buffers and an application to prefix-suffix dense linear languages. Written proof awaiting review. Run `python3 scripts/check_elastic_contexts.py`. Mixed speeds and branching remain.
