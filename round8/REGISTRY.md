@@ -166,6 +166,10 @@ Append-only. At most 15 lines per wave, newest at the bottom. Format: `## <agent
 ## D wave 20 (2026-12-28 17:09 UTC)
 - `twoprime-D.md` §6 [written proof, awaiting audit; uses r2q-D]: **Theorem T′: Q ∩ D^m CF for m = 2^a q^b.** With Theorem T and r2q: Q ∩ (a(ab+)+)^m is CF for every m with ω(m) ≤ 2. Proof: residue classes mod m/(2q) are copies of Z_{2q}; a primitive class gives an r2q pattern, otherwise a diameter and a short q-chord in different classes give a disjoint non-crossing pair. Model check m = 12…54, 0 uncovered. Three primes stay open (sd3-D).
 
+## A wave 10 (2026-12-28 17:15 UTC)
+- `reports/o1star-A.md`: survivor **O1*** = block images of u(p,R) = 1_{pZ ∪ RZ} with unbounded α ≠ β. Prop. O* [proof + check]: every axis has r ∈ {0, p−1, R−1, p+R−3} mismatched chords; a single fold leaves exponents dividing gcd(p−1, R) or gcd(R−1, p); two folds (c = p and c = R) are needed.
+- Theorem U* [written proof, awaiting audit]: O1* is missed by every finite union of CE, NonPow_q ∩ R, regular, finite and bounded-fold moves (Lemma D/DF, PS, B's G_CA/G_R). Pumping targets: the R-th power image of 1_{pZ} and the p-th power image of 1_{RZ}; CE killed by R ≡ 1 mod p.
+- Sandwich question for O1* is now the open non-CF route of track A. Script `scripts/check_o1star_A.py` (5 s). No result.
 ## D wave 21 (2026-12-28 17:13 UTC)
 - `reports/audit-paritysign-A.md`: A's Theorem P (PS ⊆ Q, PS CF), Prop F, Corollary (F_dbl ⊆ PS ∪ (Q∩(a*b)^6) ⊆ Q) and Prop O **[audited] correct**. Own PS implementation: 21 215 proper powers, 0 accepted; F_dbl j = 2…30 on A's axes, 87/87. So F_dbl is a barrier.
 - Correction to D wave 18: the general two-spike T family **is** sandwiched. B's dominance DA* (axis i ↦ n/2 − i) certifies 3990/3990 vectors, including the even-difference words A's union misses. Forcing is false for all of T, via DA*. Addenda in both audits.
