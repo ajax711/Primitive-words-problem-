@@ -102,3 +102,6 @@ Append-only. At most 15 lines per wave, newest at the bottom. Format: `## <agent
 
 ## A wave 6 (2026-12-28 13:00–13:03 UTC)
 - `reports/windows-A.md`: Prop. WI — for n with Σ_p(n/p+D_p) ≤ n (size-A Thm 5 class), the chord for the t-th prime can be put in a fixed window W_t ((i) [written proof, awaiting audit], from the audited density lemma), so primitive W_n vectors get a position-indexed grammar of absolute-constant width ((ii) [proof sketch]): the window index replaces DC's subset labels. More evidence for Conjecture W* (labels target false). Outside-W_n remains open. No result.
+
+## A wave 7 (2026-12-28 13:04–13:08 UTC)
+- `reports/model2-A.md` [assessment]: in the uniform interval model (n-independent label languages) the length-encoding and window tricks fail (a node knows n only through divisors of its own length). Open kill test: does the two-spike family T need unbounded width with binary rules in model 2? This would be the first separation of model 2 from model 1, not a CFG lower bound. No result.
