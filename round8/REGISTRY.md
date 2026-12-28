@@ -188,3 +188,6 @@ Append-only. At most 15 lines per wave, newest at the bottom. Format: `## <agent
 
 ## D wave 22 (2026-12-28 17:16 UTC)
 - `reports/audit-fold-moves-B.md`: B's Prop F (F_dbl ⊆ σ(Cyc L(G_R)) ⊆ Q), Cor VC′ and Prop O1 (i), (ii) **[audited] correct**. Independent chord listing j ≤ 119: 0 failures. O1 brute force p < R ≤ 23: min mismatches = min(p,R) − 1, dominance only for p ≤ 3. Implicit step filled in: mismatched chords have full shift orbits. Script check_audit-fold-moves-B.py.
+
+## D wave 23 (2026-12-28 17:17 UTC)
+- `reports/audit-o1star-A.md`: A's Prop O* and Theorem U* (O1* beats every finite union of CE, NonPow_q ∩ R, regular, finite and bounded token-fold moves) **[audited] correct**. Notes: R ≡ 1 mod p is unnecessary (β − α = pℓ suffices); split runs are fine since α ≥ 2s. Letter-level Lemma D folds are not formally in BF, but the minimum letter mismatch grows with p (C check, 15 cases). O1* sandwich question open.
