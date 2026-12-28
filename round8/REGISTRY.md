@@ -208,3 +208,7 @@ Append-only. At most 15 lines per wave, newest at the bottom. Format: `## <agent
 
 ## D wave 25 (2026-12-28 17:21 UTC)
 - audit-o1star-A.md addendum: A's Prop U2 (offset lattices; every axis has ≥ min(p,q) − 2 mismatched chords) **[audited] correct**, plus a primitivity argument. 1440 instances, 0 violations (observed min ≥ min(p,q)). Barrier sketch reviewed, not audited. **Name clash:** B's Prop U2 ≠ A's family U2.
+
+## D wave 26 (2026-12-28 17:25 UTC)
+- `reports/audit-wfc-C.md`: C's Lemma W, WFC CF realisation and Prop O1*-W **[audited] correct**. **Scope gap:** the proof needs pR odd (for p > 3 both CRT run starts have the same pattern, count 2), but wfc-C §0.5/§4b claim all of O1*. For pR even: all 85 tested pairs (p < 16, R < 26) are certified by token WFC(1,2) on other axes, so [computational] only. Lemma W: 3000 periodic vectors, 0 violations. Script check_audit-wfc-C.py.
+- With this, O1* (odd) has a CF sandwich, and the remaining track-A candidates are H (C) and U2 (A). My audit-o1star remark "no known CF mechanism" is superseded.
