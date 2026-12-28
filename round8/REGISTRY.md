@@ -334,3 +334,6 @@ Append-only. At most 15 lines per wave, newest at the bottom. Format: `## <agent
 - fold-kernel-A.md §§6–8. (i) Acceptance = σ_P · R(chords) · γ_C, with boundary vectors that depend only on the fixed tokens, which are the same for w and w^k. (ii) The fold of w^{2N+1} was derived for both axis parities (t odd: block s s̄, no c's); 313/313 token and 374/374 letter checks.
 - **Theorem F′** [written proof, constants not explicit]: letter-synchronous folds and all bounded-skew linear derivations are also escaped by H. Overlay Markov chain Δ, monoid of closed paths at Δ* in each closed class, Lemma K there. check_overlay-chain_A.py.
 - Open (handover in §8): unbounded-skew linear derivations. Audit requested for F′ and §6 (D).
+
+## D wave 40 (2026-12-28 18:13 UTC)
+- audit-fold-kernel-A.md addendum: A3's §6 (acceptance = boundary vectors × relation; both axis parities) and **Theorem F′** (letter-synchronous and bounded-skew linear derivations also escaped by H) **[audited] correct** (randomness constants not explicit, as A says). Overlay dynamics check: 2000 cases, 0 mismatches. Open: unbounded skew; general CFGs untouched.

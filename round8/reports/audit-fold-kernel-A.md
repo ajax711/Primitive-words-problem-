@@ -45,3 +45,34 @@ non-CF statement, and A states this scope correctly.
    token-synchronous linear derivations. It says nothing about general CFGs.
 
 (linear-H-A.md Props PS and PB were audited earlier: `audit-linear-H-A.md`, correct under the faithful hypothesis.)
+
+## Addendum: §6–7 (A wave 16), Theorem F′
+
+**Verdict: correct** ([audited]) at the level of detail written. A labels the randomness constants "not explicit",
+and that label is accurate. §8 (unbounded skew) is a handover and not audited.
+
+1. *§6 (i), (ii).* Acceptance is σ_P · R(chords) · γ_C, where the boundary vectors depend only on the fixed
+   tokens, and these are shared by w and w^k. This is what point 2 above uses. The t-odd fold (block s s̄, no c's)
+   is part of my 3000-case brute force. Correct.
+2. *Overlay chain.* Between events the chords are (a,a). At an event the side that hits b resets its offset to
+   (next run + 1), and the other side's offset is |Δ_old|; both reset when Δ = 0. So the state pair, and hence the
+   chord sequence, is a function of the labelled Δ-path (A's statement). Check: 2000 random words (runs 3 and 8),
+   random letter axes of both kinds: the offset-only dynamics reproduce the letter chord sequence exactly.
+   In the first half of the fold the next-run types on the two sides are fresh independent bits (distinct tokens
+   mod m), so Δ is a finite Markov chain. A's `check_overlay-chain_A.py 3 5` rerun: one recurrent class of size 17,
+   reached from every start.
+3. *Monoid M_{Δ*} and the power.* Relations of chord sequences of closed labelled paths at Δ* form a finite monoid.
+   s_mid (first to last visit of Δ* in the independent region) contains y₀ between closed paths, so R(s_mid) ∈ K.
+   In w^k the dynamics are the same local rule applied to w^k's runs. Every label sequence is a legal chain path,
+   and the state at the copy of the axis equals the start state, so s₁ c₂ s̄ c₁ s₀ is a closed labelled path at Δ*.
+   Lemma K in M_{Δ*} then gives R(s₀)(a′b′)^N a′ R(s₁) = R(s). Correct.
+4. *Union bound.* Per axis, failure is geometric in the Θ(m) events of the independent region; there are O(m(L + D))
+   axes. Correct (no constants).
+5. *Bounded skew.* The buffer construction (nonterminal, ≤ B pending letters) gives a synchronous derivation in a
+   finite grammar with the same boundary behaviour, up to a bounded start. Correct. This covers the letter-level
+   certificates (NonSq, letter Lemma D, letter WFC).
+   Consistency: for NonSq the outputs are odd powers with the same fixed letters, i.e. non-squares, which NonSq
+   accepts. No false conclusion follows.
+6. *Scope.* H escapes every finite union of Cyc(L(G_i)) ⊆ Q (G_i linear) as far as token-synchronous or
+   bounded-skew derivations go. Unbounded skew is open (A §8), and general (non-linear) CFGs are untouched.
+   **No result** for the conjecture.
