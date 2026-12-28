@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Checks for round7/reports/size-A.md (Agent A, wave 4). Standard library only. Runtime: about 2-4 minutes.
+"""Checks for round7/reports/size-A.md (Agent A, wave 4). Standard library only. Runtime: about 1-2 minutes.
 
 Gap vectors x in N^n stand for words a b^{x_0} ... a b^{x_{n-1}}.
 DC certificate: one chord {i,k} (i<k gap indices) per prime p | n with k-i = 0 mod n/p and x_i != x_k,
@@ -12,6 +12,9 @@ T4  DCW coverage, odd n, random and sub-box adversarial W_n vectors.
 T5  even n: W_12 vectors with entries < 4 that have no DC certificate (observed 480 of 14160 primitive ones
     fail; the first one is printed); n = 6 has no DC certificate at all for W-vectors.
 T6  outside W_n, DC certificates can fail (spike example), which is why the outside-W grammar is needed.
+T7  density lemma (size-A.md §9): for x in W_n not invariant under n/p, every D_p cyclically consecutive positions
+    contain i with x_i != x_{i+n/p}, D_p = #{k mod n : some prime q != p, q | n, divides k}.
+T8  greedy side-by-side certificate of Theorem 5 on random W-vectors for n with omega(n)*sum(1/p) + omega(n)/n <= 1.
 """
 import itertools, random, sys
 from functools import lru_cache
@@ -189,6 +192,67 @@ def main():
     # T6
     x = tuple([1] * 9 + [2] + [1] * 5)
     print("T6 spike n=15:", x, "primitive", primitive(x), "inW", inW(x), "DC certificate", search(x))
+    extra(rnd)
+
+def D_p(n, p):
+    qs = [q for q in primes(n) if q != p]
+    return sum(1 for k in range(n) if any(k % q == 0 for q in qs))
+
+def greedy(x):
+    """Theorem 5 construction: consecutive disjoint side arcs [i, i+n/p], each start the first point of E_p
+    after the previous arc.  Returns the chords or None."""
+    n = len(x); pos = 0; out = []
+    for p in primes(n):
+        d = n // p; i = pos
+        while i + d < n and x[i] == x[i + d]:
+            i += 1
+        if i + d >= n:
+            return None
+        out.append((i, i + d)); pos = i + d + 1
+    return out
+
+def random_W(n, rnd, k=3):
+    x = [0] * n
+    for p in primes(n):
+        if rnd.random() < 0.8:
+            c = [rnd.randrange(k) for _ in range(n // p)]
+            for i in range(n):
+                x[i] += c[i % len(c)]
+    m = min(x)
+    return tuple(v - m for v in x)
+
+def extra(rnd):
+    # T7
+    worst = {}
+    for n in (105, 1155, 225, 45, 385):
+        for _ in range(40 if n < 1000 else 8):
+            x = random_W(n, rnd, 2)
+            for p in primes(n):
+                E = [i for i in range(n) if x[i] != x[(i + n // p) % n]]
+                if not E:
+                    continue
+                D = D_p(n, p)
+                gaps = [((E[(t + 1) % len(E)] - E[t]) % n) or n for t in range(len(E))]
+                g = max(gaps) - 1          # longest run of cyclically consecutive non-E positions
+                assert g < D, (n, p, g, D)
+                worst[n] = max(worst.get(n, 0), g / D)
+    print("T7 density lemma: longest E_p-free run / D_p, worst per n:", {k: round(v, 3) for k, v in worst.items()})
+    # T8
+    for n in (23 * 29, 31 * 37 * 41, 23 * 23 * 29):
+        ps = primes(n); r = len(ps)
+        cond = r * sum(1 / p for p in ps) + r / n
+        good = 0; T = 20
+        for _ in range(T):
+            x = random_W(n, rnd)
+            if not primitive(x):
+                continue
+            c = greedy(x)
+            assert c is not None
+            assert all(ok(a, b) for a in c for b in c if a != b)
+            assert all(x[i] != x[k] and (k - i) % (n // p) == 0 for (i, k), p in zip(c, ps))
+            good += 1
+        print("T8 n=%d primes %s condition %.3f <= 1: greedy certificate valid on %d primitive W-vectors"
+              % (n, ps, cond, good))
 
 if __name__ == "__main__":
     main()

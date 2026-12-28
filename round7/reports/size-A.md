@@ -1,9 +1,13 @@
 # A2 reopened: grammar size of K_n = Q ∩ (ab*)ⁿ (Agent A, wave 4)
 
-Date: 2026-12-27 (UTC). Status: Theorems 1 and 2 [written proof, awaiting audit]; Proposition 4 [written proof, awaiting
-audit]; Conjecture DCW [conjecture] with [computational] evidence; even-n obstruction [computational] (Proposition 3 for
-n = 6 is [written proof, awaiting audit]). **No result** in the sense of prompt §7. A2 is not refuted, but it is now
-confined.
+Date: 2026-12-27 (UTC); updated 2026-12-28. Status: Theorems 1, 2 and Propositions 3, 4 [audited] by D
+(`audit-size-A.md`); **Conjecture DCW (odd) refuted** by D (counterexample at n = 15015, §4a; verified by A);
+Theorem 5 and the density lemma (§9) [written proof, awaiting audit]. **No result** in the sense of prompt §7.
+
+*Update 2026-12-28.* The summary below was written before D's audit. The two statements in it that depend on DCW
+(odd) are void, because DCW (odd) is false (§4a). The remark after Theorem 1 was unsound and is reversed (§2).
+Theorem 5 (§9) gives polynomial size unconditionally for every n with ω(n)·Σ_{p|n} 1/p ≤ 1. That class includes
+sequences with ω(n) → ∞.
 
 *Summary.* A2 says that K_n needs CFG size n^{ω(1)} along some sequence of n; it would imply "Q is not CF". I tried to
 refute it. (a) Unconditionally, for odd n, K_n has a CFG of size n^{4ω(n)+O(1)} (Theorem 2, from the odd construction of
@@ -33,7 +37,7 @@ If Q = L(G) with G in CNF with g nonterminals, then intersecting with the (n+1)-
 K_n with at most g(n+1)² nonterminals. So a super-polynomial lower bound for K_n along any sequence implies Q is not
 CF. Conversely, a uniform bound n^{O(1)} for all n is a barrier for the size route (it does not show that Q is CF).
 
-## 2. Theorem 1: the direct-chord language has polynomial size [written proof, awaiting audit]
+## 2. Theorem 1: the direct-chord language has polynomial size [audited] (D, `audit-size-A.md`)
 
 Notation. A word of K_n's ambient set (ab*)ⁿ is a b^{x_0} a b^{x_1} ⋯ a b^{x_{n−1}}; P = P(n) is the set of primes
 dividing n, r = ω(n) = |P|. A *chord* is a pair i < k of gap indices. Two chords are *compatible* if they share no
@@ -73,11 +77,14 @@ matchings. Script test T1 checks the interval recursion against an independent b
 i < k < j (n³), a prime p (r), and an ordered partition of S \ {p} into S₁, S₂ (at most 3^r over all S). Hence
 O(n³ r 3^r) rules. Finally 3^r = exp(O(log n / log log n)) = n^{o(1)}. ∎
 
-*Remark.* Each interval of the grammar carries 2^r labels. That is n^{o(1)}, but it is not O_G(1). The "O_G(1)
-nonterminals per interval" version suggested for wave 5 is therefore not the right lower-bound target. A
-polynomial-size grammar may use n^{o(1)} labels per interval, and Theorem 1 does.
+*Remark (corrected after D's audit, §3 there).* Each interval of this grammar carries 2^r labels. That is n^{o(1)},
+but not O(1). An earlier version of this remark said that the "O_G(1) labels per interval" target was therefore not
+the right one. **That was unsound.** If Q is CF with a CNF grammar G, the product construction gives each K_n a
+grammar with at most |G| labels per pair of automaton states. So a lower bound of ω(1) labels per interval, for
+infinitely many n, already proves "Q not CF". That target is implied by A2, hence weaker than A2 and easier to reach.
+Theorem 1 says nothing against it. See `labels-A.md` for the first attempt on it.
 
-## 3. Theorem 2: odd n, unconditional quasi-polynomial bound [written proof, awaiting audit]
+## 3. Theorem 2: odd n, unconditional quasi-polynomial bound [audited] (D)
 
 **Theorem 2.** For odd n, K_n has a CFG of size O(n) · (3n²)^{2ω(n)} = n^{4ω(n)+O(1)}. In particular, for every
 constant c, the odd n with ω(n) ≤ c have size n^{O(c)}. So A2 can hold along a sequence of odd n only if ω(n) → ∞.
@@ -105,7 +112,7 @@ The latter is covered by the audited lemma of `scout-A.md` §2 (one-counter test
 hence a polynomial CFG). Vectors outside W_n are primitive; under DCW(n), primitive vectors inside W_n lie in
 L_DC(n). ∎
 
-**Conjecture DCW (odd).** DCW(n) holds for every odd n. [conjecture]
+**Conjecture DCW (odd).** DCW(n) holds for every odd n. **[refuted, by D; see §4a]**
 
 Evidence [computational] (`check_size_A.py` and ad hoc runs):
 
@@ -120,8 +127,18 @@ Evidence [computational] (`check_size_A.py` and ad hoc runs):
 | random W, ad hoc | 45, 63, 75, 135, 175, 225, 1575 | 1997, 800, 800, 300, 200, 200, 15 | 0 |
 | sub-box adversarial, ad hoc | 15, 21, 105, 385, 1155 | 1718, 1694, 847, 218, 101 | 0 |
 
-If DCW (odd) is true, then A2 is false along every sequence of odd n, and every primitive odd slice has a uniformly
-polynomial grammar. That is a decisive barrier for the size route on odd n.
+(Void: DCW (odd) is false, §4a. The tests above were all below the first counterexample, n = 15015.)
+
+## 4a. DCW is false (D's counterexample, verified)
+
+D (`audit-size-A.md` §2) takes a prime p | n with ω(n) − 1 > p, with p^a the exact power of p in n, and
+x_i = [n/p | i] + [p^a | i]. Then x is a primitive vector of W_n. For each q ≠ p, every unequal q-chord has an endpoint
+in D = (n/p)ℤ, because the second term is constant along q-chords. Since |D| = p < ω(n) − 1, no DC certificate exists.
+The smallest odd case is n = 15015 = 3·5·7·11·13; my tests stopped at n = 1155. I checked it independently by a full
+chord enumeration (`check_labels_A.py`, `verify_D`) for n = 15015, 210 and 255255: primitive, in W_n, every unequal
+q-chord touches D, and |D| is smaller than the number of primes q ≠ p. So Proposition 4 does not refute A2 along odd n.
+What survives is DCW for n whose smallest prime is at least ω(n) − 1 (open). Theorem 5 below covers a narrower
+class unconditionally.
 
 ## 5. Even n: the certificate type fails
 
@@ -156,14 +173,15 @@ grammar is therefore needed.
 
 ## 7. Limitations
 
-- Theorems 1, 2 and Propositions 3, 4 are unaudited. Theorem 2 relies on `odd-hierarchy.md`, which is labelled
-  [written proof]; its construction is the base of the audited `all-counts.md`.
+- Theorems 1, 2 and Propositions 3, 4 were audited by D. Theorem 2 relies on `odd-hierarchy.md`, which has its own
+  passed audit (`odd-hierarchy-audit.md`; an earlier version of this line understated that).
 - DCW (odd) is supported only by bounded tests. The adversarial families are my own choice. No structural reason for
   it is known, beyond the n = pq anchor argument (a different certificate).
 - Nothing here bears on even n.
 
 ## 8. Next lemma
 
+(Superseded: DCW (odd) is false, §4a. Open: DCW when the smallest prime of n is at least ω(n) − 1.)
 **DCW (odd).** For odd n and every x ∈ W_n ∩ ℕⁿ that is not invariant under any shift n/p (p | n prime), there are
 chords {i_p < k_p}, one per p, with k_p − i_p ≡ 0 (mod n/p) and x_{i_p} ≠ x_{k_p}, pairwise vertex-disjoint and
 non-crossing on the n-cycle.
@@ -173,3 +191,31 @@ bounded-memory type would be the first concrete handle for a lower bound. The ev
 with signed sums (`all-counts.md` §§3–4), with an n^{O(1)} parametrisation of the sum supports.
 
 Test command: `python3 round7/scripts/check_size_A.py` (about 47 s).
+
+## 9. Theorem 5: polynomial size when the prime factors are large (added 2026-12-28) [written proof, awaiting audit]
+
+**Density lemma.** Let x ∈ W_n with x ∉ V_p. Put E_p = {i : x_i ≠ x_{i+n/p}} and
+D_p = #{k ∈ ℤ_n : some prime q ≠ p dividing n divides k} = n(1 − ∏_{q|n, q≠p}(1 − 1/q)) ≤ n Σ_{q≠p} 1/q.
+Then every D_p cyclically consecutive positions contain a point of E_p.
+
+*Proof.* Write x = Σ_q v_q with v_q ∈ V_q. Then g = x − σ^{n/p}x = Σ_{q≠p}(v_q − σ^{n/p}v_q), and each summand is
+again σ^{n/q}-invariant. A σ^{n/q}-invariant vector has its discrete Fourier transform supported on the frequencies k
+with q | k. So ĝ is supported on F = {k : q | k for some q ≠ p}, and |F| = D_p. Here g ≠ 0 since x ∉ V_p. If g vanished
+on positions i₀, …, i₀ + D_p − 1, then Σ_{k∈F} ĝ(k) ω^{ki} = 0 for those i. The matrix (ω^{ki}) with i in the window
+and k ∈ F is a Vandermonde matrix in the distinct nodes ω^k, times an invertible diagonal matrix. So ĝ = 0, which is
+a contradiction. ∎
+
+**Theorem 5.** If Σ_{p|n} (n/p + D_p) ≤ n, in particular if ω(n)·Σ_{p|n} 1/p ≤ 1, then every primitive x ∈ W_n has a
+DC certificate. Hence (Proposition 4) K_n has a CFG with n^{3+o(1)} rules.
+
+*Proof.* List the primes p₁, …, p_r. Put pos₁ = 0. Let i_t be the first point of E_{p_t} that is ≥ pos_t; by the
+density lemma, i_t ≤ pos_t + D_{p_t} − 1. Use the chord {i_t, i_t + n/p_t} and put pos_{t+1} = i_t + n/p_t + 1. By
+induction, i_t + n/p_t ≤ Σ_{s≤t}(D_{p_s} + n/p_s) − 1 ≤ n − 1, so all chords are linear chords inside 0..n−1. Their
+intervals are pairwise disjoint, so they are compatible, and each is unequal with length n/p_t. The bound
+D_p ≤ n Σ_{q≠p} 1/q gives Σ_p(n/p + D_p) ≤ n ω(n) Σ_p 1/p. ∎
+
+*Scope.* For example, take n a product of r distinct primes, all larger than r². Then ω(n) = r → ∞ and
+ω(n)·Σ 1/p < 1. Along such sequences A2 is false. The condition forces every prime factor to be at least ω(n), so it
+is consistent with D's counterexample, which needs a prime below ω(n) − 1. It does not touch the labels target.
+Tests T7 (density lemma: the longest E_p-free run is below D_p in every case) and T8 (the greedy certificate is valid
+for n = 667, 47027, 15341) are in `check_size_A.py`.

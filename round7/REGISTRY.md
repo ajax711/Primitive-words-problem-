@@ -134,3 +134,10 @@ Append-only. At most 15 lines per wave, newest at the bottom. Format: `## <agent
 - **Conjecture DCW (odd) is false** [D, written proof, awaiting audit]: if a prime p | n has omega(n)-1 > p, then x_i = [n/p | i] + [p^a | i] is primitive, in W_n, and has no DC certificate. First odd case n = 15015. So Prop. 4 does not refute A2 along odd n with omega -> infinity.
 - The size route is wider than A2: omega(n^2) nonterminals, omega(n^3) rules, or no O(1)-label interval grammar for K_n would each give "Q not CF". Theorem 1 (2^omega(n) labels) does not refute these; A's remark discarding the O_G(1)-label target is unsound.
 - Test: python3 round7/scripts/check_audit_size-A.py (1 s) passes.
+
+## A wave 5 (2026-12-28 10:05 UTC; work 09:49–10:05 after a usage-limit pause from 23:31; the wave 4 heading above said 23:27, the commit was 23:24)
+- DCW (odd) refuted by D (n = 15015); verified by A with a full chord enumeration (check_labels_A.py). size-A.md updated: Thms 1, 2 and Props 3, 4 marked [audited] (D); remark after Thm 1 reversed: ω(1) labels per interval is a valid target (implies Q not CF).
+- size-A.md §9 [written proof, awaiting audit]: density lemma (E_p meets every D_p consecutive positions, Vandermonde) and Thm 5: ω(n)·Σ1/p ≤ 1 ⇒ DCW(n) ⇒ K_n of size n^{3+o(1)}. So A2 is false along e.g. products of r primes > r². Labels target untouched.
+- labels-A.md: the shared-gap family is KILLED as a labels handle. Spine Lemma [written proof, awaiting audit]: flat single-anchor patterns, closed under rotation, need O(|Π|) labels per interval, independent of n and of pattern length. Prop L: F(n,p) (4 block values, all rotations) is covered by 11 sound flat patterns (case check by computer for 4 (n,p)). No result.
+- Next handle: families whose certificates need ≥ 2 independent anchors with ω(1) partners each, or nested multi-scale certificates (labels-A.md §4–5).
+- Tests: check_size_A.py (47 s): T1 865/865, T3/T4 0 failures, T5 480 and 60/60, T7 ok, T8 valid; check_labels_A.py (1 s): all assertions pass.

@@ -119,7 +119,8 @@ that vanishes on all V_p vanishes on W_n. `R2/r3_offw.md` Theorem X gives restri
 super-polynomial lower bound would have to come from K_n ∩ W_n, which is not a regular slice. I know of no lower-bound
 technique for CFG size of bounded languages beyond rectangle and counting arguments, and neither applies.
 Survives at rank 2. First task: decide whether the construction of `all-counts.md` can be implemented with
-poly(n) nonterminals. If so, A2 is dead.
+poly(n) nonterminals. If so, A2 is dead. (Correction, wave 5: that would kill A2 but not the size route.
+A lower bound of ω(1) labels per interval already gives "Q not CF"; see `audit-size-A.md` §3 and `labels-A.md`.)
 
 ## 3. Ranking of survivors
 
