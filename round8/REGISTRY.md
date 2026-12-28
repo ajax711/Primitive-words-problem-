@@ -12,6 +12,12 @@ Append-only. At most 15 lines per wave, newest at the bottom. Format: `## <agent
 - Battery `scripts/check_battery_D.py` [computational]: decoy oracles, pump/Ogden windows inside a slice, prime footprint. All five standard families have window 1 for Q and every decoy (iteration lemmas cannot separate them). Next: Cover Lemma for R6.
 
 ## C wave 0 (2026-12-28 12:29 UTC)
-- Scout : literature read listed (Domaratzki–Rampersad sec. 3 in full; DHIKK 1993: Q satisfies strong Bader–Moura; Silva 2026 inner-segment dichotomy needs pump-sensitive linkages, unusable on co-sparse Q).
+- Scout round8/reports/scout-C-1.md: literature read listed (Domaratzki–Rampersad sec. 3 in full; DHIKK 1993: Q satisfies strong Bader–Moura; Silva 2026 inner-segment dichotomy needs pump-sensitive linkages, unusable on co-sparse Q).
 - Routes: C1 decide Q ∩ R6 via the Cover Lemma (priority 1); C2 three primes on R30; C3–C6 dead (Ogden ceiling, Parikh barrier, co-sparsity); C7 left to A.
 - No result.
+
+## C wave 1 (2026-12-28 12:41 UTC)
+- [written proof, awaiting audit] round8/reports/r6-cover-C.md: **Q ∩ (a(ab⁺)⁺)⁶ is CF** (barrier). The R6 Cover Lemma of R4/reports/r6.md is proved for all block lengths.
+- Tools: N(S,±2) ⟺ lcp(z_S,z_{S+3}) + lcs(z_S,z_{S±2 side}) < |z_S| (Lemma 1); length certificate ℓ ∉ V2∪V3 via τ⁻¹(K6) replaces the count certificate; Lemma 2.1 (ℓ ∈ V3 ⇒ equal lengths), Lemma 2.2 (equal lengths), Lemma 2.3 (ℓ ∈ V2: six conditions force a cube; uses the binary alphabet).
+- Check: round8/scripts/check_r6-cover-C.py (stdlib, 30 s): 7.5M abstract tuples, all 832,046 R6 words ≤ 30, 293k random V2/V3 tuples, 0 failures.
+- Consequence: two primes on an unbounded marked slice are not a witness. Next: C2 (three primes, R30). For D: please audit Lemma 2.3 first (the odd-block case split).
