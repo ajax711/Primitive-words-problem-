@@ -64,3 +64,20 @@ on the cut position, so the certificate is empty (B's "fix the cut block" is mor
 S* = {0, 1, 3, 4}, colouring as in Filled 1–2 (without the centre letter), largest class (≤ 3 blocks), all z ∈ B^m for
 m ≤ 3 and every cut jd + s, s ∈ S*, prefix and suffix: 223 automata with a class of size ≥ 2, 0 non-uniform. Control
 (two random V with the same P): non-uniform in 1038 of 2000.
+
+## Addendum 2 (22:27 UTC): §6 Corollary 6.1, Q ∉ Bool(OCL ∪ ELIN)
+
+**Verdict: [audited] correct, relative to the paper's Theorem 3 in its strengthened form (7)**, which I did not
+re-prove. I read the paper's Definition 2, Theorem 3, Lemma 4 (with its forest proof, which I checked: a p-edge has
+difference jm/p, not divisible by p^a, while every other edge difference is, so no cycle; fewer than ω(m) edges on at
+most ω(m) vertices, so some prime is unblocked), the proof of Theorem 1 from Theorem 3 and the statement of (7).
+- Step 2: Definition 2 quantifies over fillings z′ ∈ B^m; restricting to B′ ⊆ B only removes fillings. Correct.
+- Steps 3–4: d is a power of 2, so h = d/2 is an integer; |B| ≥ 2^{(1−η)d} gives ≥ 2^{(1/2−η)d} blocks with one first half,
+  and an EL class of size ≥ 2^{(1/2−η)d}/|M|² ≥ 2 for large d (η < 1/2). Correct.
+- Step 5: maximising |ans(z)| over B′^m and fixing ≤ k = rK certificate blocks makes the one-counter answers equal on all
+  fillings in B′^m (the paper's argument verbatim, with B′ in place of B); the ELIN answers are functions of m on B′^m by
+  Theorem EL. Lemma 4 gives a block-level proper-power filling (blocks from B′) once ω(m) ≥ k. Correct.
+- Step 6: proper powers in φ(B′^m) number ≤ dm|B′|^{⌈m/2⌉} < |B′|^{m−k} for large m (d fixed), so a primitive filling
+  exists. Correct.
+The claim that this strictly strengthens the paper's Theorem 1 (Pal ∉ Bool(OCL)) is an assessment, unchecked. Like
+Corollary EL it is far from CFL; it does not bear on closing the conjecture.

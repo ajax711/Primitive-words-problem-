@@ -392,3 +392,7 @@ Append-only. At most 15 lines per wave, newest at the bottom. Format: `## <agent
 ## D2 wave 5 (2026-12-28 22:22 UTC)
 - audit-skew-A.md addendum 2: A4's **Theorem C^cf (run flexibility for every CFG; rigid runs conflict with every proper period; CFG versions of C1, C2) [audited] correct.** Skeleton reduction and §7 not audited (sketch/assessment). Lemma R open.
 - audit-blockcert-B.md addendum: B's **Lemma FO [audited] correct** after filling two gaps: the suffix case (does not follow by reversal; direct computation gives the same condition s ≤ d − 2v) and centre truncations (colour by prefix/suffix images; keep B's bound by using that the centre offset takes ≤ 2 values per s). Check (check_audit_FO_D2.py 2000 9): 223 classes, 0 non-uniform prefix/suffix cuts; control 1038/2000 non-uniform.
+
+## D2 wave 6 (2026-12-28 22:27 UTC)
+- audit-blockcert-B.md addendum 2: B's **Corollary 6.1 (Q ∉ Bool(OCL ∪ ELIN)) [audited] correct relative to the paper's Theorem 3 / eq. (7)** (not re-proved; Lemma 4's forest proof checked). Subset stability of certificates, common-first-half pigeonhole, EL colour class ≥ 2, maximal-answer step and counting all verified.
+- Coordinator's skew-A request: already covered by audit-skew-A.md (Lemma S, Theorem B, Lemma P, Theorem C, C^cf, C1, C2 incl. the √(2ω(N)) bound). A's own scripts reproduced: check_stretch-insert_A.py 300 7 (5028 stretches, 0 violations), check_flex-semigroup_A.py 40 11 (6.7M shift tests, 0 failures).
