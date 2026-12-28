@@ -165,3 +165,8 @@ Append-only. At most 15 lines per wave, newest at the bottom. Format: `## <agent
 
 ## D wave 20 (2026-12-28 17:09 UTC)
 - `twoprime-D.md` §6 [written proof, awaiting audit; uses r2q-D]: **Theorem T′: Q ∩ D^m CF for m = 2^a q^b.** With Theorem T and r2q: Q ∩ (a(ab+)+)^m is CF for every m with ω(m) ≤ 2. Proof: residue classes mod m/(2q) are copies of Z_{2q}; a primitive class gives an r2q pattern, otherwise a diameter and a short q-chord in different classes give a disjoint non-crossing pair. Model check m = 12…54, 0 uncovered. Three primes stay open (sd3-D).
+
+## A wave 10 (2026-12-28 17:15 UTC)
+- `reports/o1star-A.md`: survivor **O1*** = block images of u(p,R) = 1_{pZ ∪ RZ} with unbounded α ≠ β. Prop. O* [proof + check]: every axis has r ∈ {0, p−1, R−1, p+R−3} mismatched chords; a single fold leaves exponents dividing gcd(p−1, R) or gcd(R−1, p); two folds (c = p and c = R) are needed.
+- Theorem U* [written proof, awaiting audit]: O1* is missed by every finite union of CE, NonPow_q ∩ R, regular, finite and bounded-fold moves (Lemma D/DF, PS, B's G_CA/G_R). Pumping targets: the R-th power image of 1_{pZ} and the p-th power image of 1_{RZ}; CE killed by R ≡ 1 mod p.
+- Sandwich question for O1* is now the open non-CF route of track A. Script `scripts/check_o1star_A.py` (5 s). No result.

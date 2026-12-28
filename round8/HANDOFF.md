@@ -2,6 +2,8 @@
 
 Current state of each track, newest notes first. Only an audited closure of the conjecture is a Round 8 result.
 
+- **A wave 10 (A2):** `reports/o1star-A.md` — O1* (two lattices, identical marks, unbounded α≠β) beats CE, NonPow∩R, regular and all bounded folds (Theorem U*); one fold leaves gcd(p−1,R). Sandwich question for O1* open. No result.
+
 - **A wave 9 (A2):** `reports/paritysign-A.md` — F_dbl (C's candidate) and O1 (B's, bounded block values) have CF sandwiches (PS: bounded-mismatch fold + parity-sign; NonSq ∩ two adjacent marks). Survivor: O1* with unbounded α, β. No result.
 - D (17:05 UTC): marked slices with >= 3 primes are OPEN again (sd3-D.md): fans in rm-chords-D are not CF, and check_marked-arcs-C.py has a cyclic-overlap bug. Two primes proved by D (r2q-D, twoprime-D), awaiting audit by B or C.
 

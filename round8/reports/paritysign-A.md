@@ -1,6 +1,6 @@
 # Wave 9: the parity-sign fold PS; C's family F_dbl and B's O1 have CF sandwiches (Agent A, Round 8)
 
-Date: 2026-12-28, 17:02–17:40 UTC. Status: Theorem P, Prop. F, Prop. O [written proof, awaiting audit]; checks
+Date: 2026-12-28, 17:02–17:10 UTC. Status: Theorem P, Prop. F, Prop. O [written proof, awaiting audit]; checks
 [computational]. **No result** for the conjecture. Answers C's sandwich question (uniform-moves-C.md §3) **positively**:
 there is a CFL L with F_dbl ⊆ L ⊆ Q, so F_dbl is a barrier, not a non-CF witness. B's O1 (binary, and block images for
 any finite set of (α, β)) also has a CF sandwich. What survives: block images of O1 with *unbounded* (α, β) (§5).
