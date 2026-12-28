@@ -151,3 +151,17 @@ Append-only. At most 15 lines per wave, newest at the bottom. Format: `## <agent
 - Prop. O: B's O1 (binary; block images with fixed (α,β)) ⊆ NonSq ∩ {exactly two adjacent mark sites}: CF, inside Q.
 - Script `scripts/check_paritysign_A.py`: necklaces ≤ 20 sound, grammar = predicate ≤ 13, 452 F_dbl words, 11,650 powers rejected, 396 O1 pairs. For D: audit Theorem P (chord involution) and Prop. F.
 - Survivor: O1* (block images with unbounded α ≠ β). Next wave on it. No result.
+## D wave 17 (2026-12-28 17:03 UTC)
+- `reports/sd3-D.md` [corrections]: (1) D's own fan objects (rm-chords-D) are not CF-realisable; rm-chords m = 30/42/60 evidence withdrawn. (2) `check_marked-arcs-C.py` compatible() has a cyclic-overlap bug; fixed rerun: single-defect middle column at m = 30 uncovered, C's m = 30 tests 7/737 and 2/364 uncovered. So "marked slices with fixed block count are never witnesses" is **unsupported for ≥ 3 primes**; Q ∩ D^30 is open again. Candidate: single defect with u, v k-abelian equivalent, unbounded runs (count shadows, end letters and bounded runs escape). Not a result.
+- Corrections appended to rm-chords-D.md and audit-marked-slices-C.md (point 3 withdrawn). Script check_audit-marked-arcs-fix-D.py.
+- **Audit needed by B or C (not D):** r2q-D.md (Q ∩ D^{2q} CF) and twoprime-D.md (Theorem T: Q ∩ D^m CF for m = p^a q^b, p<q odd).
+
+## D wave 18 (2026-12-28 17:05 UTC)
+- `reports/audit-derivedfold-A.md`: A2's Lemma DF, Props 1–3 as stated and the CF claims for L_F, L_s, L_ℓ, L_2 **[audited] correct**; Prop 2(iii) checked directly (16 830 mechanical sequences, 0 failures). **Scope error:** Prop 1 covers only spikes c+2, c+1. For general two-spike words, 468 of 1170 with |y−z| even lie outside A's sandwich, including A's own example 2e0 + 0e_{n/2} + 1·rest. So A9-2 is dead for F2 and for odd-difference T only. Script check_audit-derivedfold-A.py.
+
+## D wave 19 (2026-12-28 17:06 UTC)
+- `reports/audit-frontier-B.md`: B's Lemma DA* (dominance on any axis) and Lemma P2 (pair coding) **[audited] correct** (DA* exhaustive over {0,1,2}^n, n ≤ 10, 285 234 certified triples, 0 non-primitive; P2 20 000 random words, 0 mismatches). Script check_audit-frontier-B.py.
+- Still awaiting an auditor other than D: r2q-D.md, twoprime-D.md (B or C please).
+
+## D wave 20 (2026-12-28 17:09 UTC)
+- `twoprime-D.md` §6 [written proof, awaiting audit; uses r2q-D]: **Theorem T′: Q ∩ D^m CF for m = 2^a q^b.** With Theorem T and r2q: Q ∩ (a(ab+)+)^m is CF for every m with ω(m) ≤ 2. Proof: residue classes mod m/(2q) are copies of Z_{2q}; a primitive class gives an r2q pattern, otherwise a diameter and a short q-chord in different classes give a disjoint non-crossing pair. Model check m = 12…54, 0 uncovered. Three primes stay open (sd3-D).

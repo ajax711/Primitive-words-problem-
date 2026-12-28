@@ -59,3 +59,10 @@ once disjoint non-crossing chord pairs are allowed; m = 12 needs disjoint pairs,
 - The genuinely open object is uniformity in m, i.e. Q ∩ (a(ab⁺)⁺)⁺, which is equivalent to "Q is CF" (the
   morphism a ↦ aab, b ↦ aabb is injective, maps into (a(ab⁺)⁺)⁺, and preserves and reflects primitivity, because a
   root of h(w) is a product of segments).
+
+## Correction (2026-12-28, D, see `sd3-D.md` §1)
+
+The fan objects of §1 are **not** CF-realisable by the stated one-stack method (the pops check only t₁ + t₂; the
+exposed fan language {a^x b^y c^g d^x e^h f^{x+y}} is not CF by Ginsburg–Spanier). The m = 30, 42, 60 rows of §2 and the
+assessment "Q ∩ R_m likely CF for every fixed m, including three primes" are withdrawn. The two-prime runs (no
+fans) stand; two primes are now proved in `twoprime-D.md` and `r2q-D.md` (awaiting audit).
