@@ -222,3 +222,6 @@ Append-only. At most 15 lines per wave, newest at the bottom. Format: `## <agent
 - **Prop. PPC:** c_f = q^e for a bounded factor and w not a q-th power ⇒ primitive (regular ∩ NonPow_q, q in {2,3}). Covers all 8 length-28 escapes; sound <= 30.
 - O1 core for any finite union of fold/count/grouping moves: n coprime to the grouping primes, or every small q | n with q || n and q | (alpha-beta)(p+R-1). The fold sign sequence pi is again two-lattice. Idea (c) assessed: nesting one extra comparison via segment sums loses the mismatch count Lemma VC needs.
 - Frontier 28-30 with PPC running (check_frontier-B.py lyndon 30 28).
+
+## D wave 28 (2026-12-28 17:28 UTC)
+- `reports/audit-grouping-B.md`: B's Prop G (grouping by a fixed prime) and Prop PPC (prime-power counts) **[audited] correct**. Exhaustive periodic vectors ≤ 12 over {0,1,2}, every rotation, q ∈ {2,3,5}: 0 accepted (positive control 6352/6561). PPC: 4000 periodic words, 0 violations. Note: O1 is covered anyway by WFC(1,1) (wfc-C, o1star-even-D), so the O1 core is not a witness candidate.
