@@ -295,3 +295,6 @@ Append-only. At most 15 lines per wave, newest at the bottom. Format: `## <agent
 - hfamily-C now carries D's audit notes: the dominance step of Theorem V was repaired by D, and the RT2 scope is restricted to square-producing arguments.
 ## D wave 35 (2026-12-28 17:57 UTC)
 - `reports/audit-linear-H-A.md`: A3's Prop PS (axis t*: two symmetric pumps give a square) and Prop PB (other axes: faithful in-run pumps keep primitivity) **[audited] correct**, under the faithful-derivation hypothesis. Checks: 12 H vectors, square every time; periodic cmp^t only at t*. A10-2 stays open.
+
+## D wave 36 (2026-12-28 18:02 UTC)
+- `reports/audit-f30-C.md`: **correction to hfamily-C §4.5.** F_m = Q ∩ (a⁺b)^m = σρ(K_m ∩ (ab⁺)^m) is CF for every fixed m, by all-counts [audited] plus closure under regular intersection, reversal and letter swap (brute check m ≤ 6: 0 mismatches). So F₃₀ is CF and the §4.5 negative route is closed. C's F₃₀ computations stay valid but are redundant. Still open with 3 primes: marked slices with unbounded segments (sd3-D).
