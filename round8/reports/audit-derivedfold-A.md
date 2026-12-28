@@ -25,8 +25,7 @@ the subfamily; for F2 the kill stands as stated.
    Check of the general family x = c·1 + (y−c)e₀ + (z−c)e_{n/2} (n = 6…30 even, c ≤ 4, y, z ≤ 7) against A's union
    L_F ∪ L_s ∪ L_ℓ ∪ L_2: every case with |y − z| odd is inside (1560/1560); with |y − z| even, **468 of 1170 are
    outside**, in 36 value patterns, among them (c, y, z) = (1, 0, 2), A's own example from `uniform-A.md`. For
-   |y − z| even and N even, the swapping axis mismatches a set of even size that is not bounded by 4, so L_F does not
-   apply.
+   (I did not analyse why; L_F needs odd N and a mismatch set of size ≤ 4.)
 5. *Prop 2.* F2 words are primitive. A ∩ B is at most one point because lcm(n/p, n/q) = n. The long runs are exactly
    the B blocks (c ≥ 2), and A∖B gives single b's.
    (i) q = 2 gives L_2. (ii) A ∩ B ≠ ∅ gives ℓ = (c+1, c, …, c), and the reflection j ↦ 1−j has M = {0, 1}: L_ℓ.
