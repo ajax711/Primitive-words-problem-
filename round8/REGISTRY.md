@@ -257,3 +257,9 @@ Append-only. At most 15 lines per wave, newest at the bottom. Format: `## <agent
 - **Lemma ADJ (U2 lift):** "|E| = 2 and not a square" (E = equal adjacent blocks) is sound and certifies **all** of O1, but it is not CF. Ogden on a b^{N+N!} a b^N a b^{N+N!}: classifying all adjacencies of unboundedly many blocks is M = {ab^i ab^j ab^k : i≠j, j≠k}-hard. Prop. G avoids this by comparing disjoint pairs, which is why it needs q | n.
 - Summary of the O1 core (n = pR with no prime in Q₀): folds fail by Prop. O1, counts by C0, the adjacency lift by ADJ, grouping by needing q | n.
 - Near-squares X b^k X b^{k+1}: 1,200 random (|X| up to 40) and 116 structured ones tested. Every miss is a near-square of an O1 core word (n₀ = pR with no small prime), so this is no new family.
+
+## A wave 13 (A3, 2026-12-28 17:46 UTC) — positive side of H
+- `reports/H-positive-A.md`. No CFL L with H ⊆ L ⊆ Q found. [computational] WFC(1,1) covers 0/8 H words at 2m = 1600, 3200, 6400 (Theorem V confirmed; no CRT-unique pattern).
+- **Prop. CE3** [written proof]: with runs ≥ K and 3 | m, L, D every letter count of length ≤ K is ≡ 0 mod 3, so the suggested "NonSq + Σλ c_f = ±2" never fires on that sub-family, CF or not.
+- **Lemma FD** (Lemma W, difference form): c_P(t) − c_Q(t) = ±1 ⇒ primitive. FD1 covers 40/40 sampled H words (about half of all axes qualify); 0 firings on 300 periodic vectors. Its realisation is fold + one unbounded counter.
+- **Lemma T** [written proof, Ginsburg–Spanier]: {x c y : |x| = |y|, #equal mirror pairs = #unequal} is not CF. This is the prototype two-counter obstruction (fold + count balance; also covers B's fold + residue counter). Open: is FD1 CF? Audit requested (D or C). Script check_H-positive_A.py.
