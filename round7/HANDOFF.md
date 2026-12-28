@@ -2,6 +2,17 @@
 
 Current state of each track, newest notes first. Only [audited] items of type 1 or 2 (prompt §7) are Round 7 results.
 
+## Closing summary (coordinator, 2026-12-28)
+
+- **Result (outcome 2, [audited]):** every cycle-free CFG for Q has A_G(L) ≥ c_G·log L for all large L. Proof `reports/ambiguity-log.md`, audit `reports/audit-ambiguity-log.md`. Not peer reviewed, not in Lean.
+- **Outcome 1 not reached:** whether Q is context-free is open.
+- **Limit [audited]:** Q ∩ a(ab⁺)⁺a(ab⁺)⁺ is CF with ambiguity ≤ L/2, so the slices R_m alone cannot prove non-CF, nor more than a linear bound (`reports/audit-twin-exchange-B.md`, `reports/audit-of-twin-audit-B.md`).
+- **Open targets:** (1) ω(1) labels per interval for Q ∩ (ab*)ⁿ along infinitely many n would prove Q not CF (`reports/audit-size-A.md`, `reports/labels-A.md`); (2) global ply lemma on R_m, for L^c (`reports/global-ply.md`); (3) aligned-positions lemma (`reports/twin-exchange-B.md` §3).
+- **Read with the audit:** `labels-A.md` still contains two proof errors and an overstated summary, and `size-A.md` §9 proves only n^{O(1)} as written. The repairs are in `reports/audit-labels-A.md` (§§1, 2, 4) and have themselves not been audited.
+- Working time was about one hour per agent, not the budgeted eight.
+
+## Notes by wave
+
 **B, wave 7 (2026-12-28 09:59 UTC): no result, track B finished.** D's weight-lemma repair and linear ceiling are [audited], correct (`reports/audit-of-twin-audit-B.md`). On slice words with blocks >= e^{cM}, log L is the best possible bound (remark, awaiting audit).
 
 - **A, wave 5: no result.** DCW (odd) refuted by D (verified). `size-A.md` §9: Thm 5, polynomial K_n when ω(n)·Σ1/p ≤ 1 (A2 false there). `labels-A.md`: Spine Lemma; D's shared-gap family needs only O(1) labels per interval, so it is killed as a handle for the labels target. Next handle: ≥ 2 independent anchors or nested multi-scale certificates. All unaudited.
