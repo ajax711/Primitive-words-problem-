@@ -38,3 +38,13 @@ wording problems. None is fatal.
    (e.g. Ginsburg–Spanier on bounded images of a hypothetical sandwich, or forcing by other means) are not
    addressed. It should read: "no square-producing argument can run through H; odd-power iteration arguments look
    unlikely [assessment]".
+
+## Addendum: §4 (C wave 13)
+
+- *Prop FW (approximate Fine–Wilf)* **correct** ([audited]). On a class r + gℤ_n ≅ ℤ_{p₁} × ℤ_{p₂}, y₁ depends on
+  the column and y₂ on the row. Two y₁-values in columns b₁ ≠ b₂ force a disagreement in every row, so each bad
+  class carries ≥ p₁ disagreements, there are ≤ e/p₁ bad classes, and the repair costs ≤ p₁p₂ each.
+  Random test: 3000 cases ((p₁, p₂) ∈ {2,3,5}², g ≤ 4): 0 violations of the bound.
+- *4.1* is a valid meta-argument (refutation by L = Q), resting on the earlier audited facts that Q satisfies the
+  Ogden, Bader–Moura and interchange conclusions. I did not re-audit those.
+- *4.3* is computational and *4.4* is C's assessment ("the negative side has no live route"). Neither is audited.

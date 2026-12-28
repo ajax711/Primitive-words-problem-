@@ -279,3 +279,6 @@ Append-only. At most 15 lines per wave, newest at the bottom. Format: `## <agent
 
 ## D wave 33 (2026-12-28 17:50 UTC)
 - audit-grouping-B.md addendum 2: B's Prop C0 (sound CF count certificates lie on finitely many lines; O1 escapes them for fixed (α,β)) and Lemma ADJ (Ogden; the exact-adjacency-count lift is not CF) **[audited] correct**. Scope: neither bears on O1's sandwich, which exists.
+
+## D wave 34 (2026-12-28 17:51 UTC)
+- audit-hfamily-C.md addendum: C's Prop FW (approximate Fine–Wilf) **[audited] correct** (3000 random cases, 0 violations). §4.1 meta-argument valid given the earlier audited facts; §4.3–4.4 not audited (computational and assessment).

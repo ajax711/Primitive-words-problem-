@@ -29,3 +29,25 @@ for seed in range(6):
             s=set((u[i]>u[(c2-i)%n])-(u[i]<u[(c2-i)%n]) for i in H)-{0}
             if len(s)<2: dom+=1
 print('token axes with mismatches:',axes,'; half-arcs with a single orientation (dominance):',dom,'; min mismatched chords:',minmis)
+# Prop FW (hfamily-C 4.2): random y1 (period n/p1), y2 = y1 with e random flips projected... test: build y1 with
+# period n/p1 and y2 with period n/p2 close to it; compute min over period-g z of d_H(y1, z) (classwise majority) and
+# compare with e * min(p1, p2).
+import random as _r
+def fw_test(trials=3000):
+    bad=0
+    for _ in range(trials):
+        p1,p2=_r.choice([(2,3),(3,2),(2,5),(3,5),(5,3)]); g=_r.randint(1,4); n=p1*p2*g
+        z=[_r.randint(0,1) for _ in range(g)]
+        y1=[z[i%g] for i in range(n)]; y2=y1[:]
+        # perturb: y1 keeps period n/p1, y2 keeps period n/p2
+        for _ in range(_r.randint(0,3)):
+            j=_r.randrange(n//p1); val=_r.randint(0,1)
+            for t in range(p1): y1[j+t*(n//p1)]=val
+        for _ in range(_r.randint(0,3)):
+            j=_r.randrange(n//p2); val=_r.randint(0,1)
+            for t in range(p2): y2[j+t*(n//p2)]=val
+        e=sum(a!=b for a,b in zip(y1,y2))
+        best=sum(min(sum(1 for i in range(r,n,g) if y1[i]!=c) for c in (0,1)) for r in range(g))
+        if best>e*min(p1,p2): bad+=1
+    return bad
+print('Prop FW: random cases violating d(y1, period-g) <= e*min(p1,p2):',fw_test())
