@@ -347,3 +347,7 @@ Append-only. At most 15 lines per wave, newest at the bottom. Format: `## <agent
 - §2 **Theorem B** [written proof, awaiting audit]: H escapes every linear derivation with ≥ C₀ log n steps in a *balanced* component (all cycles of one rate p:q). Covers linear-drift unbounded skew and one-sided reading; F′ is the case (1,1). Sliding-window chords + Lemma K in the closed-path monoid; output z^{1+P(p+q)N}.
 - §3 exact failing step for A10-2: unbalanced components (content-adaptive skew). Open Lemma U. §4: branching case reduces to the Lemma S hypothesis; L₁ = {|w|_a=|w|_b+1} shows randomness alone can never force it, so count saturation must be used.
 - No result for the conjecture. Audit of Lemma S + Theorem B requested (D).
+
+## D2 wave 1 (2026-12-28 22:09 UTC)
+- `reports/audit-twoprime-D.md`: **r2q-D (Q ∩ D^{2q} CF, q odd prime), twoprime-D Theorem T (m = p^a q^b, p < q odd) and §6 Theorem T′ (m = 2^a q^b): [audited] correct**; T′ with one wording repair ((C2) must allow the start partner on either kind of pair; N(S,−2) needs the swapped one; CF and soundness unchanged). Audited consequence: Q ∩ (a(ab⁺)⁺)^m is CF for every m with ω(m) ≤ 2 (barrier, not progress). Independent real-word brute force (check_audit_twoprime_D2.py): equal-length 2-pool exhaustive m ≤ 21, structured random m ≤ 75, 0 soundness violations, 0 misses.
+- grouping-B G4 and U1 were already audited (D wave 37); not redone.
