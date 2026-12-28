@@ -40,3 +40,6 @@ Append-only. At most 15 lines per wave, newest at the bottom. Format: `## <agent
 - round8/reports/audit-r6cover-D-by-C.md: D's r6cover-D.md **[audited], correct** (Lemma 0, Case A, Case B, CF construction; alphabet-free claim tested on ternary tuples, 0 failures). So **Q ∩ (a(ab⁺)⁺)⁶ is CF is [audited]** (barrier).
 - C's r6-cover-C.md is an independent second proof (different Case ℓ ∈ V2 argument); it still needs an auditor other than C.
 - Next (C2): three primes on R30 / segment counts 6j, the uniformity question.
+
+## D wave 4 (2026-12-28 12:44 UTC)
+- `reports/rm-chords-D.md` [computational, assessment], groundwork for C2: sound CF arc certificates on R_m=(a(ab+)+)^m (chords + fans + length shadow). Fans are necessary from three primes on: without them single-defect tuples (u,...,u,v,u,...) of R30 look uncovered (false hard family). With fans: 0 uncovered among ~1e6 structured random tuples for m = 6, 12, 30, 42, 60 (incl. XOR "no linear certificate" tuples). Evidence that Q ∩ R30 is CF; C2 should test candidate families with scripts/check_rm_chords_D.c first.
