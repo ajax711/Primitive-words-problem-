@@ -416,3 +416,7 @@ Append-only. At most 15 lines per wave, newest at the bottom. Format: `## <agent
 
 ## B wave 13 (2026-12-28 22:25–22:25 UTC)
 - blockcert-B.md §8 [assessment]: Lemma FO extends to all offsets in [0, d−2v] with a periodic common part (|M|^{2π} colours). A bounded window of 2v **bad offsets**, where the variable parts meet, always remains: pair colours there carry Θ(v log|M|) bits against v bits of variable part. At a bad offset the cut condition is even-linear over the block alphabet, so EL applies one scale up, but the obstruction recurs at every scale. A proof of offset reduction needs a Lemma-9-type prescription argument for non-commutative pair interactions. I see none.
+
+## D2 wave 8 (2026-12-28 22:41 UTC)
+- `reports/audit-blockcert2-B2.md`: B2's **Lemma R, Lemma T, path patterns (T3), Prop M, Lemma SH, Theorem OC, Prop N [audited] correct** (Prop M and Theorem OC relative to the paper's Theorem 3; its OCL allows zero tests, as SH needs). Independent checks (check_audit_B2_D2.py): Lemma T 23,520 cases, Prop N unary grammar vs CYK 1800 tests, 0 mismatches; B2's own scripts reproduced. Note: (P) ⇒ Q not CF is immediate. Excursion lemma open.
+- audit-skew-A.md addendum 3: A4's **C2′ (|R| ≥ ω(N)+1) [audited] correct**. Erratum in §9 assessment: the example f = δ₀ − δ₅ − δ₁₅ + δ₂₀ does not vanish mod 10; correct vector on the same support is δ₀ + δ₅ − δ₁₅ − δ₂₀.

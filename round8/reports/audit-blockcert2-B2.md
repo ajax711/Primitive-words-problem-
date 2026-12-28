@@ -1,0 +1,43 @@
+# Audit of blockcert2-B2 (B2 wave 1): Lemma R, Lemma T, path patterns, Prop M, Lemma SH, Theorem OC, Prop N
+
+Date: 2026-12-28 (UTC). Auditor: D2 (not an author). Script: `round8/scripts/check_audit_B2_D2.py` (independent).
+
+## Verdict
+
+All requested items **[audited] correct**; Prop M and Theorem OC relative to the paper's Theorem 3 (not re-proved; the
+paper's one-counter class allows zero tests and ε-moves, which Lemma SH's simulation uses). Nothing here closes the
+conjecture; the open Excursion lemma (≈ B's offset reduction, ≈ A4's Lemma R′) carries the whole difficulty, and by
+the logical map it implies Q not CF, so it is at least as hard as the conjecture.
+
+- **Lemma R**: fillings with primitive image lie in Q ⊆ L. Correct.
+- **Lemma T**: columns j ≠ s are constant, column s reads z; a period g = ad + b of φ(z) with b ≠ 0 would copy the constant
+  column s + b onto column s; so d | g and z is fixed by rotation g/d (φ injective on equal-length blocks). Correct, also
+  for d = 1. The consequence (two-block §7 = one-letter §7 for h⁻¹(L), CF by inverse homomorphism) follows.
+- **Path patterns (T3)**: P_i − P_j = (m/q)·q·Σ_{l∈S} 1/q_l and the reduced denominator of Σ_{l∈S} 1/q_l is Π_{l∈S} q_l
+  (the numerator is ≢ 0 mod each q_l), coprime to q; so the k + 1 positions are distinct mod m/q (hence mod m), each
+  (P_{i−1}, P_i) blocks q_i, and q is unblocked. With Lemma T the power completions are exactly h(v)^q for v consistent
+  with the prescribed letters (a composite exponent implies a prime one, and the blocked primes are excluded). Both
+  directions of the stated criterion correct.
+- **Prop M**: the paper's maximal-answer argument with the union of one certificate per positive answer
+  (|I| ≤ rK ≤ ω(m)), the counting bound for a primitive filling, and Q ⊆ L₁ ⊆ L. Correct relative to Theorem 3.
+- **Lemma SH**: during a maximal excursion the material ⊥U^k below the first pushed symbol is invisible and restored,
+  so its effect is the finite relation E(q, τ, v), |v| ≤ c, computable by summarisation even with ε-moves; the
+  one-counter automaton (zero test = top ⊥) copies U-level moves and replaces each excursion by a macro reading v.
+  Runs correspond both ways; acceptance with k = 0 outside excursions. Correct.
+- **Theorem OC**: (a) a Theorem-3 certificate for L^sh ⊆ L(P) of size ≤ K ≤ ω(m); (b) if L(P) = Q, Lemma 4 applied to
+  that certificate gives a proper power in L^sh ⊆ Q. Correct relative to Theorem 3.
+- **Prop N**: the grammar G_u on A_{i,j} (offsets mod r) generates a^ℓ from A_{i,j} iff A derives the length-ℓ factor of
+  u^ω at offset i and j ≡ i + ℓ (induction on derivations); a finite unary language in CNF without unit/ε rules has no
+  repeated useful nonterminal on a path, so depth ≤ N r² and length ≤ 2^{N r² − 1}. The prime step (J(u) ⊇ a₀ + tℕ, a
+  prime p ≡ r₀ coprime to t, c r₀ ≡ a₀, witness (u^c)^{p−1}Y with one fixed block; mixed fillings primitive by Lemma T
+  at prime p) re-checked. Correct.
+- Logical map: (P) ⇒ §7 for every CF L ⊇ Q ⇒ Q not CF is correct (the second step is Lemma 4 with L = Q); note that
+  (P) ⇒ Q not CF is also immediate, since Q contains no proper power.
+
+## Checks [computational]
+
+- `check_audit_B2_D2.py 3`: Lemma T, all X of length ≤ 4, all s, non-constant fillings 2 ≤ m ≤ 7: 23 520 cases, 0
+  mismatches. Prop N's G_u against CYK on u^j (150 random CNF grammars, |u| ≤ 3, j ≤ 12): 1800 tests, 0 mismatches.
+- Reproduced B2's scripts: `check_blockcert2-B2.py` (T1–T3 incl. m = 30030) ALL OK; `check_shallow-oc-B2.py 100 8 3 5`:
+  51 100 words, 0 mismatches.
+- §5 Remark P and the §4 profile are assessment/B-dependent and were not audited.
