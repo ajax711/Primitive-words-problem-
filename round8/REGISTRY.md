@@ -463,3 +463,6 @@ Append-only. At most 15 lines per wave, newest at the bottom. Format: `## <agent
 
 ## B2 wave 12 (2026-12-28 23:45–23:55 UTC)
 - blockcert2-B2.md §19. **Prop SN′ [written proof; check 60k tests, 0 conflicts vs controls 21.8k]:** inside ANY alphabet B₀ with log|B₀| ≥ (1−η)d (e.g. the paper's OCL alphabet), a common-part fibre plus a class gives B ⊆ B₀, |B| ≥ 2, on which every finite-monoid fold is boundary-determined at cuts with residues in a prescribed bounded set S (S disjoint from W+W). This removes the alphabet-size obstacle of §15.3. With Lemma W and subset-stable Thm 3, Q ∉ Bool(OCL ∪ F) for bounded fold concatenations F reduces exactly to **(MP-weak, joint)**. Audit requested. No result.
+
+## B2 wave 13 (2026-12-28 23:46–23:50 UTC)
+- blockcert2-B2.md §20 (experiment): on SN′ designs (random common part, one neutral residue) 38/40 random S₃ exact concatenations pass the neutral-witness test for m = 6..9. The two that fail have exact weak measure W ≤ 4 (C1 up to 7). (W) held in every case tested. Final state: open step = (MP-weak, joint) (§19); unbounded nesting is a further step. No result.

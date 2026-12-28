@@ -563,7 +563,7 @@ the large-alphabet regime are untested. **This is empirical support for (MP-weak
   empirical support for single languages. Joint families and compatibility with the paper's large OCL alphabet are
   open.
 
-## 18. Wave 11 (23:33–23:45 UTC): the weak measure W(m) stays small where C1 grows (experiment)
+## 18. Wave 11 (23:33–23:44 UTC): the weak measure W(m) stays small where C1 grows (experiment)
 
 W(m) = min over maximising fillings z of max over i ∈ ans(z) of the least certificate of φ(z) ∈ L_i, computed exactly.
 By Lemma W, (W_K) at m is W(m) ≤ K. Script `check_wcert-B2.py` (exact, numpy) on top of `sens_exact_B2.c` (DUMP option;
@@ -583,7 +583,7 @@ structured run design W(m) = 2 for m = 8…13 while C1 doubles. Bad alphabets st
 This is evidence (|B| = 2, m ≤ 13) that the right target for fold concatenations is (W), and that (W) may hold on
 designed alphabets. It proves nothing.
 
-## 19. Wave 12 (23:45–23:55 UTC): neutral residues inside any large alphabet (Prop SN′)
+## 19. Wave 12 (23:44–23:46 UTC): neutral residues inside any large alphabet (Prop SN′)
 
 §15.3 asked whether SN-type alphabets can sit inside the paper's OCL alphabet B₀ (log|B₀| ≥ (1 − η)d). They can, for
 any bounded set of residues.
@@ -611,3 +611,14 @@ infinitely many m with ω(m) large, some maximiser of the joint answer set reali
 factorisation whose cuts have residues in S (or the answer is constant on B^m).
 This is the exact open step left by this report for the offset-reduction route at bounded concatenation depth.
 Unbounded nesting (general CFGs) is a separate, further step.
+
+## 20. Wave 13 (23:46–23:50 UTC): (MP-weak) on SN′ alphabets (experiment)
+
+SN′-type designs: random common part C on the whole block outside W = [0, 8), d = 48, a single neutral residue
+ρ ∉ W + W (it serves both pieces, since n ≡ 0 mod d), two V's of one (α_ρ, β_ρ) class for both folds.
+`check_mpweak-SNp-B2.py 40 10 3 6 9`: **38/40** random S₃ exact concatenations have a design passing the neutral-witness
+test for m = 6…9 (352/400 designs pass, every design has a class). For the two failing languages
+(g₁ = (2,4,1,3), T₁ = 0, g₂ = (5,4,1,3), T₂ = 2) and (g₁ = (4,5,4,4), T₁ = 5, g₂ = (3,2,0,0), T₂ = 3), the exact weak
+measure on SN′ designs (`mk_snprime_blocks-B2.py` + `check_wcert-B2.py`, m = 6…11) is W ≤ 4 (mostly 0, i.e. constant),
+while C1 reaches 7. So even with one neutral residue inside a random large-alphabet fibre, (W) held in every case
+tested. Evidence only. Joint families with OCL languages are untested.
