@@ -4,6 +4,8 @@
 
 ## What unrestricted parses must contain
 
+[Stack cost](reports/stack-cost.md) extends the one-counter certificate argument to arbitrary path endpoints. Semilinearity forces linear prediction errors on every accepting run on a high-rate block domain, for any fixed finite stack predictors and fixed buffering. Written proof awaiting review. Run `python3 scripts/check_stack_cost.py`. Errors may occur at different times, and the domain depends on the predictors.
+
 [Dead trunk](reports/dead-trunk.md) (24 Dec, Claude) makes complete-turn insertion parse-independent. Every ancestor of a defect has a key that is dead, meaning its variable derives no clean w-segment of its phase class, in every parse at once. This replaces schedule adaptivity by a choice of windows. The remaining gap is the interface lemma (§8). Written proof awaiting independent review. Run `python3 scripts/check_dead_trunk.py`.
 
 [Mixed tests](reports/mixed-tests.md) combines the supplied one-counter manuscript §5 with the repository structure lemma. A fixed synchronized code freezes all one-counter answers on lengths 1 mod M. A forest rank bound and finite differences give a primitive word and a power agreeing even on exact parse counts of any finite list of bounded-ambiguity grammars, with identical Parikh vectors. Written proof pending independent review. Run `python3 scripts/check_mixed_tests.py`. The point-mass polynomial uses a finite bound on overlap.

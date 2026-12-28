@@ -1,5 +1,7 @@
 # Continuing the negative direction
 
+[Stack cost](reports/stack-cost.md) extends the one-counter certificate argument to arbitrary path endpoints. Semilinearity forces linear prediction errors on every accepting run on a high-rate block domain, for any fixed finite stack predictors and fixed buffering. Written proof awaiting review. Run `python3 scripts/check_stack_cost.py`. Errors may occur at different times, and the domain depends on the predictors.
+
 [Mixed tests](reports/mixed-tests.md) combines the supplied one-counter manuscript §5 with the repository structure lemma. A fixed synchronized code freezes all one-counter answers on lengths 1 mod M. A forest rank bound and finite differences give a primitive word and a power agreeing even on exact parse counts of any finite list of bounded-ambiguity grammars, with identical Parikh vectors. Written proof pending independent review. Run `python3 scripts/check_mixed_tests.py`. The point-mass polynomial uses a finite bound on overlap.
 
 **Start here for a new session.** [Comprehensive Claude handover](CLAUDE_HANDOVER.md) and [paste-ready research prompt](CLAUDE_PROMPT.md).
