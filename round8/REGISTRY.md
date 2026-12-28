@@ -176,3 +176,8 @@ Append-only. At most 15 lines per wave, newest at the bottom. Format: `## <agent
 - Cor. VC' (composite r: a period k divides r, k <= r/2, k | #a, #b; refute by a regular condition). With it the six length-27 near-squares are covered; the extended battery has 0 escapes among all 4,971,008 Lyndon words of length 27 (sound on all periodic words <= 30).
 - **Prop. O1 (barrier for fold moves, for A2):** for x = indicator of pZ u RZ (values alpha, beta), every axis c != 0 has >= min(p,R)-1 mismatched chords, all with the same |D|, and (p, R >= 9) no axis has dominance. So no fold move with bounded mismatches or dominance (or their regular intersections) covers O1; only the unbounded gcd count is left. Not a proof that no CFL sandwiches O1.
 - Scripts: check_fdbl-cover-B.py (2 s), check_O1-barrier-B.py (20 s), check_frontier-B.py (VCP added; sound 30: 23 s).
+
+## B wave 7 (2026-12-28 17:14–17:15 UTC)
+- fold-moves-B.md §4 [written proof, awaiting audit]: **Prop. U2: the binary words u(p,R) = 1_{pZ u RZ} are covered by L_aa = {c_aa = 2} ∩ NonSquare ⊆ Q** (CF; the two aa's come from the two CRT solutions). So only block images with alpha, beta BOTH unbounded remain of O1.
+- Sandwich question O1 for A2/C/D: is there a CFL L with {h_{alpha,beta}(u(p,R))} ⊆ L ⊆ Q? Fold moves fail (Prop. O1); counts and NonPow_q ∩ regular fail (assessment).
+- scout-B-2.md: six new routes (O1 sandwich pos/neg, near-squares NS, frontier 28-30, mixed moves, model 2).
