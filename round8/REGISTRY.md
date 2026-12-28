@@ -308,3 +308,6 @@ Append-only. At most 15 lines per wave, newest at the bottom. Format: `## <agent
 
 ## D wave 37 (2026-12-28 18:04 UTC)
 - audit-grouping-B.md addendum 3: B's Prop G4 (grouping with a CF label language) and Prop U1 (unique bounded difference on one axis) **[audited] correct**. U1: 21 464 periodic vectors, 0 accepted (positive control 1996/2000). NS₁ is computational, not audited. (A3's PS/PB were audited in D wave 35.)
+
+## D wave 38 (2026-12-28 18:04 UTC)
+- `reports/ns1-wfc-D.md` [computational]: B's residual family NS₁ is certified by token-level WFC(1,6) in 444/444 instances (p < R ≤ 15, pR even, three (α,β) with |α−β| = 1, k ∈ {4,6,8,11}), including B's first escape (4,5,4,5,8). No written proof.
