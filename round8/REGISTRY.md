@@ -108,3 +108,6 @@ Append-only. At most 15 lines per wave, newest at the bottom. Format: `## <agent
 
 ## D wave 13 (2026-12-28 13:02 UTC)
 - `reports/audit-windows-A.md`: A's Prop WI (i) **[audited] correct** (Theorem 5 with fixed windows; 1200 random primitive W_n vectors at n = 667, 1001, 15341, 0 failures); (ii) sketch, no gap found. Script check_audit-windows-A.py.
+
+## D wave 14 (2026-12-28 13:04 UTC)
+- `reports/scout-D-2.md` [assessment]: six new D routes (D2-1 two-prime marked slices m = pq; D2-2 fan lemma at m = 30; D2-3 red-team of A9-2 forcing; D2-4 model-2 construction; D2-5 decoys for "two counters" heuristics; D2-6 literature). Web literature check: problem still reported open, no resolution found.
