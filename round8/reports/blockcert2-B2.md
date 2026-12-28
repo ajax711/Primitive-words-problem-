@@ -335,3 +335,22 @@ of group folds, with the group being the maximal subgroup of the minimal ideal.
 - Unbounded nesting (general CFG): untouched. Lemma A absorbs the middle of one fold. A derivation with unboundedly many
   nested folds has unboundedly many "ends" (outer and inner windows), one pair per fold, and each would have to be fixed.
   This is the stack problem again, now in the precise form: **bound the number of folds whose ends must be fixed**.
+
+## 10. Wave 4 (22:50–23:10 UTC): group kernels at depth 1, design experiments
+
+**10.1 The canonical family is constant on a background-1 alphabet [written proof].** Let L* = {x : ∃ c, N_pre(c) ≡ α and
+N_suf(c) ≡ β (mod o)}, where N_pre(c) (resp. N_suf) is the number of mirrored 1–1 pairs of the prefix x[0,c) (resp. of
+the suffix). Take super-blocks Y₀ = 1^D, Y₁ = 1^A 0^f 1^{D−A−f} with o | f and D ≥ 8f. For a cut c in a 1-stretch such
+that no zero-run is mirrored partially onto a zero-run, or onto itself, in the prefix or in the suffix (a condition on
+c mod D and (n − c) mod D that excludes < 4f residues each): a zero-run mirrored onto ones removes f ≡ 0 pairs, so
+N_pre(c) ≡ ⌊c/2⌋ and N_suf(c) ≡ ⌊(n − c)/2⌋ (mod o), whatever the filling. For n in a residue class mod 2o, with
+α + β ≡ ⌊n/2⌋ or ⌊n/2⌋ − 1, such a c exists. So L* is constant (all positive) on {Y₀, Y₁}^m for m in a sublattice.
+That is enough for the paper's §2.
+**10.2 But the chain through Lemma Z does not close.** The reduced condition is U_β(s)·R_s^{N} ∈ T with boundary data
+β (cut block, centre block, block 0). The sweep in 10.1 controls N, but the T-reachable classes may need boundary
+blocks X₀, which must then be available at the right places in *every* filling. Experiment (`check_twolevel-B2.py`,
+variant 1: Y₀ = X₁^D, Y₁ = X₁^A X₀^6 X₁^{D−A−6}; variant 2 adds a common X₀-run): constant in 18/24 (v1, D = 20),
+20/24 and 31/36 (v2, D = 20 and 24). Random blocks: 24/24, 24/24, 36/36. In the failures, the all-background filling is
+the unique negative word (v1 inspection, `tmp` debug run), so positivity in the other fillings comes from super-bad
+offsets. A correct design must make the reachable (β, residue) pairs available at super-good offsets in every
+filling. I did not find one, and random blocks (which saturate) have no proof.

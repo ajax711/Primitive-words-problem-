@@ -4,7 +4,8 @@ E_i = {u : |u| odd, prod_{t<|u|/2} g_i(u_t, u_{|u|-1-t}) in T_i} (centre letter 
 Design: fine blocks X0 = 0^24, X1 = 0^3 1^6 0^15; super-blocks Y0 = X1^D, Y1 = X1^A X0^f X1^(D-A-f) (f = 6).
 For each m, compute membership of phi(zeta) for all zeta in {Y0,Y1}^m and report whether it is constant.
 Control: two random binary blocks of the same length.
-Usage: python3 check_twolevel-B2.py TRIALS MMAX D A SEED     e.g. 20 4 8 1 1
+Variant 2 (common zero-run): Y0 = X0^f X1^(D-f), Y1 = X0^f X1^A X0^f X1^(D-2f-A).
+Usage: python3 check_twolevel-B2.py TRIALS MMAX D A SEED [VARIANT]     e.g. 20 4 8 1 1 2
 """
 import sys, random, itertools
 from itertools import permutations
@@ -25,8 +26,12 @@ def member(w, g1, T1, g2, T2):
     return False
 def main():
     trials, mmax, D, A, seed = map(int, sys.argv[1:6]); rng = random.Random(seed)
+    variant = int(sys.argv[6]) if len(sys.argv) > 6 else 1
     X0 = '0' * 24; X1 = '0' * 3 + '1' * 6 + '0' * 15; f = 6
-    Y0 = X1 * D; Y1 = X1 * A + X0 * f + X1 * (D - A - f)
+    if variant == 1:
+        Y0 = X1 * D; Y1 = X1 * A + X0 * f + X1 * (D - A - f)
+    else:
+        Y0 = X0 * f + X1 * (D - f); Y1 = X0 * f + X1 * A + X0 * f + X1 * (D - 2 * f - A)
     L = len(Y0)
     res = {'design': [0, 0], 'control': [0, 0]}
     for _ in range(trials):
