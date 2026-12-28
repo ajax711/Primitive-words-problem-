@@ -1,6 +1,6 @@
 # audit-o1star-even-D (auditor A3)
 
-Date: 2026-12-28, 17:32–17:38 UTC. Audited: `round8/reports/o1star-even-D.md` §1, Prop E. §2 (U2) is computational
+Date: 2026-12-28, 17:30–17:33 UTC. Audited: `round8/reports/o1star-even-D.md` §1, Prop E. §2 (U2) is computational
 and labelled so; not audited.
 
 **Verdict: Prop E is correct ([audited]).** Step-by-step:

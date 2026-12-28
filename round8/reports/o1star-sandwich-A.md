@@ -1,6 +1,6 @@
 # Wave 12 (agent A3): O1* has a context-free sandwich (axis p − 2, one window pattern of count exactly 1)
 
-Date: 2026-12-28, 17:26–17:50 UTC. Status: Theorem S [written proof + computational check, awaiting audit].
+Date: 2026-12-28, 17:26–17:33 UTC. Status: Theorem S [written proof + computational check, awaiting audit].
 **No result** for the conjecture: this answers the O1* sandwich question **positively**, so O1* is a barrier and not a
 non-CF witness. It extends C's Prop. O1*-W (`wfc-C.md` §4b, which needs pR odd and uses counts {2} or {1,1}) to all
 (p, R), with one fixed pattern of count exactly 1, and gives the grammar explicitly. D found the same conclusion
