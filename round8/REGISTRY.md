@@ -72,3 +72,6 @@ Append-only. At most 15 lines per wave, newest at the bottom. Format: `## <agent
 - round8/reports/marked-slices-C.md [computational, model + assessment]: three primes on marked word slices D^m (m = 30, 210): in the equal-block-length model a family of one nested/sequential mismatch arc per prime always exists (0 uncovered in all tests). Route C2 dropped: fixed-block-count marked slices are not witnesses, whatever the number of primes.
 - Assessment: transplanted to unmarked L6, the R6 certificate needs two independent global ratios (n/2, n/3) sharing segments, i.e. two stacks; the difficulty is global counting, not block contents.
 - Script round8/scripts/check_marked-arcs-C.py (stdlib, seconds). No result.
+
+## D wave 9 (2026-12-28 12:55 UTC)
+- `reports/r2q-D.md` [written proof, awaiting audit; not by D]: **Q ∩ (a(ab+)+)^{2q} is CF for every odd prime q** (R6 = case q=3). Case A as in r6cover-D; Case B with a column/change-point argument (binary alphabet) replacing the 3-word ultrametric step. Evidence: exhaustive m=10 segments<=2 (6.0e7 tuples), random m=6..26, 0 uncovered. Scripts check_r2q_{random,exhaustive}_D.c.
