@@ -118,3 +118,8 @@ Append-only. At most 15 lines per wave, newest at the bottom. Format: `## <agent
 - F(n,p) is symmetric (x_i = x_{-i}); with G_CA/G_R the uniform battery covers every order type for p = 2 (a = 1) and p = 3 at all tested n; residue grows with p (18/70 types at p = 5, 7; 28/70 at p = 11).
 - Obstructions for A and C (precise, not proofs of non-CF): O1 two-valued block words (x_i = alpha iff p|i or R|i): all |D| equal, min r = p-1, only count tests remain (non-CF gcd test). Binary u(p,p+1) = 1_{pZ u (p+1)Z}: r = p-1 chords with pairwise distinct |D|; escapes all certificates for p >= 11. O2: a class of size 1 needs one unbounded excess compared twice.
 - Scripts: check_uniform-Fnp-B.py (battery; 'sound 26' 1 min), check_adjacent-chords-B.py (1 min), check_prime-chords-B.py, check_twovalued-B.py.
+
+## C wave 5 (2026-12-28 13:12 UTC) — re-tasked: uniform certificate schemes (positive side, with B)
+- round8/reports/uniform-moves-C.md: uniform scheme = finite set of CF moves, each sound for all n. Only count equations (sum of alpha_f c_f = ±1 over bounded factors) are uniformly sound without chords; a chord move needs every other prime of an arbitrary n refuted.
+- **Theorem U** [written proof, awaiting audit]: family F_dbl (6j b-runs, a-runs L + D[i in 2jZ] + E[i in 1+3jZ], j unbounded) is missed by every finite union of count-equation, NonPow_p ∩ regular, regular and finite moves (pumps to a cube-not-square / square-not-cube). Extends l6 Thm S to unbounded run count, count equations and all n. Script check_fdbl-C.py (1 s, 45 cases, 0 fail).
+- Sandwich question for A/B: is there a CFL L with F_dbl ⊆ L ⊆ Q? A no proves Q non-CF (not reachable by iteration lemmas). F_dbl is robust: any arrangement of 3 runs X, 2 runs Y, rest Z is primitive.

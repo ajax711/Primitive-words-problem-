@@ -8,6 +8,7 @@ Current state of each track, newest notes first. Only an audited closure of the 
 
 - **A wave 4:** two-lattice family F2 beats flat single anchors but not position-indexed grammars (lengths encode k/p). Conjecture W*: O(1) position-indexed width for every K_n, so the round-7 labels target is probably false (`reports/twolattice-A.md`). Re-scouting next. No result.
 
+- **C wave 5:** `uniform-moves-C.md`: Theorem U (F_dbl defeats count-equation, chord∩regular, regular, exposed moves; awaiting audit) and the sandwich question F_dbl ⊆ L ⊆ Q.
 - **C wave 4:** remarkC-D.md audited correct (`audit-remarkC-D-by-C.md`). Re-scout `scout-C-2.md`: no live language-level non-CF route; everything reduces to uniformity in the block count.
 - **C wave 3:** `reports/marked-slices-C.md`: marked slices with a fixed number of blocks (R30, R210 model) are coverable by nested arcs; C2 dropped. Next: scout-C-2 (tools for growing block count / unmarked L6).
 
