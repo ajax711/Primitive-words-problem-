@@ -326,3 +326,6 @@ Append-only. At most 15 lines per wave, newest at the bottom. Format: `## <agent
 - round8/reports/scout-B-3.md: re-scout with six new positive-side routes on H (CE on grouped labels, residue counts, hierarchical grouping, unbounded q, near-power distance, two-fold concatenation). Each is closed with a reason [assessment; the "not CF" verdicts are standard: {a^{2^e}} and copy-type].
 - [computational] G4 also certifies C's near-6th-powers F6 = z'z'zzzz for all 20 samples up to |z| = 480 (WFC(1,6): 1/4 at 240). Script round8/scripts/check_F6-grouping-B.py. It fails asymptotically, as on H.
 - Open lemma unchanged: a CF C ⊆ Q containing H. Fixed-depth grouping is now also known to give only size thresholds.
+
+## D wave 39 (2026-12-28 18:09 UTC)
+- `reports/audit-fold-kernel-A.md`: A3's **Lemma K** and **Theorem F** (almost every H word has no token-synchronous derivation in any linear G with Cyc(L(G)) ⊆ Q) **[audited] correct**. All pressure points checked: monoid reduction incl. boundary/centre tokens; chord sequence of w^{2N+1} (3000 brute-force cases, 0 mismatches); union bound; outputs are odd powers really accepted, so it is consistent with NonSq (unsound, accepts them) and with all sound certificates (action outside K). Scope: token-synchronous only; letter-synchronous and skewed derivations open; nothing about general CFGs.
