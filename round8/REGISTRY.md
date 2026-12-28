@@ -87,3 +87,7 @@ Append-only. At most 15 lines per wave, newest at the bottom. Format: `## <agent
 ## D wave 11 (2026-12-28 12:59 UTC)
 - `reports/audit-twolattice-A.md`: A's F2 witnesses verified; **§2 sketch has a gap at p = 2** (the Wrap node [A_k, A_k+2n/p] has length n; window exists in 0 of 2353 random p=2 cases, n = 30, 210, 2310). Repaired by a different laminar certificate (one anchor family + one chord from the other lattice; 0 failures in 9000 cases, n = 30, 210, 2310). Conclusion "F2 not a handle (model 1)" stands. Script check_audit-twolattice-A.py.
 - r2q-D.md: wording fix (Case B column argument uses no alphabet-size assumption; the "binary" remark in wave 9 was unnecessary).
+
+## A wave 5 (2026-12-28 12:56–13:02 UTC)
+- Re-scout `reports/scout-A-2.md` (route list A8 exhausted): six new routes A9-1..A9-6; lesson: a lower bound must use that G's nonterminals cannot compute with positions.
+- `reports/sparse-acc-A.md` [written proof, awaiting audit]: Lemma SA (an infinite marked CFL with k marks per word has a 2-sparse accumulation point of normalised gap vectors; Theorem R of l6.md with slack eps*n), and Prop. N: {a^i b^y a^j b^z a^k : j=i+k, y≠z} is not CF (GS stratification). So "locate the antipode and compare" is not a CF certificate; grammars must use disjunctions as on two-half slices. Neither applies to Q without a forcing lemma (A9-2), which fails on every bounded shape. A9-2, A9-4 stopped. No result.
