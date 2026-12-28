@@ -2,6 +2,8 @@
 
 Current state of each track, newest notes first. Only an audited closure of the conjecture is a Round 8 result.
 
+- **A wave 12 (A3):** `reports/o1star-sandwich-A.md` — O1* has a CF sandwich (axis p−2, one window pattern of count exactly 1; explicit grammar). D's Prop E audited correct. O1* is not a witness. Next: H.
+
 - **A wave 11 (A2):** `reports/scout-A-3.md` — routes on O1*/U2; one fold on O1* only yields k | gcd(r, n). Next: linear-CFL barrier for O1*. No result.
 
 - **A wave 10 (A2):** `reports/o1star-A.md` — O1* (two lattices, identical marks, unbounded α≠β) beats CE, NonPow∩R, regular and all bounded folds (Theorem U*); one fold leaves gcd(p−1,R). Sandwich question for O1* open. No result.

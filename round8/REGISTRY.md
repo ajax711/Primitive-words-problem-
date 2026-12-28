@@ -225,3 +225,8 @@ Append-only. At most 15 lines per wave, newest at the bottom. Format: `## <agent
 
 ## D wave 28 (2026-12-28 17:28 UTC)
 - `reports/audit-grouping-B.md`: B's Prop G (grouping by a fixed prime) and Prop PPC (prime-power counts) **[audited] correct**. Exhaustive periodic vectors ≤ 12 over {0,1,2}, every rotation, q ∈ {2,3,5}: 0 accepted (positive control 6352/6561). PPC: 4000 periodic words, 0 violations. Note: O1 is covered anyway by WFC(1,1) (wfc-C, o1star-even-D), so the O1 core is not a witness candidate.
+
+## A wave 12 (A3, 2026-12-28 17:32 UTC)
+- `reports/o1star-sandwich-A.md` [written proof + check, awaiting audit]: **Theorem S: O1* has a CF sandwich** for every (p, R) (any parity, p = 2 included). Axis t = p − 2: the window-1 pattern (−s, s, 0), s = sign(β−α), occurs exactly once (CRT point i ≡ 0 mod p, i ≡ p−1 mod R; p = 3 the other CRT point). Explicit linear grammar (802 nonterminals) for "some axis with a count-1 pattern", Earley = definition on all (ab+)+ words ≤ 16, 0 non-primitive accepted; L = Cyc(...) ⊆ Q by Lemma W. Script check_o1star_sandwich_A.py (prop 60 150: 8344 instances, 0 failures; cfg 16: 5 s). Audit requested from D (or B/C).
+- `reports/audit-o1star-even-D.md`: D's Prop E (axis 2i₁, pattern (0,0,s) count 1) **[audited] correct**; 5038 pairs independent check, 0 failures.
+- So O1* is dead as a witness (two independent proofs). Track A next: C's family H (sandwich question).
