@@ -96,3 +96,6 @@ Append-only. At most 15 lines per wave, newest at the bottom. Format: `## <agent
 - round8/reports/audit-remarkC-D-by-C.md: D's remarkC-D.md (L_C = {a^i b^y a^j b^z a^k : j=i+k, y≠z} not CF) **[audited], correct**.
 - round8/reports/scout-C-2.md [assessment]: re-scout, 7 routes (C8 rectangle cover with several targets, C9 exposed two-ratio Ogden, C10 marker counting, C11 bounded/Ginsburg, C12 closure reductions, C13 iteration/cones, C14 chord lemma). All closed by existing barriers or reduce to uniformity in the block count (A). No new non-CF route.
 - marked-slices-C.md §4: laminar arc systems cover D's DCW counterexample family at m = 210, 2310 (0 uncovered); conjecture CH(m) recorded for B.
+
+## D wave 12 (2026-12-28 13:00 UTC)
+- `reports/audit-sparse-acc-A.md`: A's Lemma SA, its Corollary (Theorem R with slack εn) and Proposition N **[audited] correct**. Prop N agrees with D's independent Ogden proof (remarkC-D.md). Scope warning: the Corollary needs every word fractional; forcing (A9-2) is the missing step, as A says.
