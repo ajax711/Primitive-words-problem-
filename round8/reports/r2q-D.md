@@ -51,11 +51,11 @@ z_{S+q+2} = z_{2i+2} = x_{i+1}).
 
 For a cyclic sequence of words of equal length, all consecutive pairs with lcp ≥ c imply that all words agree on [0, c)
 (lcp is an ultrametric). Unlike q = 3, two words of the cycle need not be consecutive, so Steps 1–2 use a column
-argument, which needs the binary alphabet:
+(change-point) argument instead:
 
 *Step 1 (from (i)).* Let X be non-constant, c the least first-mismatch position over the unequal consecutive pairs of
 X. All x_i agree on [0, c), and column c, (x_i[c])_i, is not constant. Let J = {i : x_i[c] ≠ x_{i+1}[c]}; it has at least
-two elements (a binary cyclic sequence changes value an even, nonzero number of times). Let i ∈ J and i′ the next
+two elements (a non-constant cyclic sequence changes value at least twice; no alphabet size is used). Let i ∈ J and i′ the next
 element of J after i. Then x_{i+1}[c] = ⋯ = x_{i′}[c] ≠ x_i[c]. Both pairs i, i′ are unequal with last mismatch ≥ c, so
 by (i), y_i ≡ x_i and y_{i′} ≡ x_{i′} on [0..c]. Hence y_i, y_{i′} agree on [0, c) and differ at c; along the cycle
 from y_i to y_{i′} some consecutive pair has first mismatch ≤ c. So Y is non-constant and **s ≤ c**, where s is the least
@@ -86,5 +86,5 @@ have equal lengths); otherwise Theorem 1′ applies. Q ∩ (ab*)^{2q} is CF (`al
 
 ## 5. Least-trusted steps
 
-The column argument in Case B (the "next element of J" choice and the use of the binary alphabet), and the
+The column argument in Case B (the "next element of J" choice), and the
 index bookkeeping of (i′), (ii′) for S = 2i + q (z_{S+q} = z_{2i+2q} = x_i).
