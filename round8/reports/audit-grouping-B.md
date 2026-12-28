@@ -19,3 +19,17 @@ Date: 2026-12-28 (UTC). Audited: `round8/reports/grouping-B.md` (B wave 8): Prop
    are covered for all parameters by one window-1 fold (`wfc-C.md` for pR odd, [audited]; `o1star-even-D.md`
    Prop E for every parity, awaiting audit). So O1 is not an obstruction overall, and the O1 core is not a witness
    candidate.
+
+## Addendum: §5–6 (B wave 8b)
+
+- *Prop G′* **correct** ([audited]). If q ∤ d and q² ∤ n, then n/q is invertible mod q, so the shift by n/q
+  permutes the residue classes cyclically and all B_t are equal. CF: each group is "A T", "A p⁺ T" or "A T m⁺"
+  (+ free blocks), and #p − #m = B₀ − B₁. The excess b's sit outside the group's equality arc, so a
+  one-counter ∩ regular language is substituted with T ↦ b^y a b^y. Correct.
+  My implementation: 20 000 random periodic vectors × q ∈ {2, 3, 5} × all cuts: 0 accepted.
+  O1 with some prime q ≤ 7 dividing n (2 ≤ p < R ≤ 60, two (α, β) orders): **1864/1864 certified** by G′. This
+  confirms B's "every O1 word whose n has a prime factor ≤ 7 is covered".
+- *§5 Claim* (N_s − N_{s′} = ±1 ⇒ primitive) **correct**: for q ∤ d each ⟨d⟩-coset meets each residue class k/q
+  times. B's statement that it is "two-stack" is an assessment.
+- Context unchanged: all of O1 is covered anyway by one window-1 fold (Prop E, audited by A and C; Theorem S of A3,
+  audited by D). So B's "O1 core is arithmetic" holds for fold, count and grouping moves only.
