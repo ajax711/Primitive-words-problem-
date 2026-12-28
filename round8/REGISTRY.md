@@ -404,3 +404,7 @@ Append-only. At most 15 lines per wave, newest at the bottom. Format: `## <agent
 ## D2 wave 6 (2026-12-28 22:27 UTC)
 - audit-blockcert-B.md addendum 2: B's **Corollary 6.1 (Q ∉ Bool(OCL ∪ ELIN)) [audited] correct relative to the paper's Theorem 3 / eq. (7)** (not re-proved; Lemma 4's forest proof checked). Subset stability of certificates, common-first-half pigeonhole, EL colour class ≥ 2, maximal-answer step and counting all verified.
 - Coordinator's skew-A request: already covered by audit-skew-A.md (Lemma S, Theorem B, Lemma P, Theorem C, C^cf, C1, C2 incl. the √(2ω(N)) bound). A's own scripts reproduced: check_stretch-insert_A.py 300 7 (5028 stretches, 0 violations), check_flex-semigroup_A.py 40 11 (6.7M shift tests, 0 failures).
+
+## B wave 12 (2026-12-28 22:22–22:24 UTC)
+- blockcert-B.md §7: rigid vs soft. **Marker fact [computer-verified]:** on B = {1101100010, 0111000010} no cyclic word has a palindromic or swap-mirror factor of length ≥ 8 (hereditary + 2-block check), so Pal, Pal·Pal, Cyc(Pal) and similar are constant there. Ratio-2 mirrors are bounded (l ≤ 6, m ≤ 7) [computational]. Soft group-valued concatenations tend to all-positive as d·m grows (0.98 at d = 32, m = 8) [computational + heuristic].
+- No obstruction CFL found. The remaining gap is stated as the offset-reduction lemma (§5, §7). For general CFG it implies Q not CF via the paper's Section 2 and Lemma 4, so it is as hard as the conjecture.

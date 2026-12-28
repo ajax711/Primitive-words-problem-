@@ -196,3 +196,38 @@ Bool(OCL) [the last claim is an assessment, not checked].
 The same argument works for any class X whose members are *constant* on φ(B′^m) for some B′ inside every large block
 alphabet that has a common first half. So the real target is a class where neither constancy nor bounded certificates
 are known: concatenations with offsets (§3, §5).
+
+## 7. Rigid versus soft comparisons: why no obstruction CFL turned up (B wave 12)
+
+The test cases split into two kinds.
+
+**(a) Rigid (equality) comparisons, killed by block design.** Mirror factors are the rigid comparisons a CFL can make
+at arbitrary offsets. They are palindromes u = u^R and swap-mirrors u = swap(u^R).
+*Marker fact [computer-verified finite check].* For B = {1101100010, 0111000010}, no cyclic word of B^m (m ≥ 2) has a
+mirror factor of either kind of length ≥ 8.
+*Proof.* Mirror factors are hereditary: deleting the first and last letter keeps the property. So a long one
+contains one of length 8 or 9. That factor lies inside two consecutive blocks (d = 10), and all four 2-block windows
+occur in the words of B^5 that were checked (`check_blockcert-marker-B.py 10 5 1500 1` prints the pair and the
+maximum 7, also at m = 7, 9). ∎
+So on this B, Pal, Pal·Pal, Cyc(Pal), "has a mirror factor of length ≥ n/2" and their swap versions are empty or
+constant from small m on. Ratio-2 mirrors (x_i = y^R_{2i}, the simplest drifting comparison) are bounded by l ≤ 6 on
+the same B for m ≤ 7 [computational only; this property is not hereditary, so there is no finite-check proof].
+
+**(b) Soft (group-valued) comparisons become all-positive.** For L_odd·L_odd (S₃ fold products), the fraction of
+positive words on random two-block B grows towards 1 with d and m (`check_blockcert-soft-B.py`; mean 0.54 at d = 6,
+m = 4; 0.98 at d = 32, m = 8; at d = 32 between 1 and 3 of 12 alphabets are all-positive at every m tested). Heuristic:
+there are about dm/2 cuts, and each is good with probability 1/36. The fillings cannot spoil all cuts at once, so
+large blocks make soft languages constant. Lemma FO also makes one chosen offset uniform. [assessment, no proof]
+
+**What a genuine obstruction would need.** A CFL whose comparisons are rigid at unboundedly many offsets and
+cannot be killed by any block alphabet. In a CFL, rigid comparisons are nested equalities: mirrors with bounded
+drift rates, killable by markers in the cases tested. Constituent boundaries fixed by patterns lie at boundedly many
+offsets. Boundaries fixed by length arithmetic lie at offsets in (1/D)·d·ℤ for a bounded D (semilinearity). So in
+every case I could construct, the offsets that matter form a bounded set, and Lemma FO applies. Turning this into a
+proof is the **offset-reduction lemma** of §5. Proving it for general CFLs would, by Section 2 of the paper and
+Lemma 4, prove that Q is not CF. So it is as hard as the conjecture, and I have no proof.
+
+**Exact unresolved lemma (stated for D/A/C):** for every CFG G there is a block alphabet B (|B| ≥ 2) and a bounded
+set S* of offsets such that every z ∈ φ⁻¹(L(G)) ∩ B^m has a derivation all of whose constituent boundaries, except
+boundedly many, lie at offsets in S*. Together with Lemma FO extended to nested constituents, this gives Theorem 3
+for CFLs.
