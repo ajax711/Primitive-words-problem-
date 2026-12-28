@@ -348,8 +348,49 @@ skew nor branching skeletons provide one.
    group components (counters mod M). Unbounded counters (L₁-type) cannot occur on H because short counts are ≡ 0 mod Q.
    But turning this into "the spine relation lies in a kernel" again needs a content-fixed decomposition.
 
-## 8. Next lemma
+## 8. Wave 4: the rigid regime is self-similar at token level [assessment] and handover
 
-Lemma U′ (§5) for track A's linear goal: rigid regions with adaptively switching rates. For the branching goal: a tree analogue of Lemma K, i.e. a statement that in a
+**Coupling components (linear case, L ≫ D chosen after G).**
+- In the rigid regime every box with two long segments of *different* rates makes both of its runs flexible. The two
+  rate vectors span a lattice containing (±D, 0) and (0, ±D) when D is a multiple of the determinant, and long
+  segments allow O(D) cycle removals. So rigid boxes have a single rate.
+- Consecutive long boxes share a run. Hence the coupling graph of a maximal sequence of long boxes (a *component*) is a
+  tree, with exactly one linear invariant I_C(u) = Σλ_i u_i.
+- Components are separated by short boxes, i.e. near-(b,b) points where both heads are within O(K) of a token boundary.
+- A periodic target u′ of period d is reachable iff (I_C(u))_C ∈ A_d·(L + Dℤ)^d, where A_d is the c × d matrix of class
+  sums of the λ's (positivity is automatic for L ≫ D).
+- With few long components the system is generically solvable and a power is derived. Soundness therefore forces many
+  short components (or degenerate rows, which are Theorem C-type conflicts).
+
+**Self-similarity.** If all components have ≤ s runs, the near-(b,b) points are synchronisation points. The derivation
+becomes a *token-level* linear derivation reading super-chords (left token string, right token string) of length ≤ s,
+over the binary token sequence v of H, with the number of tokens per side chosen adaptively. So the open case is the same
+problem one level down, over random binary content without long runs, where flexibility is no longer available:
+
+**Lemma U_tok (open; implies Lemma U′ for H).** Let A be a nondeterministic finite two-head automaton reading a cyclic
+binary word from both ends, advancing the heads adaptively, with all accepted cyclic words primitive. Then A accepts a
+vanishing fraction of the words x x′ of H_bin.
+A cleaner variant, probably equivalent in difficulty: no linear language L with Cyc(L) ⊆ Q contains a fraction ≥ ε of
+{0,1}^n for infinitely many n.
+For synchronous and constant-rate heads, this is Theorems F/F′/B. For adaptive heads, it is the 2-D (percolation-type)
+existence problem of §3.
+
+*Literature (located, not read):* the result that Q is not linear (S. Horváth, cited in Dömösi–Horváth–Ito–Katsura,
+Publ. Math. Debrecen 2004) is a single-word pumping statement. It does not give the density/sandwich form needed here.
+
+**Handover.**
+- What is proved here (awaiting audit): Lemma S (any CFG; weak hypothesis refuted), Theorem B (balanced components),
+  Theorems C and C^cf (run-length flexibility).
+- Open:
+  - linear: Lemma U′ → Lemma U_tok;
+  - branching: Lemma R (skeleton-level kernel).
+- For any attempt on the adaptive case, note:
+  - the weak hypothesis "a R ab" is false (§1);
+  - unions over interleavings are content-fixed, but they are not products along adaptive cuts;
+  - any proof must use count saturation (L₁ battery, §1) and must output odd/adaptive exponents (Prop RT).
+
+## 9. Next lemma
+
+Lemma U_tok (§8) for track A's linear goal. For the branching goal: a tree analogue of Lemma K, i.e. a statement that in a
 derivation tree of a random H word some subtree (X ⇒* f Y f′) has context relation R-equivalent to its ω-iterate with
 the complementary context. By the L₁ battery item, any such statement must use count saturation.

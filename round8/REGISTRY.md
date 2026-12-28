@@ -379,3 +379,8 @@ Append-only. At most 15 lines per wave, newest at the bottom. Format: `## <agent
 - skew-A.md §6 **Theorem C^cf** [written proof, awaiting audit]: for **every CFG** G with Cyc(L(G)) ⊆ Q and D ≡ 0 mod D₀(G): in any derivation of a word with runs in {L, L+D}, runs containing a long pure node (yield a^x, x ≥ T+D) are freely adjustable (unary CFLs are ultimately periodic), so the rigid runs conflict with every proper period. For H: a defect pair is rigid, |R| ≥ √(2ω(N)).
 - Skeleton reduction [sketch]: rigid runs are read by chains (linear pieces between < 2N branch nodes of the b-Steiner tree) at fixed two-sided rates; the rigid regime is content-blind, and randomness enters only via linear coupling constraints. Coupled pumping provably cannot finish (coker = fold invariants, consistent with Prop RT). Precise open lemma for goal (2): Lemma R (skeleton-level kernel). §7: six routes scouted, one open (route 2).
 - No result for the conjecture.
+
+## A4 wave 4 (2026-12-28 22:21 UTC)
+- skew-A.md §8 [assessment]: in the linear rigid regime, rate switching inside a box gives flexibility; components (maximal runs of long boxes) are trees with one invariant each; few long components ⇒ a periodic target is reachable ⇒ contradiction. So soundness forces short components, and then the derivation is a token-level adaptive two-head reading over the binary sequence v: the open case is self-similar. Open core: **Lemma U_tok** (adaptive finite two-head automata on random binary near-squares). Handover written in §8.
+- Literature located (not read): Q not linear (Horváth, cited in Dömösi–Horváth–Ito–Katsura 2004); single-word, not the sandwich form.
+- No result for the conjecture.
