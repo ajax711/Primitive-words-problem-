@@ -54,3 +54,31 @@ the logical map it implies Q not CF, so it is at least as hard as the conjecture
   by exactly 1; as o ≥ 2 one of them leaves F_ν, so a certificate must fix k or j − 1 − k for each of the ⌊j/2⌋ pairs
   (the centre of odd j is self-paired and excluded). B2's "set and flip" wording reaches the same conclusion.
 - Lemma Z is a proof sketch with a check; not audited. The two-level experiment is computational.
+
+## Addendum 2 (22:51 UTC): B2 wave 3, §9.1–9.2
+
+**Lemma A, Theorem AP, Corollary AP, Corollary 9.2: [audited] correct** (9.2 relative to the paper's (7)). §9.3 is
+stated as a written proof but is a reduction sketch; not audited. Scope: bounded concatenations of aperiodic
+even-linear and regular pieces only; group kernels and unbounded nesting remain open; no bearing on closure beyond
+the Bool(…) separation.
+
+- Lemma A: in a finite monoid, x ∈ K and y ∈ M give xy ≤_R x with xy J x, hence xy R x (stability); dually yx L x. So amc
+  and ac are both in R_a ∩ L_c, one H-class, which is trivial when M is aperiodic. Correct.
+- Theorem AP: a window of length d meets the V-parts (V at the block end) in total exactly v letters in ≤ 2 intervals,
+  and every block boundary is adjacent to a V-interval, so V-free stretches of each side stay inside one C-part; hence
+  ≥ d − 2v C–C pairs in ≤ 5 intervals, one of length ≥ ℓ₁, of the form (C_i, C_{σ−i}). Goodness puts y₀ there and in the
+  pairs near the centre (|u| ≥ 6d keeps them disjoint); then μ(fold u) = a·m·c = a·c by Lemma A, with a fixed by the
+  first/last d letters and c by the 2d letters around the centre (≤ 7 blocks, ≤ 8 as stated). Goodness probability:
+  on one side of σ/2 the pairs use distinct positions of C, so ≥ ℓ₁/(2ℓ₀) − 1 disjoint independent windows; union over
+  O(d²) (σ, interval) choices. Correct.
+- Corollary AP: cut positions are fixed letter positions (equal block lengths); fixed blocks keep every long aperiodic
+  piece's determining windows, and y₀ lies in the common part for every filling; regular pieces read fixed partial
+  blocks plus whole blocks with a common transformation. Correct; 10k + 2 is a safe count.
+- Corollary 9.2: with v = ⌈2ηd⌉ + 1 (η small so that v < d/8 and 2^d e^{−Ω(d)} < |B₀|/2), a good C is shared by
+  ≥ 2^{v−ηd−1} ≥ 2^{ηd} blocks; C contains the first half, so the EL colouring applies with T varying only in V; regular
+  classes cost a bounded factor. On the resulting B: one-counter certificates ≤ K (subset stability), even-linear answers
+  constant in m, CAT_AP certificates O(k); the paper's §2 argument then runs with the union of certificates. Correct.
+
+*Checks [computational].* `check_audit_lemmaA_D2.py 6000 5`: transition monoids of random DFAs: 622 aperiodic, 0
+violations of amc = ac on K; control: 340 of 4975 non-aperiodic monoids violate it (so the test is not vacuous).
+B2's `check_aperiodic-fold-B2.py 15 24 3 2 7 9`: 48 000 tests, 0 conflicts.
