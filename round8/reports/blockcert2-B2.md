@@ -1,0 +1,188 @@
+# blockcert2-B2: the paper's §7 question for pushdown automata — reductions, shallow runs, anatomy of an obstruction
+
+Agent B2, Round 8. Wave 1: 2026-12-28 22:03–22:23 UTC. **No result for the conjecture.**
+Source: the user's paper *The Language of Primitive Words Is Not in the Boolean Closure of One-Counter Languages* (17 pp.,
+read in full; not copied). Its Definition 2, Theorem 3, Lemma 4, Lemma 7, Prop. 12 and §7 are cited by those names. The
+paper is an external input: statements that use its Theorem 3 are conditional on it ([uses paper Thm 3]).
+Companion: `blockcert-B.md` (Agent B, Theorem EL for even-linear languages, offset obstruction). This report does not
+repeat it. It was written in a separate worktree because Agent B was writing `blockcert-B.md` in the worktree assigned
+to me.
+Scripts: `round8/scripts/check_blockcert2-B2.py` (T1–T3), `round8/scripts/check_shallow-oc-B2.py` (Lemma SH).
+
+Notation. B is a set of ≥ 2 distinct binary blocks of length d, φ concatenates blocks, ω(m) is the number of distinct
+prime factors of m. For L ⊇ Q, a *witness* at block count m is a z ∈ B^m with φ(z) primitive and a certificate of size
+≤ ω(m) for φ(z) ∈ L. "§7 holds for L" means: some B has witnesses at arbitrarily large m.
+
+## 0. Summary
+
+1. **Lemma R, Lemma T [written proof; T checked].** For L ⊇ Q, being a witness depends only on L ∩ Pow (Pow = proper
+   powers). On two blocks X, Y that differ in one bit, binary powers among non-constant fillings are exactly the
+   block-level powers. So the two-block form of §7 is the d = 1 question for the CF language h⁻¹(L) ⊇ Q. With
+   path patterns (T3) it becomes: is there a prime q | m with h(v)^q ∈ L for every v in a class of 2^{m/q−ω(m)} words?
+2. **Prop M [written proof, uses paper Thm 3].** If a Boolean combination L₁ of one-counter languages satisfies
+   Q ⊆ L₁ ⊆ L, then §7 holds for L, at all large m with ω(m) ≥ rK.
+3. **Lemma SH + Theorem OC [written proof; SH checked].** For a PDA P, a stack symbol U and c ≥ 0, let L^sh(P,U,c) be the
+   set of words with an accepting run in which every maximal non-U excursion (a symbol other than U above the prefix
+   ⊥U^k) reads ≤ c input bits. Then L^sh(P,U,c) is one-counter. Hence: (a) if every primitive word has a (U,c)-shallow
+   accepting run in some PDA for L, §7 holds for L; (b) **if Q = L(P), then for every U, c there are B, K such that no
+   primitive φ(z), z ∈ B^m, ω(m) ≥ K, has a (U,c)-shallow accepting run.** Every accepting run of a PDA for Q on such
+   words must carry a non-U symbol across more than c input bits.
+4. **Prop N [written proof].** If §7 fails for a CF L ⊇ Q given by a CNF grammar with N nonterminals, then u^j ∈ L
+   implies j ≤ 2^{N|u|²−1}/|u|. So an obstruction must reject all "high" powers. Together with Prop M, an obstruction
+   is a CF L ⊇ Q that contains no Bool(OCL) superset of Q, rejects all high powers, and, in every PDA, needs long
+   non-counter excursions on generic primitive inputs. No such L is known (Q itself would be one if Q were CF).
+   Proving that none rejects all high powers would prove (P) below, hence that Q is not CF.
+5. **Remark P (Pal ∪ NonSq).** For this CF superset of Q, palindromic squares need certificates of size ≥ m/2 on every
+   B closed under reversal (T2 confirms the exact value m/2). Agent B's Theorem EL shows that a suitable B avoids this
+   (B can contain no palindromic squares), so this barrier is **B-dependent**. It only shows that B must depend on L.
+
+Logical map (all [written proof]): (P) "every CF L ⊇ Q contains infinitely many powers of one word" ⇒ §7 for every CF
+L ⊇ Q (witnesses at primes, Prop. 12(2)) ⇒ Q is not CF (Lemma 4 with L = Q). Neither converse is known. Prop N shows that
+(P) is equivalent to: every CNF grammar G with L(G) ⊇ Q generates some u^j with j > 2^{N_G|u|²−1}/|u|.
+
+## 1. Lemma R and Lemma T: §7 is a statement about the powers in L
+
+**Lemma R.** Let L ⊇ Q, z ∈ B^m, I ⊆ [m]. Then I is a certificate for φ(z) ∈ L iff every z′ ∈ B^m that agrees with z on I and
+has φ(z′) ∈ Pow satisfies φ(z′) ∈ L (and φ(z) ∈ L).
+*Proof.* Fillings with φ(z′) primitive are in Q ⊆ L. ∎
+
+**Lemma T.** Let X, Y ∈ {0,1}^d differ in exactly one position s, and let z ∈ {X,Y}^m (m ≥ 2) be non-constant. Then φ(z) is a
+binary proper power iff z is a proper power over {X, Y}.
+*Proof.* (⇐) is clear. (⇒) Write φ(z) as m rows of width d (position t = id + j is row i, column j). Every column j ≠ s is
+constant, and column s reads z (X ↦ X_s, Y ↦ Y_s), which is non-constant. Suppose φ(z) = r^e with e ≥ 2 and g = |r| < dm.
+Then φ(z)_t = φ(z)_{(t+g) mod dm} for all t. Write g = ad + b with 0 ≤ b < d. Since d | dm, the map t ↦ t + g sends column
+j to column j + b mod d. If b ≠ 0, every position of column s has the letter of a position in the constant column
+s + b mod d, so column s is constant, a contradiction. So d | g, rotation by g/d fixes z, 0 < g/d < m, and z is a proper
+power. ∎
+*Check* T1: d ≤ 4, all X and s, all non-constant fillings m ≤ 8 (48,412 cases): 0 mismatches.
+
+**Consequence (two-block §7 = one-letter §7).** Let h : {x,y}* → {0,1}*, x ↦ X, y ↦ Y. Then L′ = h⁻¹(L) is CF. It contains
+every non-constant primitive word over {x,y}, by Lemma T, so L′ ⊇ Q_{x,y} \ {x, y}. A partial word π on [m] over {x,y}
+with ≤ ω(m) letters is the pattern of a witness on {X,Y} iff π has a primitive completion and every completion that is
+a proper power over {x,y} lies in L′. The constant completions are block powers too. So the two-block case of §7 is
+exactly the d = 1 case for CF languages ⊇ Q. Larger B add freedom, since fewer fillings are powers.
+
+**Path patterns (T3).** Let m be squarefree with primes q₁, …, q_k, q (k + 1 = ω(m)). Put P₀ = 0, P_i = P_{i−1} + m/q_i, with
+alternating letters. Then π blocks exactly q₁, …, q_k, its k + 1 positions are distinct mod m/q, and q is unblocked.
+*Proof.* P_i − P_j = Σ_{l∈S} m/q_l for an interval S of indices. Divided by m/q this is q·Σ_{l∈S} 1/q_l. That is not an
+integer, because the denominator of Σ_{l∈S} 1/q_l is Π_{l∈S} q_l, which is coprime to q. So the positions are distinct
+mod m/q. The pair (P_{i−1}, P_i) blocks q_i. ∎ (T3 checks m ≤ 30030.)
+So witnesses at squarefree m on {X,Y} exist if, for some prime q | m, **L contains h(v)^q for all v ∈ {x,y}^{m/q}
+consistent with k + 1 prescribed letters**. Conversely, a witness at m needs, for an unblocked prime q (one exists by
+Lemma 4), 2^{m/q − ω(m)} words v with h(v)^q ∈ L.
+
+## 2. Prop M: Boolean one-counter sandwiches
+
+**Prop M [uses paper Thm 3].** Let L₁ = f(L′₁, …, L′_r) with L′_i ∈ OCL_{0,1} and f Boolean, and suppose Q ⊆ L₁ ⊆ L. Let B, K be
+the alphabet and bound of Theorem 3 for the list. Then for every sufficiently large m with ω(m) ≥ rK there is a witness
+for L at m on B.
+*Proof.* Take z ∈ B^m maximising |ans(z)|, where ans(z) = {i : φ(z) ∈ L′_i}. Take the union I of one certificate (size ≤ K)
+for each i ∈ ans(z), so |I| ≤ rK ≤ ω(m). Every z′ agreeing with z on I has ans(z′) ⊇ ans(z), hence = ans(z) by maximality.
+By the paper's count (§2: fewer than |B|^{m−rK} images in φ(B^m) are proper powers, for large m), some such z* is primitive.
+Then f(ans(z*)) = 1, because φ(z*) ∈ Q ⊆ L₁. So every z′ agreeing with z* on I has φ(z′) ∈ L₁ ⊆ L. I is a certificate for
+z*, and z* is a witness. ∎
+So §7 can only fail for an L with no Bool(OCL) set between Q and L. NonSq, NonPow_p and every finite intersection of
+NonPow_p's are one-counter (or Bool(OCL)) supersets of Q, so §7 holds for all of them and for every L containing one.
+
+## 3. Shallow runs are one-counter runs (route (i), positive core)
+
+*PDA model.* One-way nondeterministic PDA over {0,1} with bottom marker ⊥, ε-moves allowed. A move inspects the top
+symbol and pushes one symbol, pops one (not ⊥), or keeps the stack. Acceptance is by final state with only ⊥ left (any
+CFL has such a PDA). Fix U ∈ Γ. At each time write the stack as ⊥U^k Y, where Y is empty or begins with a symbol ≠ U.
+A *maximal excursion* is a maximal time interval with Y ≠ ε. It begins with a move that pushes a symbol ≠ U onto top U or
+⊥, and it ends with the move that pops that symbol. During it, ⊥U^k is untouched. A run is **(U,c)-shallow** if every
+maximal excursion consumes ≤ c input bits.
+
+**Lemma SH [written proof].** L^sh(P,U,c) = {w : P has a (U,c)-shallow accepting run on w} is a one-counter language.
+*Proof.* For an excursion that starts in state q on top τ ∈ {U, ⊥} and reads v, its effect depends only on (q, τ, v). Moves
+see only the top, and the material below the pushed symbol is not reached before the excursion ends. Let
+E(q, τ, v) ⊆ S be the set of end states (computable; finite data for |v| ≤ c, even with ε-moves, because the
+excursion's ε-closure is a CF reachability question with a finite answer). The one-counter machine has the
+configuration (state, k), with top ⊥ iff k = 0 (a zero test). It performs every move of P that, on top U or ⊥, pushes U
+(+1), pops U (−1) or keeps the stack. It also performs, for |v| ≤ c and q′ ∈ E(q, τ, v), a macro move that reads v
+through a private chain of states and goes to q′ with k unchanged. Its runs correspond to (U,c)-shallow runs of P. The
+U-level moves are copied, and each maximal excursion is replaced by its macro move, and conversely. Acceptance is state
+in F and k = 0. ∎
+*Check* (`check_shallow-oc-B2.py`): random real-time PDAs (2–4 states, stack symbols U, X, Y), direct search over PDA
+configurations tracking excursion lengths vs. the one-counter simulation with brute-force summaries. Runs 200/9/3/1,
+300/10/4/2, 300/9/2/3: 204,600 + 614,100 + 306,900 words, of which 29,853 + 89,509 + 29,342 accepted, **0 mismatches**.
+
+**Theorem OC [uses paper Thm 3].** Let P be a PDA, U ∈ Γ, c ≥ 0, and let B, K be Theorem 3's data for L^sh(P,U,c).
+- (a) If some primitive φ(z), z ∈ B^m, with ω(m) ≥ K has a (U,c)-shallow accepting run, then z is a witness for L(P)
+  (indeed for every L ⊇ L^sh(P,U,c)). In particular, if every primitive word has such a run, §7 holds for L(P), at
+  every large m with ω(m) ≥ K (Prop M with L₁ = L^sh ⊇ Q).
+- (b) If L(P) = Q, then L^sh(P,U,c) ∩ φ(B^m) = ∅ whenever ω(m) ≥ K. So every accepting run on every primitive φ(z),
+  z ∈ B^m, ω(m) ≥ K, has an excursion above the U-level that reads > c bits. This holds for each U and c, with B, K
+  depending on (P, U, c).
+*Proof.* (a) Theorem 3 gives a certificate I of size ≤ K ≤ ω(m) for φ(z) ∈ L^sh ⊆ L(P). (b) If φ(z) ∈ L^sh, then (a) gives a
+certificate of size ≤ ω(m) for L^sh ⊆ Q, and Lemma 4 produces a proper power in L^sh ⊆ Q, a contradiction. ∎
+*Relation to other work.* The stack-cost report (`infinite-ambiguity/round6/reports/stack-cost.md`) proves that a PDA
+for Q pushes ≥ εdm non-U symbols on every run over B^m. Theorem OC(b) is different and complementary. Short excursions,
+however many, are harmless. What is forced is **one long excursion**, a non-U symbol that survives > c bits. The two
+conditions are logically independent: many short excursions vs. one long excursion with few pushes. Variants: the
+level set ⊥U^* can be replaced by ⊥(π)^*π′ for a fixed word π and prefix π′ of π (phase in the state). Finite unions
+over U are allowed in (a), since OCL is closed under union.
+
+*What route (i) needs next.* Long excursions are exactly the even-linear / Pal-type structure. An excursion that reads
+v and returns is a mirror computation, so its effect on v is a fold relation. Agent B's Theorem EL makes *aligned*
+mirror comparisons constant on a suitable B. A §7 proof for general PDAs along this route needs both at once:
+(i) counter-type redistribution at the U-level, which is Theorem OC; (ii) EL-type uniformity for long excursions at
+*arbitrary offsets*, which is Agent B's open Offset lemma; and (iii) a nesting argument for excursions inside
+excursions. (iii) is where the stack depth enters. A block boundary inside an excursion of depth ≥ 2 sees two
+unaligned mirror comparisons at once.
+
+## 4. Anatomy of an obstruction (route (iii))
+
+**Prop N [written proof].** Let L ⊇ Q be generated by a CNF grammar G with N nonterminals. If some word u has u^j ∈ L for
+infinitely many j, then §7 holds for L (Prop. 12(2): witnesses at infinitely many prime counts). If not, then for every u,
+max{j : u^j ∈ L} ≤ 2^{N|u|²−1}/|u|.
+*Proof.* Let r = |u| and define a unary grammar G_u with nonterminals A_{i,j} (A ∈ V, i, j ∈ ℤ_r). It has rules
+A_{i,k} → B_{i,j} C_{j,k} for A → BC and all j, and A_{i,i+1} → a for A → u_i. By induction on derivations,
+A_{i,j} ⇒* a^ℓ iff A ⇒* the length-ℓ factor of u^ω at offset i and j ≡ i + ℓ. So S_{0,0} generates a^ℓ iff r | ℓ and
+u^{ℓ/r} ∈ L. If this unary language is finite, no useful nonterminal repeats on a root-to-leaf path of a derivation
+tree. In CNF without unit or ε rules, such a repeat could be pumped into infinitely many words. So the depth is ≤ Nr² and
+the length is ≤ 2^{Nr²−1}. ∎
+(The prime-count step is Prop. 12(2) of the paper, re-checked: J(u) ⊇ a₀ + tℕ; Dirichlet gives infinitely many primes
+p ≡ r₀ (mod t) with gcd(r₀, t) = 1. Choose c with c·r₀ ≡ a₀ (mod t). Then (u^c)^p ∈ L, and B = {u^c, Y} with Y one bit
+from u^c gives the witness (u^c)^{p−1}Y with the single fixed block u^c. Mixed fillings are primitive by Lemma T.)
+
+**Profile of any CF L ⊇ Q for which §7 fails** (combining Props M, N and Theorem OC):
+1. L ∩ u* is finite for every u, and in fact u^j ∉ L for j > 2^{N|u|²−1}/|u|. So L must reject all high powers, i.e. words
+   whose primitive root has length O(√log n).
+2. No Boolean combination of one-counter languages lies between Q and L. In particular, L contains no
+   ∩_{p∈P} NonPow_p for a finite P.
+3. For every PDA for L and every (U, c), and with B the paper's alphabet for L^sh, all accepting runs on primitive inputs
+   over B at large ω(m) contain long non-U excursions.
+4. At composite m (Lemma T, path patterns): for every prime q | m and every set of ω(m) prescribed letters, some h(v)^q in
+   that class is rejected. The rejected q-th powers must be dense at every scale.
+
+No CF language with property 1 alone is known. The only candidates that come to mind (Q ∪ {primitive squares}; the
+complement of {u^j : j ≥ f(|u|)}) require universal checks over all short periods, and nothing indicates they are CF.
+On slices one can do it: on (a⁺b)⁺, "not all a-runs equal" is CF and rejects every power of a^k b. **The difficulty is
+uniformity across root shapes, the same phenomenon as in Rounds 7–8.** I do not claim that an obstruction cannot exist.
+
+## 5. Remark P: Pal ∪ NonSq (B-dependent barrier) [written proof + check]
+
+L₀ = Pal ∪ NonSq is CF and contains Q. Let B be closed under reversal, m ≡ 0 (mod 4), and φ(z) a palindromic square. If
+I ∌ i, i + m/2 for some i < m/2, put Y ≠ z_i in both places. Then φ(z′) is still a square. It is not a palindrome, because
+z′_i = Y ≠ z_i = rev(z_{m−1−i}) = rev(z′_{m−1−i}), and m − 1 − i ∉ {i, i + m/2} since m ≡ 0 (mod 4). So φ(z′) ∉ L₀. Hence
+|I| ≥ m/2. T2 computes the exact minimum, m/2, for B = {0,1}, {01,10} at m = 4, 8. For B = {001, 011}, which is not
+reversal-closed, there are no palindromic squares, and NonSq's 2-block certificates take over. So the barrier says only
+that B must be chosen depending on L (as in Agent B's Theorem EL). It does not obstruct §7.
+
+## 6. Battery
+
+- NonSq, NonPow_p: one-counter, so they are covered by Prop M and Theorem OC(a), with witnesses. Nothing here says they
+  are not CF.
+- Q ∩ (ab*)^n (fixed n, CF, ⊆ Q): Theorem OC(b) applied to a PDA for it asserts only that shallow runs miss φ(B^m) for
+  large ω(m). That is true for a trivial reason: on any B, a certificate cannot leave a block free, since changing it
+  changes the number of a's. No non-CF conclusion follows. Props M, N concern supersets of Q and do not apply.
+- Prop. 12's example Q ∪ {v² : v ∈ Q} (not claimed CF) has J(u) ⊆ {1, 2} for primitive u, consistent with Prop N's profile.
+
+## 7. Open lemma for this track
+
+**Excursion lemma.** For a PDA P with L(P) ⊇ Q, there are B and K such that, for arbitrarily large m with ω(m) ≥ K, some
+primitive φ(z), z ∈ B^m, has an accepting run in which every excursion above the U-level that reads more than c bits is an
+even-linear-type mirror computation whose alignment, as in Theorem EL, is controlled by ≤ K fixed blocks.
+For L(P) = Q this is false, by Lemma 4. So the lemma is exactly as strong as the conjecture. Its smallest open case is
+Agent B's Offset lemma, which covers depth-1 long excursions at arbitrary offsets.
