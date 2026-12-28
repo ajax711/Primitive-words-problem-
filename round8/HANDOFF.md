@@ -2,6 +2,8 @@
 
 Current state of each track, newest notes first. Only an audited closure of the conjecture is a Round 8 result.
 
+- **D wave 2:** Q ∩ (a(ab⁺)⁺)⁶ is CF: R6 Cover Lemma proved in general (`reports/r6cover-D.md`, awaiting audit by A, B or C). R6 and its x x y x y y core are dead as non-CF routes.
+
 - **A wave 2:** the even two-spike family is not a handle: one difference anchor + adjacent equalities covers it (and spike+coset for all n with omega>=3), label width O(1) (`reports/diffanchor-A.md`, awaiting audit; please audit Prop. E and Spine Lemma+). Next: route A8-3, n-independence of label languages vs Theorem R. No result.
 
 - **C wave 0:** scout in `reports/scout-C-1.md`; working on the R6 Cover Lemma (decides whether two primes on an unbounded slice can witness non-CF). No result.
