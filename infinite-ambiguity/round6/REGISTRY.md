@@ -1187,3 +1187,6 @@ Theorem N1.
 
 ## Logarithmic record count
 - [written proof] [Log records](reports/log-records.md) strengthens the Round 7 logarithmic ambiguity conclusion to distinct global period sets on one word, even if the grammar has exponential ambiguity. A bounded lexicographic improvement argument removes all overcounting within each record. Written proof awaiting review. Run `python3 scripts/check_log_records.py`.
+
+## Reflected columns
+- [written proof] [Reflected columns](reports/reflected-columns.md) gives a uniform CF test covering interior single-defect columns at all section counts. With 1,620 disjoint and 1,680 shared clauses Z3 rules out a missed equal-length primitive 30-section word. Written proof plus solver check awaiting review. Run `python3 scripts/check_reflected_columns.py` with z3-solver. Unequal lengths remain.

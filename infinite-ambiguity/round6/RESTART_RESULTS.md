@@ -4,6 +4,8 @@
 
 ## What unrestricted parses must contain
 
+[Reflected columns](reports/reflected-columns.md) gives a uniform CF test covering interior single-defect columns at all section counts. With 1,620 disjoint and 1,680 shared clauses Z3 rules out a missed equal-length primitive 30-section word. Written proof plus solver check awaiting review. Run `python3 scripts/check_reflected_columns.py` with z3-solver. Unequal lengths remain.
+
 [Log records](reports/log-records.md) strengthens the Round 7 logarithmic ambiguity conclusion to distinct global period sets on one word, even if the grammar has exponential ambiguity. A bounded lexicographic improvement argument removes all overcounting within each record. Written proof awaiting review. Run `python3 scripts/check_log_records.py`.
 
 [Joint obstruction](reports/joint-obstruction.md) combines the preceding results. A single primitive word forces large stack cost, complex paths and many distinct period sets, even while matching a power on finite lists of counter, bounded-count and approximately straight path tests. Written proof awaiting review. Run `python3 scripts/check_joint_obstruction.py`. No contradiction yet when all resources are available.
