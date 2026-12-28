@@ -30,3 +30,11 @@ B's G_R).
    both lie in A. So the extra "different fixed tokens" move (which covers part of the two-spike family; see my
    derivedfold addendum) does not help on O1 either. Together with A's Prop O (fixed (α, β): NonSq ∩ {exactly two
    f_β}), the open part is O1* with unbounded α ≠ β, as both A and B say.
+
+## Addendum: §4 (B wave 7), Prop U2
+
+**Correct** ([audited]). c_aa counts the two CRT solutions. For p = 2 an aaa can occur (both solutions adjacent),
+but the count stays 2. Check (4): 0 deviations for coprime 2 ≤ p < R ≤ 60.
+Precision: "for each fixed α" has to mean the value on the marks. If instead the *non-mark* value α is fixed and the
+mark value β is unbounded, the family is also covered: "run ≠ α" is a regular test, so "exactly two adjacent marked
+tokens" ∩ NonSq is again regular ∩ NonSq. So only the case with both values unbounded is open, as B says.
