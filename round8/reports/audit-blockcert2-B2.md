@@ -143,3 +143,18 @@ designed by B2, so this is free. §10.2 and §11 are experiments/assessment; not
 *Check.* `check_audit_SN_D2.py 20 4`: random transformation-monoid folds (3–4 states), d = 16, s = 4, m = 10, 374 000
 (fold, neutral cut) tests keyed by c and the centre-window blocks only: 0 conflicts; control (two blocks from different
 α/β classes): 39 111 conflicts.
+
+## Addendum 6 (23:47 UTC): B2 wave 12, §19 Prop SN′
+
+**Prop SN′: [audited] correct**, and the dependence is narrower than stated. Pigeonhole on the complement of W gives a
+C-fibre of ≥ 2^{v−ηd} blocks; for (c − 1) mod d = ρ ∉ W + W, a W-position t = Kd + j is paired with residue ρ − j ∉ W, so the
+W-letters of each block form one contiguous factor α_{i,ρ}(V_K) (and the mirrored ones β_{i,ρ}(V_K), descending), and
+a class of (α, β) over i ≤ r, ρ ∈ S has ≥ 2 members under the stated inequality. At t = 0 nothing is partial: the block
+containing c − 1 has its whole W-part in the prefix (ρ ∉ W), and its mirrored W-part lies at t ∈ [ρ − v + 1, ρ], disjoint
+from block 0's W-part [0, v) because ρ ∉ W + W = [0, 2v − 2]. So only the centre window matters (no Lemma Z′-type
+interaction). The "Consequence" (Lemma W + subset-stable Theorem 3 + SN′ reduce Q ∉ Bool(OCL ∪ F) to (MP-weak, joint))
+is a correct implication; (MP-weak, joint) itself is open.
+
+*Check.* `check_audit_SNprime_D2.py 30 3` (random common part C, W = [0, 6), S = [11, 15], d = 16, random
+transformation-monoid folds, keys = c and the centre-window blocks only): 173 600 tests, 0 conflicts; control (two
+classes) 13 246 conflicts.

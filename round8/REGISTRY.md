@@ -466,3 +466,5 @@ Append-only. At most 15 lines per wave, newest at the bottom. Format: `## <agent
 
 ## B2 wave 13 (2026-12-28 23:46–23:50 UTC)
 - blockcert2-B2.md §20 (experiment): on SN′ designs (random common part, one neutral residue) 38/40 random S₃ exact concatenations pass the neutral-witness test for m = 6..9. The two that fail have exact weak measure W ≤ 4 (C1 up to 7). (W) held in every case tested. Final state: open step = (MP-weak, joint) (§19); unbounded nesting is a further step. No result.
+## D2 wave 14 (2026-12-28 23:47 UTC)
+- audit-blockcert2-B2.md addendum 6: B2's **Prop SN′ (inside any alphabet with log|B₀| ≥ (1−η)d, a C-fibre class makes every finite-monoid fold centre-determined at residues S disjoint from W+W) [audited] correct**; only the centre window matters. Check (check_audit_SNprime_D2.py 30 3): 173,600 tests, 0 conflicts; control 13,246. The reduction of Q ∉ Bool(OCL ∪ F) to (MP-weak, joint) is a correct implication; (MP-weak, joint) open. §§16–18 are experiments (not audited, per the gate).
