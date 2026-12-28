@@ -98,6 +98,18 @@ def main():
                 hb = [nm for nm, f in B.BATTERY if f(w) or f(ws)]
                 ha = A.in_sandwich(w) or A.in_sandwich(ws)
                 print(j, (L, D, E), 'B battery:', hb, 'A derived folds:', ha, 'WFC(1,6) run level:', wfc(fdbl(j, L, D, E), 1, 6), flush=True)
+    elif mode == 'u2':
+        tot = ok = 0
+        for p, q in ((5, 7), (5, 11), (7, 11), (5, 13), (7, 13), (11, 13)):
+            for N in range(3, 8):
+                n = p * q * N
+                for r in range(1, n // q):
+                    if (2 * r) % N == 0: continue
+                    M = sorted(set(range(0, n, n // p)) | set(range(r, n, n // q)))
+                    if len(M) != p + q: continue
+                    gaps = [(M[(k + 1) % len(M)] - M[k]) % n for k in range(len(M))]
+                    tot += 1; ok += wfc(gaps, 1, 2)
+        print("A's U2, token level, WFC(1,2): certified", ok, "of", tot)
     elif mode == 'cover':
         N, W, R = map(int, sys.argv[2:5])
         for n in range(2, N + 1):

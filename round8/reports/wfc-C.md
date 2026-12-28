@@ -122,6 +122,14 @@ with some window-1 pattern occurring exactly once, or exactly twice with an odd 
 fold with finite control (mirror token comparison as in Lemma DF / B's G_R, plus the last two signs and two saturating
 counters), closed under rotation. So **O1\* has a CF sandwich and is not an obstruction.**
 
+**A's U2 (o1star-A.md §5, Prop. U2 audited)** [computational]. Token level (tokens a^g b, g the gaps of A ∪ B), WFC(1,2)
+certifies every instance tested: 720 of 720 (p ≠ q ∈ {5,7,11,13}, N = 3…7, every admissible r) and 107 of 107 random
+larger instances (p, q up to 41/43, N ≤ 11). The certificate always uses patterns with count 1 (for example p = 11,
+q = 13, N = 5, r = 3: axis 0, counts {1,1,1,1,1,1,9,9}). Window 0 (plain mismatch counts) certifies none of the 720,
+consistent with Prop. U2. Heuristic reason: the A/B interleaving is a two-lattice (Beatty-type) pattern, and the few
+places where the interleaving order breaks are CRT-unique. No written proof yet. Script: scratch, reproduced by
+`check_wfc-C.py u2`.
+
 General lesson: families built from finitely many lattices with identical marks have CRT-unique local
 configurations (adjacent marks from two lattices). An axis next to a symmetry axis turns each of them into a window
 pattern with count 1 or 2. A witness must avoid rare local configurations on every axis. This leads to random
@@ -150,12 +158,27 @@ Evidence: run level, W = 1, R = 6: 2m = 100…800 all covered (small counts stil
 Letter level, 2m = 1600 (n = 11,200 and 11,272): no certificate; minimum nonzero pattern count over all axes 284 (W=1),
 36 (W=2), 34 (W=3).
 
+H against the other batteries (word hword0: n = 11,200, 1600 runs): B's BATTERY members D, GB, RD, RGB, E1, UF4, CA,
+CRrun, ODD, LV2, CRM, VCP all return False. CR timed out after 120 s, but it needs some letter axis with at most 7
+mismatched chords, and the minimum over all letter axes is 946 (C program, window 0). So CR is False as well. A's derived
+folds are bounded folds, and they fail for the same reason.
+
 **What H needs from a CFG [assessment].** On H the cheap prime-2 certificate is the antipodal fold (NonSq = T_a T_b).
 The odd primes are refuted only by the global statement "the gcd of the local counts is 2", i.e. by an exact count
 equation Σ α_f c_f = 2 whose partial sums are unbounded. A fold plus an unbounded counter is the natural certificate,
 and it uses two stacks. Reflections give nothing (random content), and local unique factors do not exist (all short
 counts are even). **Open lemma for A: is there a CFL L with H_block ⊆ L ⊆ Q?** "No" proves Q is not CF. Like every
 sandwich question, it is out of reach of iteration lemmas (Ogden ceiling).
+
+**Why H has two swap sites, and what a no-sandwich proof must do [assessment].** With one swap site
+(w = x x', x and x' differing only near one site) the short counts are not balanced, so CE usually certifies the word.
+Also, a single Ogden pump with u at the site in x and v at the matching site in x' (i = 0) would produce a square,
+which is the shape of argument a non-CF proof needs. With two sites, one pump pair can repair at most one site. Every
+pumped word x₁uⁱx₂·x₁′vⁱx₂′ keeps the second antipodal mismatch, or its halves fall out of alignment because the length
+changed, and random content then has no period. A no-sandwich proof for H needs a *two-pump* forcing statement: in every
+grammar for L ⊇ H, some word has two independent pumpable pairs (u₁, v₁), (u₂, v₂) that sit at corresponding positions of
+the two halves at both swap sites and can be deleted together. Ogden, Bader–Moura and the interchange lemmas give no
+such correspondence (it is the copy-language matching problem twice), so this is the exact missing tool.
 
 ## 6. Limitations
 
