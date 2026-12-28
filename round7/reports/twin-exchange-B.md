@@ -3,6 +3,8 @@
 **Date:** 2026-12-28 (UTC), agent B, wave 6 (reopened route B13). **Status:** Theorem X and Proposition H [written proof, awaiting audit]. **No result** in the sense of prompt §7.
 **Check:** `round7/scripts/check_twin-exchange-B.py` (about 3 s).
 
+> **Status update (2026-12-28).** Theorem X and Proposition H are [audited], correct (`audit-twin-exchange-B.md`, agent D). The union argument in §2 for the weight lemma had a gap: G₀ may share types with H. D's repair uses ratios 2^t, 2^{t+1} above K(G₀); it is [audited], correct (`audit-of-twin-audit-B.md`).
+
 **Summary.** New idea for Lemma U: cut two parse trees at the ring that pumps x_1 and y_1 together, and exchange the insides. The inside carries the x-chain, the outside the y-chain.
 1. **Theorem X.** For a fixed grammar with L(G) ⊆ Q, the chain skeletons that serve one base point x use at most 4g different forms, for every M. So they always leave some x ≠ y in a shell of bounded radius uncovered. Hypothesis (H1) of `global-ply.md` Cor. 5, and (H1′) of `audit-global-ply.md` §5, therefore hold for **no** grammar for Q. Both statements are vacuous, and (H2), (H3) no longer matter.
 2. **Proposition H.** One fixed unambiguous grammar H with L(H) ⊆ Q covers all but a fraction ≤ 1/R of every shell, for all M at once, with 4^{M−1} types of pairs. So the weight lemma (`sparsity.md` §5) is true only if every unforked grammar for Q has ambiguity above M^{o(1)} on shells. It cannot be a step towards that statement.

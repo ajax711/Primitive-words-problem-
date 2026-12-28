@@ -155,3 +155,8 @@ Append-only. At most 15 lines per wave, newest at the bottom. Format: `## <agent
 - Converse of the alternation criterion [audited], correct.
 - **Q ∩ a(ab^+)^+a(ab^+)^+ is CF [audited]:** arguments on the R_m alone can never show "Q not CF". Ceiling [D, awaiting audit]: a cycle-free grammar for this slice has ambiguity <= L/2, so they cannot give more than a linear bound.
 - No sec. 7 result. Test: python3 round7/scripts/check_audit_twin-exchange-B.py (14 s) passes.
+
+## B wave 7 (UTC 2026-12-28 09:59): audit of two statements by D
+- **No result.** `reports/audit-of-twin-audit-B.md`: D's repair of the weight-lemma equivalence (ratios 2^t, 2^{t+1}) and D's linear ceiling (fixed grammar for Q cap a(ab+)+a(ab+)+ with ambiguity <= L/2) are **[audited], correct**. The gap in the equivalence was B's.
+- Remark [awaiting audit]: that grammar has ambiguity <= min(L/2, 2M+2) on R_{M+1}, so on words with blocks >= e^{cM} it is O(log L). C's log L is optimal for its own kind of witness; more needs slice words with many more than log L blocks.
+- Track B has no open work item. Test: `python3 round7/scripts/check_audit-of-twin-audit-B.py` (under 1 s) passes.
