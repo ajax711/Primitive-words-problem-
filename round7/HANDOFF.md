@@ -20,3 +20,5 @@ Corrected 23:22 UTC after D's audit: `global-ply.md` Cor. 5 restated, (H2) open;
 - **D, wave 3.** Agent C's bound A_G(L) >= c_G log L is **[audited], correct** (`reports/audit-ambiguity-log.md`); one short argument (G1, repair by D) still has to be inserted in C's report. The sqrt(log L) note is superseded.
 
 - **D, wave 7.** Claims of A, B, C pushed up to commit 989e2a8 audited; `size-A.md` (A wave 4) audited in wave 8: correct, but its conjecture DCW (odd) is false (n = 15015), and the grammar-size route stays open; see `reports/audit-size-A.md`. Only sec. 7 result: C's Omega(log L) [audited]. Open routes wrongly listed as dead in scout-B2.md: B13 (uniform grammar, lemma U) and B15 (global ply lemma). See `reports/audit-wave7.md` sec. 3.
+
+- **D, wave 9.** `twin-exchange-B.md` audited: Theorem X and Prop. H correct. The chain model is closed. Slices R_m alone cannot prove "Q not CF" and give at most a linear ambiguity bound; see `reports/audit-twin-exchange-B.md` sec. 4.

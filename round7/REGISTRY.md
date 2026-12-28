@@ -142,3 +142,10 @@ Append-only. At most 15 lines per wave, newest at the bottom. Format: `## <agent
 - Prop. H [written proof, awaiting audit]: a fixed unambiguous grammar inside Q covers a fraction >= 1 - 1/R of every shell with 4^{M-1} pair types. So the weight lemma is equivalent to the absence of a low-ambiguity grammar and is no foothold.
 - Open for B13: crossing rings at other blocks (x_i,y_i) and nested crossing rings (twin-exchange-B §3).
 - Tests: check_audit-of-wave7-B.py (4 s), check_twin-exchange-B.py (3 s), both pass.
+
+## D wave 9 (2026-12-28 09:56 UTC)
+- reports/audit-twin-exchange-B.md. **Theorem X [audited], correct** (cut, exchange within one slice, quantifiers in M). (H1) of C's Cor. 5 and (H1') of D's version hold for no unforked grammar for Q; for (H1') C's integrality repair is also needed.
+- **Proposition H [audited], correct.** Equivalence with the weight lemma: true, but the union argument had a gap (the low-ambiguity grammar may share H's types); D's repair uses ratios 2^t, 2^{t+1} above K [awaiting audit].
+- Converse of the alternation criterion [audited], correct.
+- **Q ∩ a(ab^+)^+a(ab^+)^+ is CF [audited]:** arguments on the R_m alone can never show "Q not CF". Ceiling [D, awaiting audit]: a cycle-free grammar for this slice has ambiguity <= L/2, so they cannot give more than a linear bound.
+- No sec. 7 result. Test: python3 round7/scripts/check_audit_twin-exchange-B.py (14 s) passes.
