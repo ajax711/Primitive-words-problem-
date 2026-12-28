@@ -115,7 +115,7 @@ than C·N tokens while the other reads fewer than N contains a pump whose partne
 Then pump that stretch into a square, using Prop PS's freedom to change single runs. The remaining near-synchronous
 stretches carry bounded skew, which can be folded into finite side data on a coarser chord alphabet (pairs of blocks).
 
-## 6. The two checks the coordinator asked for (added 18:10–18:25 UTC)
+## 6. The two checks the coordinator asked for (added 18:08–18:11 UTC)
 
 **(i) Accepting condition = monoid element + boundary data.** Let G be linear and let z = P · T₁ … T_h · C · T′_h … T′₁,
 where:
@@ -179,7 +179,7 @@ closed path at Δ* with R(y₀) ∈ K(M_{Δ*}).
 *Proof of Theorem F′.*
 - With probability → 1, on every letter axis the chain enters a closed class C (there are finitely many, each entered
   within a bounded number of steps with positive probability), then visits Δ*_C and follows y₀,C. The probability of
-  failing in a window of T events is ≤ 1 − p₀ < 0 uniformly over start states; windows are Markov-independent; there
+  failing in a window of T events is ≤ 1 − p₀ < 1 uniformly over start states; windows are Markov-independent; there
   are about m/2 events per axis, and the union bound runs over the O(m(L + D)) letter axes.
 - Split s = s₀ s_mid s₁ at the first and last visits to Δ* in the independent region. Then a′ = R(s_mid) ∈ K(M_{Δ*}),
   since s_mid = pre·y₀·suf with pre and suf closed paths at Δ*.
@@ -197,7 +197,7 @@ with explicit constants, so it is [written proof, constants not explicit].
 every spine position (after a bounded start), simulate it by a synchronous derivation whose states are pairs
 (nonterminal, buffer of ≤ B pending letters). This is the standard bounded-lag construction. Relations still compose,
 so the argument applies with the axis shifted by the constant offset. Hence Theorem F′ covers every linear derivation of
-bounded skew, and together with Theorem F every certificate of Rounds 7–8 (all are synchronous with skew ≤ a constant).
+bounded skew, and together with Theorem F every certificate of Rounds 7–8. Token-level folds such as G_R have unbounded letter skew (the excess of a run pair is emitted on one side only) but are token-synchronous, so Theorem F covers them; letter-level certificates (NonSq, letter Lemma D, letter WFC) have bounded skew, so Theorem F′ covers them.
 
 ## 8. Still open: unbounded skew (handover, §next)
 
