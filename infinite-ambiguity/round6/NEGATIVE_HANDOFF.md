@@ -1,5 +1,7 @@
 # Continuing the negative direction
 
+[Joint obstruction](reports/joint-obstruction.md) combines the preceding results. A single primitive word forces large stack cost, complex paths and many distinct period sets, even while matching a power on finite lists of counter, bounded-count and approximately straight path tests. Written proof awaiting review. Run `python3 scripts/check_joint_obstruction.py`. No contradiction yet when all resources are available.
+
 [Affine spines](reports/affine-spines.md) uses independent prime phases and local semilinear transfers to rule out any bounded number of approximately straight parse paths, even with arbitrary rotations, slopes and sublinear errors. Written proof awaiting review. Run `python3 scripts/check_affine_spines.py`. Unbounded changes of direction or branches remain.
 
 [Flexible contexts](reports/elastic-contexts.md) proves a zero for isolated interruptions with arbitrary padding if the participating variables support a common open interval of speeds. Includes phase buffers and an application to prefix-suffix dense linear languages. Written proof awaiting review. Run `python3 scripts/check_elastic_contexts.py`. Mixed speeds and branching remain.
