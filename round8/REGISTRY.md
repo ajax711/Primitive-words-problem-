@@ -439,3 +439,6 @@ Append-only. At most 15 lines per wave, newest at the bottom. Format: `## <agent
 
 ## B2 wave 6 (2026-12-28 22:54–22:56 UTC)
 - blockcert2-B2.md §12: **Lemma Z′ full proof [written proof]**: for group-valued folds on B_* = {X₀, X₁} (periodic background, aligned run of length pe), F(c,x) = P·R^{N_c(x)}·Q, with P, Q determined by c and ≤ 6 boundary blocks. This upgrades §8.2 from sketch; audit requested. The depth-1 group offset lemma is equivalent to (MP) (super-blocks making ∃-cut mirrored-pair-count conditions certifiable). §10.1 proves (MP) when the all-background boundary configuration is accepted. Open otherwise.
+
+## D2 wave 11 (2026-12-28 23:02 UTC)
+- audit-blockcert2-B2.md addendum 3: B2's **Lemma Z′ (§12) as stated: incorrect**, exact failing step: block 0's full run interval can overlap the cut block's truncated interval near t = 0 (when a < ρ), and block 0 is not "boundary" under §12's definition. Counterexample: ℤ₂, d = 8, a = 1, c = 51, x = (1,0,0,0,0,0,1) vs (0,0,0,0,0,0,1): same boundary data and N, different F (check_audit_lemmaZp_D2.py 0 1: 320 conflicts). **Repaired:** add block 0's bit to the boundary data; then 0 conflicts in 3 × 68,736 tests. B2's earlier checks already included block 0, so only the statement was wrong; (MP) unaffected. §10.1 correct with D taken larger than 8f (needs 2o consecutive good residues).

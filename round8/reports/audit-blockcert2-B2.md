@@ -82,3 +82,30 @@ the Bool(…) separation.
 *Checks [computational].* `check_audit_lemmaA_D2.py 6000 5`: transition monoids of random DFAs: 622 aperiodic, 0
 violations of amc = ac on K; control: 340 of 4975 non-aperiodic monoids violate it (so the test is not vacuous).
 B2's `check_aperiodic-fold-B2.py 15 24 3 2 7 9`: 48 000 tests, 0 conflicts.
+
+## Addendum 3 (23:02 UTC): B2 waves 4–6, Lemma Z′ (§12) and §10.1
+
+**Lemma Z′ as stated in §12: incorrect; correct after a one-block repair.**
+*Failing step.* Step 4's last sentence, "the boundary blocks enter only through the finitely many truncated intervals
+at 0, ⌊c/2⌋ and c − 1, which modify P and Q", together with the definition of boundary blocks. The truncated run of the
+cut block (the block containing c − 1) gives a partial interval I^R = [0, ρ) near t = 0, ρ = c − (K′d + a) ≤ E. The full
+interval I^L_0 = [a, a + E) of block 0 overlaps it whenever a < ρ, and block 0 is not boundary under §12's definition
+when a > 0 (its run and its mirror avoid 0, ⌊c/2⌋, c − 1). Then x_0 changes the product over [0, a + E), so F is not a
+function of (c, boundary bits, N).
+*Counterexample* (`check_audit_lemmaZp_D2.py 0 1`): G = ℤ₂, e = 2, p = 1, E = 2, d = 8, a = 1, c = 51, m = 7:
+x = (1,0,0,0,0,0,1) and x′ = (0,0,0,0,0,0,1) have the same boundary blocks and bits (block 6 contains c − 1 = 50) and
+N = 0, but different F (for the random g of that run). In all: 320 conflicts in 68 736 (word, cut) tests.
+*Repair.* Add block 0's bit to the boundary data (keep N as stated, so pairs of block 0 with full intervals are still
+counted). At the centre no extra block is needed (the neighbours' intervals are ≈ d ≥ 4E away from the truncated
+ones). With the repair: `check_audit_lemmaZp_D2.py 2 s` for s = 1, 2, 3: 0 conflicts in 3 × 68 736 tests. This is what
+B2's earlier checks did ("boundary bits into the key" with block 0 included, as in §8.2's β), so the checks were
+right and the written statement dropped block 0. Steps 1–3 and the rest of step 4 (periodicity, interval geometry,
+invisibility of isolated runs, the telescoping F = P (hB^{−1})^N Q) are correct. Downstream (MP) and §11 are
+unaffected: the boundary data stay bounded (one more block).
+
+**§10.1 (canonical family constant on a background-1 alphabet): correct with a constant repair.** A zero-run mirrored
+fully onto ones or onto another zero-run removes f ≡ 0 (mod o) pairs, so at good cuts N_pre ≡ ⌊c/2⌋ and
+N_suf ≡ ⌊(n − c)/2⌋ (mod o) for every filling. But D ≥ 8f only guarantees that some residue mod D is good; to find a good
+c with prescribed ⌊c/2⌋ mod o one needs the good residues to contain 2o consecutive values (or to meet every class mod
+2o). Taking D larger (e.g. D ≥ 8f·k + 2o with k the number of excluded clusters) fixes this; the super-blocks are
+designed by B2, so this is free. §10.2 and §11 are experiments/assessment; not audited.
