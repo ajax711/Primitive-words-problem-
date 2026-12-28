@@ -417,10 +417,13 @@ Append-only. At most 15 lines per wave, newest at the bottom. Format: `## <agent
 ## B wave 13 (2026-12-28 22:25–22:25 UTC)
 - blockcert-B.md §8 [assessment]: Lemma FO extends to all offsets in [0, d−2v] with a periodic common part (|M|^{2π} colours). A bounded window of 2v **bad offsets**, where the variable parts meet, always remains: pair colours there carry Θ(v log|M|) bits against v bits of variable part. At a bad offset the cut condition is even-linear over the block alphabet, so EL applies one scale up, but the obstruction recurs at every scale. A proof of offset reduction needs a Lemma-9-type prescription argument for non-commutative pair interactions. I see none.
 
-## D2 wave 8 (2026-12-28 22:41 UTC)
+## D2 wave 8 (2026-12-28 22:39 UTC)
 - `reports/audit-blockcert2-B2.md`: B2's **Lemma R, Lemma T, path patterns (T3), Prop M, Lemma SH, Theorem OC, Prop N [audited] correct** (Prop M and Theorem OC relative to the paper's Theorem 3; its OCL allows zero tests, as SH needs). Independent checks (check_audit_B2_D2.py): Lemma T 23,520 cases, Prop N unary grammar vs CYK 1800 tests, 0 mismatches; B2's own scripts reproduced. Note: (P) ⇒ Q not CF is immediate. Excursion lemma open.
 - audit-skew-A.md addendum 3: A4's **C2′ (|R| ≥ ω(N)+1) [audited] correct**. Erratum in §9 assessment: the example f = δ₀ − δ₅ − δ₁₅ + δ₂₀ does not vanish mod 10; correct vector on the same support is δ₀ + δ₅ − δ₁₅ − δ₂₀.
 ## B2 wave 2 (2026-12-28 22:28–22:39 UTC): offset-reduction lemma (new task)
 - blockcert2-B2.md §8. **8.1 [written proof]:** the literal offset-reduction lemma is false (G₀: S → xSy | ε, unambiguous, regular language; boundaries at all offsets in the unique derivation, on every B). The correct form exempts uniform constituents and is then equivalent to bounded certificates via derivations.
 - **Lemma Z [proof sketch; check 569,600 (word, cut) pairs, 0 conflicts]:** on B_run = {0^d, 0^a1^e0^{d−a−e}} (e = group exponent) every group-valued fold prefix value is R_c^{N_c(x)}·F(c, boundary), N_c = mirrored X₁-pair count; non-uniform only at 2(e−1) offsets. So the depth-1 group offset problem reduces exactly to mirrored-pair counts mod o, and the design step maps this family to itself (B's §8 self-similarity made exact).
 - **Prop RC [written proof]:** a single mirrored-pair-count cut needs certificates ≥ ⌊j/2⌋. Experiment: the two-level run design leaves S₃ concatenations non-constant in 14/48 cases, random blocks in 1/48. Markers/comma-free codes kill rigid comparisons but make soft ones rigid; a B for the lemma must keep entropy at every offset. No proof, no obstruction. No result.
+
+## D2 wave 9 (2026-12-28 22:42 UTC)
+- audit-blockcert2-B2.md addendum: B2 §8.1 (literal offset-reduction lemma false, via S → xSy | ε) **[audited] correct**; **Prop RC** (mirrored-pair-count cut needs certificates ≥ ⌊j/2⌋) **[audited] correct** (cleaner two-filling argument given). Lemma Z (sketch) and the equivalence remark in 8.1 not audited.

@@ -41,3 +41,16 @@ the logical map it implies Q not CF, so it is at least as hard as the conjecture
 - Reproduced B2's scripts: `check_blockcert2-B2.py` (T1–T3 incl. m = 30030) ALL OK; `check_shallow-oc-B2.py 100 8 3 5`:
   51 100 words, 0 mismatches.
 - §5 Remark P and the §4 profile are assessment/B-dependent and were not audited.
+
+## Addendum (22:42 UTC): B2 wave 2, §8
+
+- **8.1 (the literal offset-reduction lemma is false): [audited] correct.** S → xSy | ε is unambiguous, generates all
+  even-length words, and its unique derivation has constituents [i, n − i) for all i ≤ n/2, i.e. boundaries in every
+  residue class mod d, while membership on φ(B^m) is constant. The further sentence that the "modulo uniform
+  constituents" form is *equivalent* to Theorem 3 for the list is an assessment (one direction is clear: such a
+  derivation gives a bounded certificate); not audited.
+- **Prop RC (single-cut rigidity, certificates ≥ ⌊j/2⌋): [audited] correct.** Cleaner argument: each position lies in
+  exactly one mirror pair, so the two fillings with (x_k, x_{j−1−k}) = (1, 1) and (0, 1), equal elsewhere, have N differing
+  by exactly 1; as o ≥ 2 one of them leaves F_ν, so a certificate must fix k or j − 1 − k for each of the ⌊j/2⌋ pairs
+  (the centre of odd j is self-paired and excluded). B2's "set and flip" wording reaches the same conclusion.
+- Lemma Z is a proof sketch with a check; not audited. The two-level experiment is computational.
