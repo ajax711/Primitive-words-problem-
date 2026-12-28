@@ -56,6 +56,18 @@ FD1 = words with such (t, P, Q) at window 1. It is sound, and the script found 0
 1/√m, and there are 2m axes and finitely many (P, Q). So FD1 should contain all but a vanishing fraction of H_rand, and
 probably all of it for large m.
 
+### 4b. FD1 is almost all of Q [computational]
+
+On **all** primitive binary words (letter level, window 1; Lyndon enumeration, tmp script), FD1 misses only 6–10 words
+per length for lengths 9–18. For example, at length 18 it misses 10 of 14,532. The misses are low-complexity:
+a^k b^j with j ≤ 3, a^3 b^k, and (ab)^k with one or two local defects. All of these are certified by trivial CF
+moves (a bounded number of b's, or bounded folds). On the 4-block token slice 0^{n1}1^{n2}0^{n3}1^{n4} (n_i ≤ 9), FD1
+misses 20 of 6,480 primitive vectors, all with entries ≤ 4. So FD1 behaves like Q itself and not like a narrow
+certificate. Two consequences. (1) Whether FD1 is CF is close to the original question, so it is unlikely to be
+settled cheaply in either direction. (2) A slice argument like Lemma T's cannot work on FD1: on structured slices
+FD1 ∩ slice ≈ Q ∩ slice, which is CF there. Any proof that FD1 is not CF has to use slices with random-like content,
+i.e. the same difficulty as for Q.
+
 **Its CF realisation needs two counters.** The fold pairs token i with token t − i outside-in along one spine. That uses
 the stack, or the linear-grammar nesting, and also the nested comparison of the two runs inside each chord.
 c_P − c_Q is a sum over the chord sequence with unbounded partial sums. Any matching that pairs a P-chord with a
