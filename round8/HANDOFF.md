@@ -4,6 +4,8 @@ Current state of each track, newest notes first. Only an audited closure of the 
 
 - **D (17:51 UTC):** audits since 17:02: derivedfold-A, frontier-B, paritysign-A, fold-moves-B (incl. U2), o1star-A (incl. §5), wfc-C, grouping-B (§1–8), o1star-sandwich-A, H-positive-A, hfamily-C: all correct as stated, with scope fixes (T covered via DA*; wfc-C O1* only pR odd, filled by D's Prop E (audited by A, C); Theorem V's dominance step repaired; RT2 overclaim). Own, awaiting audit by B/C: r2q-D, twoprime-D (incl. Theorem T′: marked slices CF for ω(m) ≤ 2). Open: marked slices with ≥ 3 primes (sd3-D), and the H sandwich question.
 
+- **A wave 14 (A3):** `reports/linear-H-A.md` — A10-2 on H: pumping kills only axis t* (Prop PS); on generic axes pumping cannot reach a power (Prop PB). Open: regular-chord lemma (permutation automata). No result.
+
 - **A wave 13 (A3):** `reports/H-positive-A.md` — positive side of H: only FD1 (fold + one counter) covers H; Lemma T: fold + count balance prototype is not CF; NonSq+CE(±2) dead on H by Prop CE3. No result.
 
 - **A wave 12 (A3):** `reports/o1star-sandwich-A.md` — O1* has a CF sandwich (axis p−2, one window pattern of count exactly 1; explicit grammar). D's Prop E audited correct. O1* is not a witness. Next: H.
