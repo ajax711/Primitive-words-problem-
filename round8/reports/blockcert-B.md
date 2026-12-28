@@ -128,3 +128,38 @@ nor refute it. §3.3 is the evidence so far, and it is inconclusive.
 proper powers) and 12(2) (u^j ∈ L for all j). The §3.1 certificates for NonSq/NonPow_p are consistent with 12(2):
 these languages contain u^j for infinitely many j (odd j, or j coprime to p). Nothing here contradicts the
 unconditional example after Prop. 12 (Q ∪ {v² : v ∈ Q}), which is not claimed to be CF.
+
+## 5. Bounded sets of offsets can be made uniform; unbounded ones are the gap (B wave 10)
+
+**Lemma FO (finitely many offsets) [written proof sketch, awaiting audit].** Fix an even-linear automaton (monoid M),
+a block length d, a variable length v ≤ d/2, and a finite set S* ⊆ [0, d − 2v] of offsets. Take blocks X = P·V_X
+with a common prefix P (|P| = d − v) and variable suffix V_X. Then for s ∈ S*, the pair word of X against the reversed
+window W = Y[s:]Y′[:s] has its V_X letters at pair positions [d − v, d) and its V_Y letters at [s, s + v). These ranges
+are disjoint because s ≤ d − 2v, and V_{Y′} does not occur (that would need s ≥ d − v + 1). The image therefore
+factorises as μ(pre_s) ψ_s(V_Y) μ(mid_s) φ_s(V_X) μ(post_s), with all other letters fixed. Colour V by the tuple
+(φ_s(V), ψ_s(V), and the finitely many truncations needed at the fold's centre)_{s ∈ S*} ∈ M^{O(|S*|)}. A colour class
+has ≥ 2^v / |M|^{O(|S*|)} members. On it, membership of every prefix or suffix of φ(z) that is cut at an offset in S*
+depends only on the cut position (the partial block at the cut lies in P since s ≤ d − 2v). For s = 0 this is
+Theorem EL again (with P in place of H).
+
+**Consequence.** For a finite union of concatenations of even-linear languages, every positive answer that has
+*some* witness cut at an offset in S* has a bounded certificate: fix the cut block(s). Membership through S*-cuts
+is length-determined. Positive answers whose every witness cut lies outside S* are the gap. S* can be any bounded set
+(e.g. one representative of each residue class modulo the pieces' length periods), but it cannot be all of [0, d).
+
+**Experiment** (`check_blockcert-cyl-B.py`): L = L_odd·L_odd, pieces of odd length with S₃ fold-product 1, cuts at
+odd positions only, so aligned cuts are useless and offsets are essential.
+- Over 30 random binary B (d = 6), the smallest codimension of a block cylinder inside L grows with m: best over B
+  0, 1, 0, 1, 1, 1, 2, 3 for m = 2..9. Inside the complement: 1, 1, 1, 1, 1, 3, 4, 3. Random B has no small cylinders.
+- Over 20 EL-structured B (d = 10, h = 5), the best B has a codimension-0 cylinder in L (all words positive) for every
+  m ≤ 9. Offset h = 5 is odd, and that B happens to be uniform at offset h, as Lemma FO with S* = {h} predicts.
+So the hard-looking random behaviour disappears on a structured B. This is evidence *for* the §7 route at
+concatenation depth 1, not against it.
+
+**Exact open lemma (offset reduction).** For a finite list of CFLs, there are B and a bounded offset set S* such
+that every positive answer on φ(B^m) that has a witness derivation has one whose constituent boundaries all lie at
+block offsets in S*, apart from a bounded number of constituents. With Lemma FO (extended from concatenation depth 1 to
+bounded depth) this would give Theorem 3 for finite-index CFLs. For general CFLs, unbounded nesting puts unboundedly
+many constituent boundaries into one derivation, which is the stack problem of the paper's §7. I have neither a proof
+nor a counterexample. The natural counterexample shape (a language that needs witness cuts at prescribed bad
+offsets) is a length-residue condition, which Lemma FO absorbs.

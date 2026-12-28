@@ -17,6 +17,8 @@ def prod_fold(u):
     return g
 def inLg(u): return prod_fold(u) == E
 def inLL(w): return any(inLg(w[:c]) and inLg(w[c:]) for c in range(len(w) + 1))
+def inLo(u): return len(u) % 2 == 1 and prod_fold(u) == E
+def inOO(w): return any(inLo(w[:c]) and inLo(w[c:]) for c in range(1, len(w), 2))
 def certs(B, m, member):
     words = list(itertools.product(range(len(B)), repeat=m))
     val = {z: member(''.join(B[i] for i in z)) for z in words}
@@ -29,7 +31,7 @@ def certs(B, m, member):
     return worst, sum(val.values()) / len(words)
 def main():
     d, MMAX, NA, seed = map(int, sys.argv[1:5]); rng = random.Random(seed)
-    for name, member in ((('L_g.L_g', inLL),) if len(sys.argv) > 5 else (('L_g', inLg), ('L_g.L_g', inLL))):
+    for name, member in ({'only': (('L_g.L_g', inLL),), 'odd': (('Lodd.Lodd (cuts at odd offsets only)', inOO),)}.get(sys.argv[5] if len(sys.argv) > 5 else '', (('L_g', inLg), ('L_g.L_g', inLL)))):
         print('==', name)
         best = {m: [] for m in range(2, MMAX + 1)}
         for a in range(NA):
