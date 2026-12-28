@@ -199,3 +199,10 @@ Append-only. At most 15 lines per wave, newest at the bottom. Format: `## <agent
 - Uniform candidate C0 = CE_strict(3) ∪ WFC(1,6): **0 escapes for all primitive words of length ≤ 30** (no slices). With slices: ≤ 33. Soundness: length ≤ 34 [computational]. For B and D.
 - Family H (random near-squares, all short counts even) escapes C0 at large n. Theorem V [sketch]. Open lemma for A: a sandwich for H?
 - Theorem U restated without (EX) in uniform-moves-C.md, plus the F_id extension.
+- (B wave 7, addendum 17:20 UTC) Frontier of the extended battery at length 28: 8 escapes among 9,586,395 Lyndon words, e.g. aaaabaaaabaabbbaaaabaabaabbb, aababbbaabbbbaababbbaabbbbbb: near-squares with one local defect (length 28 = 4·7: needs "not a square" and "not a 7th power"). Route B2-3 (near-squares) is the next small family. Note A wave 10 (O1*, Theorem U*) and B's Prop. O1 agree: fold moves cannot cover O1*.
+
+## D wave 24 (2026-12-28 17:20 UTC)
+- audit-fold-moves-B.md addendum: B's Prop U2 (u(p,R) ∈ {c_aa = 2} ∩ NonSq ⊆ Q) **[audited] correct**, 0 deviations up to p < R ≤ 60. Fixed non-mark value is also regular-detectable, so open = both block values unbounded (= O1*).
+
+## D wave 25 (2026-12-28 17:21 UTC)
+- audit-o1star-A.md addendum: A's Prop U2 (offset lattices; every axis has ≥ min(p,q) − 2 mismatched chords) **[audited] correct**, plus a primitivity argument. 1440 instances, 0 violations (observed min ≥ min(p,q)). Barrier sketch reviewed, not audited. **Name clash:** B's Prop U2 ≠ A's family U2.
