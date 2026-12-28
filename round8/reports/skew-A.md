@@ -265,8 +265,132 @@ stretch.)
 What is open: rigid regions whose rate switches between rays at b-events, adaptively, and families of many short rigid
 regions. Their union R can be large while each region avoids kernel words.
 
-## 6. Next lemma
+## 6. Theorem C for arbitrary CFGs, and the skeleton reduction
 
-Lemma U′ (§5) for track A's linear goal: rigid regions with adaptively switching rates. For the branching goal: a tree analogue of Lemma K, i.e. a statement that in a
+**Theorem C^cf [written proof, awaiting audit].** Let G be a CFG in Chomsky normal form with Cyc(L(G)) ⊆ Q.
+- For each nonterminal Y, the set S_Y = {x : Y ⇒* a^x} is ultimately periodic. Let D₀ be a common multiple of the
+  periods, and T a common bound beyond which every S_Y is periodic.
+- Let D ≡ 0 (mod D₀), and let w be any cyclic word whose N ≥ 2 runs all lie in {L, L + D}, for any L.
+- Fix a derivation tree of a rotation of w. Call a run **flexible** if some node has as yield a factor a^x of that run
+  with x ≥ T + D (a *long pure node*), and **rigid** otherwise.
+
+Then for every proper divisor d of N, two rigid runs i ≡ j (mod d) have u_i ≠ u_j.
+
+*Proof.*
+- Replace the subtree of a long pure node (root Y, yield a^x) by a derivation Y ⇒* a^{x±D}. It exists because x ± D ≥ T
+  and D is a multiple of the period of S_Y.
+- Nodes chosen inside different runs have disjoint yields, so neither is an ancestor of the other, and the replacements
+  can be made simultaneously.
+- Set every flexible run to the d-periodic target of Theorem C. The result is a derivation of a rotation of an
+  (N/d)-th power. ∎
+
+There are no special runs here: the run containing the rotation point is handled the same way, since a long pure node
+inside either of its parts changes that run.
+
+**Corollaries.** As C1 and C2:
+- every derivation of an H word (D ≡ 0 mod D₀) reads both runs of some defect pair rigidly;
+- the rigid set has size ≥ √(2ω(N)).
+
+These hold for every CFG and every ambiguity, with L arbitrary. The battery is as in §5: the outputs are powers the
+grammar derives. Counting languages such as {|w|_a = c|w|_b + 1} contain no such w once L > c, and for a fixed grammar c
+is fixed, so there is no conflict.
+
+**Skeleton reduction [proof sketch; the parts used above are proved].**
+- *Mixed nodes and chains.* The nodes whose yield contains a b (the "mixed" nodes) form the Steiner tree of the N b-leaves.
+  Every other node is pure. A **chain** is a maximal path of mixed nodes each having exactly one mixed child. The other
+  children on a chain are pure, so the chain is a linear derivation piece X ⇒* a^α Y a^β, with a^α inside one run and
+  a^β inside one run. There are fewer than 2N branching mixed nodes.
+- *Rigid runs are read by chains.* If every run is rigid (pure nodes < T + D), then
+  #mixed nodes ≥ |w|_a/(T + D) ≥ NL/(T + D). So the chains have average length ≥ L/(T + D)·Ω(1).
+- *Lemma P on chains.* Lemma P applies to chains, read as walks over the finite alphabet (rule, side, pure yield length
+  ≤ T + D) with weighted Parikh vectors. A chain segment that is deep or one-sided-loose for a run makes that run flexible,
+  with the same proof as Theorem C.
+- So, after declaring those runs flexible: **a rigid run is read, up to O(T + D + K) letters per chain segment, by chain
+  segments of fixed two-sided rate (p, q).**
+- *Rigid regime is content-blind.* In the rigid regime the derivation is a skeleton: a tree with fewer than 2N branch
+  nodes, with chains between them, each chain coupling one left run and one right run at a fixed rate with bounded
+  deviation.
+  - Chain relations are content-blind (only a's), and with D₀ | D they depend only on the endpoint nonterminals, the
+    deviation and residues mod D₀.
+  - The randomness of H enters *only* through the linear coupling constraints between run lengths.
+  - Consequence: all run vectors u′ ∈ u + M_σ ℤ^E (with M_σ the coupling matrix of the skeleton σ, in the range where
+    chain lengths stay ≥ threshold) are derived with the same skeleton. "Coupled pumping" can therefore never reach a
+    power exactly when coker(M_σ) separates u from all periodic vectors.
+  - This is the case for NonSq-type folds, and it is why Prop RT and the iteration lemmas fail. Any proof must change
+    the skeleton, as the kernel argument does (it inserts whole periods).
+
+**Consequence for goal (2).** Q not CF would follow from this:
+
+**Lemma R (open).** For every CFG G with Cyc(L(G)) ⊆ Q and D₀ | D, some H word has no derivation whose rigid skeleton
+avoids every Lemma-S-type insertion.
+
+In the linear case this is Lemma U′. In the branching case the skeleton can be an arbitrary tree, chosen adaptively. This
+is the precise remaining gap. Kernel arguments need a content-fixed chord decomposition, and neither linear adaptive
+skew nor branching skeletons provide one.
+
+## 7. Route scouting for the branching step (each checked against CLAUDE_PROMPT §3 and Prop RT)
+
+1. **Spine kernel along the fold-centre spine.** The letters are (rule, side, type of the side yield ⊆ V), a finite
+   alphabet. *Fails:* the side yields are cut adaptively, so the letter sequence is not content-fixed. Same gap as §3.
+2. **Skeleton-level kernel.** In the rigid regime (§6) chain relations are content-blind. The derivation is then a
+   finite-label tree automaton on the b-skeleton plus linear length constraints. Inserting periods at skeleton level
+   needs a kernel element of the skeleton's spine monoid. *Open*; this is Lemma R. It is the most promising route,
+   because it removes the a-content entirely.
+3. **Counting skeletons.** #skeletons ≤ c_G^N, while #H words with N runs is about 2^{N/4}. *Fails:* c_G^N ≫ 2^{N/4}, so no
+   pigeonhole.
+4. **Coupled pumping to a periodic target** (Theorem C with chain couplings). *Fails, provably, for NonSq-type skeletons:*
+   coker(M_σ) carries the fold invariants. Consistent with Prop RT. Any proof must change the skeleton.
+5. **Exchange of subtrees between two H words** with equal cut types. *Closed:* the conclusions of interchange-type
+   lemmas are satisfied by Q (hfamily-C §4.1), and square outputs are excluded by Prop RT. It would only help with
+   adaptive odd outputs, which needs route 2 anyway.
+6. **Count saturation through powers.** Every linear count of w^k is k·(count of w). So a grammar that tracks counts
+   along a spine accepts w^k as soon as the spine monoid has a kernel element. *Partial:* this is how Theorem F handles
+   group components (counters mod M). Unbounded counters (L₁-type) cannot occur on H because short counts are ≡ 0 mod Q.
+   But turning this into "the spine relation lies in a kernel" again needs a content-fixed decomposition.
+
+## 8. Wave 4: the rigid regime is self-similar at token level [assessment] and handover
+
+**Coupling components (linear case, L ≫ D chosen after G).**
+- In the rigid regime every box with two long segments of *different* rates makes both of its runs flexible. The two
+  rate vectors span a lattice containing (±D, 0) and (0, ±D) when D is a multiple of the determinant, and long
+  segments allow O(D) cycle removals. So rigid boxes have a single rate.
+- Consecutive long boxes share a run. Hence the coupling graph of a maximal sequence of long boxes (a *component*) is a
+  tree, with exactly one linear invariant I_C(u) = Σλ_i u_i.
+- Components are separated by short boxes, i.e. near-(b,b) points where both heads are within O(K) of a token boundary.
+- A periodic target u′ of period d is reachable iff (I_C(u))_C ∈ A_d·(L + Dℤ)^d, where A_d is the c × d matrix of class
+  sums of the λ's (positivity is automatic for L ≫ D).
+- With few long components the system is generically solvable and a power is derived. Soundness therefore forces many
+  short components (or degenerate rows, which are Theorem C-type conflicts).
+
+**Self-similarity.** If all components have ≤ s runs, the near-(b,b) points are synchronisation points. The derivation
+becomes a *token-level* linear derivation reading super-chords (left token string, right token string) of length ≤ s,
+over the binary token sequence v of H, with the number of tokens per side chosen adaptively. So the open case is the same
+problem one level down, over random binary content without long runs, where flexibility is no longer available:
+
+**Lemma U_tok (open; implies Lemma U′ for H).** Let A be a nondeterministic finite two-head automaton reading a cyclic
+binary word from both ends, advancing the heads adaptively, with all accepted cyclic words primitive. Then A accepts a
+vanishing fraction of the words x x′ of H_bin.
+A cleaner variant, probably equivalent in difficulty: no linear language L with Cyc(L) ⊆ Q contains a fraction ≥ ε of
+{0,1}^n for infinitely many n.
+For synchronous and constant-rate heads, this is Theorems F/F′/B. For adaptive heads, it is the 2-D (percolation-type)
+existence problem of §3.
+
+*Literature (located, not read):* the result that Q is not linear (S. Horváth, cited in Dömösi–Horváth–Ito–Katsura,
+Publ. Math. Debrecen 2004) is a single-word pumping statement. It does not give the density/sandwich form needed here.
+
+**Handover.**
+- What is proved here (awaiting audit): Lemma S (any CFG; weak hypothesis refuted), Theorem B (balanced components),
+  Theorems C and C^cf (run-length flexibility).
+- Open:
+  - linear: Lemma U′ → Lemma U_tok;
+  - branching: Lemma R (skeleton-level kernel).
+- For any attempt on the adaptive case, note:
+  - the weak hypothesis "a R ab" is false (§1);
+  - unions over interleavings are content-fixed, but they are not products along adaptive cuts;
+  - any proof must use count saturation (L₁ battery, §1) and must output odd/adaptive exponents (Prop RT).
+
+## 9. Next lemma
+
+Lemma U_tok (§8) for track A's linear goal. For the branching goal: a tree analogue of Lemma K, i.e. a statement that in a
 derivation tree of a random H word some subtree (X ⇒* f Y f′) has context relation R-equivalent to its ω-iterate with
 the complementary context. By the L₁ battery item, any such statement must use count saturation.
