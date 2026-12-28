@@ -140,6 +140,6 @@ designed by B2, so this is free. §10.2 and §11 are experiments/assessment; not
   Immaterial for the argument (any bound depending only on k works).
 - §15.3 (MP-weak, the L_odd design) is an open statement plus an example; not audited.
 
-*Check.* : random transformation-monoid folds (3–4 states), d = 16, s = 4, m = 10, 374 000
+*Check.* `check_audit_SN_D2.py 20 4`: random transformation-monoid folds (3–4 states), d = 16, s = 4, m = 10, 374 000
 (fold, neutral cut) tests keyed by c and the centre-window blocks only: 0 conflicts; control (two blocks from different
 α/β classes): 39 111 conflicts.
