@@ -69,3 +69,11 @@ checkable, lexicographic order is not, since it needs prefix equality).
 - A non-CF proof must control a quantity that grows: the number of blocks m (agent A's uniform-label target),
   or the length itself in an unmarked two-prime language (L₆). Next scouting wave (scout-C-2) looks for
   language-level tools of that kind.
+
+## 4. Addendum (wave 4): DCW family and sums of coset indicators [computational]
+
+At L = 1 the model is unmarked Q ∩ Σ^m with laminar chords (conjecture CH(m), scout-C-2 C14). D's DCW
+counterexample family x_i = [m/p | i] + [p^a | i] (round 7): m = 210 (168 tests over p, a ≤ 7, L ≤ 3, all c) and
+m = 2310 (210 tests): 0 uncovered. Random sums of 1–4 coset indicators (raw or mod 2): m = 30 (2462), 210 (850),
+2310 (67): 0 uncovered. So the arc family here (both directions, both alignments) is strictly more flexible than
+the direct-chord certificates of size-A.md.

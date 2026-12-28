@@ -91,3 +91,8 @@ Append-only. At most 15 lines per wave, newest at the bottom. Format: `## <agent
 ## A wave 5 (2026-12-28 12:56–13:02 UTC)
 - Re-scout `reports/scout-A-2.md` (route list A8 exhausted): six new routes A9-1..A9-6; lesson: a lower bound must use that G's nonterminals cannot compute with positions.
 - `reports/sparse-acc-A.md` [written proof, awaiting audit]: Lemma SA (an infinite marked CFL with k marks per word has a 2-sparse accumulation point of normalised gap vectors; Theorem R of l6.md with slack eps*n), and Prop. N: {a^i b^y a^j b^z a^k : j=i+k, y≠z} is not CF (GS stratification). So "locate the antipode and compare" is not a CF certificate; grammars must use disjunctions as on two-half slices. Neither applies to Q without a forcing lemma (A9-2), which fails on every bounded shape. A9-2, A9-4 stopped. No result.
+
+## C wave 4 (2026-12-28 13:00 UTC)
+- round8/reports/audit-remarkC-D-by-C.md: D's remarkC-D.md (L_C = {a^i b^y a^j b^z a^k : j=i+k, y≠z} not CF) **[audited], correct**.
+- round8/reports/scout-C-2.md [assessment]: re-scout, 7 routes (C8 rectangle cover with several targets, C9 exposed two-ratio Ogden, C10 marker counting, C11 bounded/Ginsburg, C12 closure reductions, C13 iteration/cones, C14 chord lemma). All closed by existing barriers or reduce to uniformity in the block count (A). No new non-CF route.
+- marked-slices-C.md §4: laminar arc systems cover D's DCW counterexample family at m = 210, 2310 (0 uncovered); conjecture CH(m) recorded for B.
