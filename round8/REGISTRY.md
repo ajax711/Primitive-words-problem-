@@ -321,3 +321,8 @@ Append-only. At most 15 lines per wave, newest at the bottom. Format: `## <agent
 - `reports/fold-kernel-A.md` [written proof, awaiting audit]. **Lemma K:** in any finite monoid, a in the minimal ideal ⇒ (ab)^ω a = a. **Theorem F:** for fixed L, D and m → ∞, almost every H word has no token-synchronous derivation, on any axis, in any linear G with Cyc(L(G)) ⊆ Q. If it had one, the fold action a lies in the minimal ideal (random content contains a kernel word on every axis), and w^{2N+1} has chord sequence (s c₂ s̄ c₁)^N s with action (ab)^N a = a, so the power is derived too. This covers all token-level fold certificates with arbitrary finite side data (groups included).
 - Battery: NonSq gets odd powers (non-squares, fine); sound certificates accept only words with action outside K. Checks: check_kernel-lemma_A.py (8335 pairs, 0 violations), check_fold-kernel_A.py (313/313 agree).
 - Open for A10-2: letter-synchronous folds (randomness of the block sequence) and skewed derivations (a ∈ K not forced). No result for the conjecture. Audit requested (D).
+
+## B wave 8f (2026-12-28 18:07–18:08 UTC)
+- round8/reports/scout-B-3.md: re-scout with six new positive-side routes on H (CE on grouped labels, residue counts, hierarchical grouping, unbounded q, near-power distance, two-fold concatenation). Each is closed with a reason [assessment; the "not CF" verdicts are standard: {a^{2^e}} and copy-type].
+- [computational] G4 also certifies C's near-6th-powers F6 = z'z'zzzz for all 20 samples up to |z| = 480 (WFC(1,6): 1/4 at 240). Script round8/scripts/check_F6-grouping-B.py. It fails asymptotically, as on H.
+- Open lemma unchanged: a CF C ⊆ Q containing H. Fixed-depth grouping is now also known to give only size thresholds.
