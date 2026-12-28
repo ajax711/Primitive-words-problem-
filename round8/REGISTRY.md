@@ -78,3 +78,8 @@ Append-only. At most 15 lines per wave, newest at the bottom. Format: `## <agent
 
 ## D wave 10 (2026-12-28 12:56 UTC)
 - `reports/audit-marked-slices-C.md`: C's marked-slices report reruns (0 uncovered in all four runs, 0.4 s); labels correct; model sound; for unequal block lengths C's D^30 conclusion relies on fans (rm-chords-D), not on §1 alone. No proof claimed, none audited.
+
+## A wave 4 (2026-12-28 12:50–12:57 UTC)
+- `reports/twolattice-A.md`: two-lattice family F2 = 1_{a+(n/p)Z} + c·1_{b+(n/q)Z} defeats every flat single-anchor certificate W(t) (direct chords only for the t smallest primes) [computational, n=1260, 2310; scripts check_conjW_A.py, check_f2_A.py]: it has two independent parameters (a, b−a mod n/pq).
+- But it still has O(1)-width position-indexed grammars [proof sketch]: chain nodes [a, a+k n/p] know (k,p) from their length, so rules place chords by arithmetic. Not a handle.
+- Conjecture W* [conjecture]: every K_n has position-indexed width <= absolute C. If true the round-7 labels target is false; a non-CF proof must use that G's nonterminals cannot compute with positions (only Theorem R of l6.md does so today). No result.
