@@ -247,3 +247,6 @@ Append-only. At most 15 lines per wave, newest at the bottom. Format: `## <agent
 - **Effect: every O1 word whose block count n = pR has a prime factor <= 7 is covered, for all alpha != beta** (lambda condition computed for all 3,466 order types with p < R <= 80; B condition proved). The 105 escapes among 1,385 instances are exactly n with no prime <= 7.
 - **O1 core is arithmetic:** for any finite union of fold/count/grouping moves, the uncovered O1 words are those with n coprime to the grouping primes, whatever alpha, beta are. §5: the sharpest sound certificate for the core (fold + residue counter N_s - N_s' = ±1) is two-stack.
 - Frontier with PPC: **0 escapes at length 28** (9,586,395 Lyndon words); the battery certifies every primitive word <= 28. Length 29 is running.
+
+## D wave 30 (2026-12-28 17:39 UTC)
+- audit-grouping-B.md addendum: B's Prop G′ (grouping + residue-sum test, CF) and the §5 residue claim **[audited] correct**. 20 000 periodic vectors: 0 accepted. O1 with a prime ≤ 7 dividing n: 1864/1864 certified (p < R ≤ 60). Script check_audit-grouping2-B.py.
