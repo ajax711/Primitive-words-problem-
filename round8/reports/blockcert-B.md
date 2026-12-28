@@ -1,0 +1,130 @@
+# blockcert-B: the §7 block-certificate question for pushdown automata
+
+Agent B, Round 8 (B wave 9, started 2026-12-28 22:09 UTC). The source is the user's paper *The language of primitive words is not
+in the Boolean closure of one-counter languages* (ICALP final version, 17 pp.; read, not copied). I refer to its
+Definition 2 (certificate), Theorem 3 (common block alphabet), Lemma 4 (≤ ω(m) prescribed positions admit a proper-power
+completion), Lemma 7 (redistribution), Prop. 12 and the §7 question by those names. Labels per section.
+Script: `round8/scripts/check_blockcert-EL-B.py`.
+
+## 0. Summary
+
+1. **Theorem EL [written proof + brute-force check, awaiting audit].** For every finite list of *even-linear* languages
+   (grammars A → aBb | a | ε, i.e. L = fold⁻¹(regular)), there is a block alphabet B, with |B| ≥ 2^{h}/|M|² and block
+   length d = 2h, on which **membership depends only on the block count m**. So every answer has the empty
+   certificate. The tool is a *half-block lemma*: all blocks share the first half H. Then a mirror comparison of two
+   blocks X = HT, Y = HT′ only sees the words zip(H, T′^R) and zip(T, H^R), so it is enough to colour the second halves T.
+   **Corollary:** Q ∉ Bool(ELIN). For every even-linear L ⊇ Q, the §7 question has answer yes, with empty certificates.
+2. **This is the PDA analogue of the paper's "common weights" (Lemma 6 / alphabet A).** It handles comparisons between
+   *aligned* mirror blocks. **The obstruction is offsets** (§3). Already NonSq = A·B ∪ B·A, a concatenation of two
+   even-linear languages, cuts blocks at arbitrary offsets, and EL's B gives no uniformity there. Uniformity for all
+   offsets would need |M|^{Θ(d)} colour classes on 2^d blocks, which pigeonhole cannot supply. The paper avoids this
+   for one counter because offsets enter only through polynomially many weight records (Lemma 5).
+3. **Consistency checks.** Prop. 12 (1)–(2) agree with Theorem EL: an even-linear L ⊇ Q contains X^m for all m. NonSq
+   ∉ Bool(ELIN) follows from EL (X^m vs X^{m−1}Y at even m on every B), consistent with NonSq not being even-linear.
+   NonSq's own positive answers have certificates of size 2 on every B (§3.1), so NonSq is no obstruction to
+   bounded certificates. It only obstructs *constancy*.
+
+## 1. The question and two easy reductions
+
+Let L ⊇ Q. A *witness* at block count m (alphabet B) is a primitive z ∈ B^m with a certificate of size ≤ ω(m) for
+φ(z) ∈ L. §7 asks: if L is CF, is there one B with witnesses for arbitrarily large m? For L = Q a witness is impossible
+by Lemma 4: the prescribed ≤ ω(m) blocks admit a block-level proper-power completion, whose binary image is a
+proper power ∉ Q. So "yes for every CF L ⊇ Q" implies that Q is not CF.
+
+(R1) For L ⊆ Q (any L), Lemma 4 again shows there is never a witness. So sound certificate languages such as
+WFC, folds or NonPow ∩ R are useless as test cases. The relevant test languages are CF *supersets* of Q:
+NonSq, NonPow_p, and unions of NonPow_p ∩ R. Each has witnesses: block the one prime p with two prescribed blocks
+X ≠ Y at distance m/p. Size 2 ≤ ω(m) once ω(m) ≥ 2.
+
+(R2) The Boolean version is the paper's Section 2. If a class X satisfies Theorem 3 (every positive answer on φ(B^m)
+has a certificate of size ≤ K, one B for a finite list), then Q ∉ Bool(X). Theorem 3 for CFLs would imply that Q is
+not CF. It is therefore at least as hard as the conjecture, and a counterexample to "Theorem 3 for CFLs" would show
+that the paper's route cannot be extended verbatim.
+
+## 2. Theorem EL [written proof]
+
+An even-linear grammar pairs letter i with letter n−1−i. Equivalently there is an NFA N over pair letters
+Γ = {0,1}² with start set S, final set F, and a centre relation C ⊆ states × {0,1} such that w ∈ L iff N reads
+fold(w) = (w₀, w_{n−1})(w₁, w_{n−2})⋯ (⌊n/2⌋ letters) into F (n even), or into a state q with (q, w_{⌊n/2⌋}) ∈ C (n odd).
+Let μ : Γ* → M be the transition morphism (M = Boolean matrices; |M| ≤ 2^{q²}). For a list, use the product monoid.
+
+**Half-block lemma.** Let d = 2h, H ∈ {0,1}^h, and X = HT, Y = HT′ with T, T′ ∈ {0,1}^h. The pair word of blocks X
+(left) and Y (mirror) is zip(X, Y^R) = zip(H, T′^R) · zip(T, H^R).
+*Proof.* Y^R = T′^R H^R, and position t < h of X is H_t, position h + t is T_t. ∎
+
+**Theorem EL.** Colour T ∈ {0,1}^h by (μ(zip(H, T^R)), μ(zip(T, H^R))) ∈ M². Take a largest colour class 𝒯 (|𝒯| ≥ 2^h/|M|²)
+and B = {HT : T ∈ 𝒯}. Then for z ∈ B^m, μ(fold(φ(z))) = (ab)^{⌊m/2⌋} a^{[m odd]}, with a = μ(zip(H, T^R)) and
+b = μ(zip(T, H^R)) the class values. So membership of φ(z) in every listed language depends only on m.
+*Proof.* n = dm is even, so there is no centre letter. For j < ⌊m/2⌋, the pairs of block j with block m−1−j contribute
+zip(z_j, z_{m−1−j}^R) = zip(H, T_{m−1−j}^R) zip(T_j, H^R) ↦ ab by the lemma. If m is odd, the middle block meets itself
+in its first h positions: zip(H, T_mid^R) ↦ a. The blocks are read outside-in in this order. ∎
+
+**Corollary EL.** Q ∉ Bool(ELIN). Given a list, take B from the theorem with |B| ≥ 2 and X ≠ Y ∈ B. X^m is a proper
+power. By the paper's counting (Section 2: at most dm|B|^{⌈m/2⌉} images in φ(B^m) are proper powers), some filling is
+primitive, and every filling has the same membership vector as X^m. Even-linear L ⊇ Q: X^m ∈ L for all m ≥ 2, so the
+§7 answer is yes (empty certificates). This agrees with Prop. 12(2): u^j ∈ L for all j.
+
+*Check* (`check_blockcert-EL-B.py 300 8 6 2`): 300 random NFAs with 2–6 states over Γ, h = 8, three blocks from the
+largest class, all z ∈ B^m for m ≤ 6, membership computed directly from the words. **0 non-constant cases out of
+1,800.** Control: two blocks from different classes give non-constant membership in 50 of the 300 automata, so the
+colouring is doing the work.
+
+Literature: Horváth proved Q not linear. I have not checked whether Q ∉ Bool(ELIN) is known. It is a small
+statement, and its role here is as a model case.
+
+## 3. The obstruction: offsets
+
+### 3.1 NonSq has bounded certificates on every B [written proof]
+Let |B| ≥ 2 with block length d, and let z ∈ B^m with φ(z) ∉ Squares. If dm is odd, every filling is positive (I = ∅).
+If dm is even, there is a letter position i < dm/2 with φ(z)_i ≠ φ(z)_{i+dm/2}. Fix the (at most two) blocks containing
+i and i + dm/2: every filling keeps that mismatch. So the certificate has size ≤ 2. NonSq is therefore *not* an
+obstruction to the §7 route. It is only an obstruction to *constancy* (Theorem EL's conclusion), because X^m ∉ NonSq
+and X^{m−1}Y ∈ NonSq when m is even. The same argument covers NonPow_p for any fixed p (size ≤ 2) and finite unions
+of NonPow_p ∩ R (fix the regular part with the paper's alphabet A). These are all the CF supersets of Q known in the repo.
+
+### 3.2 Where EL stops [written analysis]
+NonSq = A·B ∪ B·A with A = {u a u′ : |u| = |u′|}. In a concatenation L₁·L₂ of even-linear languages the cut is at an
+arbitrary letter, i.e. at offset s ∈ [0, d) inside a block. In the fold of the prefix, block X = HT is then paired with
+the reverse of a window W = Y[s:] Y′[:s] spanning two blocks. For 0 < s < h, W^R = H[:s]^R T_Y^R H[s:]^R, so zip(X, W^R)
+contains zip(T[:s], (T_Y^R)[h−s:]), a **second-half against second-half** interaction of length s. The half-block lemma
+removes H–T interactions but not T–T′ ones. Uniformity at offset s needs μ(zip(T[:s], T′^R[h−s:])) constant on 𝒯².
+- For one offset (e.g. s = h), recursion works: give the T's a common first half H′ and colour again.
+- For **all** offsets the colour of a pair (T, T′) is a tuple in M^{Θ(h)}, so the colour count |M|^{Θ(h)} exceeds the
+  number 2^h of candidate halves. Pigeonhole fails, and generic group-valued automata make uniformity impossible
+  (heuristic: about 7(d−1) independent equalities in S₃ for a pair {X, Y} against 2^{2d} pairs).
+- The paper avoids this for one counter because a block acts on the counter independently of its neighbours. Offsets
+  enter only through weights, with polynomially many records (Lemma 5), and through the three-traversal placement
+  (Lemma 9). For a stack, a block's effect depends on the stack symbols written by *other* blocks. That is exactly the
+  T–T′ interaction above, i.e. the failure of Lemma 7 noted in §7 of the paper, seen at the level of the simplest
+  2-piece concatenations.
+
+### 3.3 Experiments [computational]
+- `check_blockcert-concat-B.py 30 5 5 2 1`: concatenations of two random even-linear languages on EL's B (|B| = 2,
+  d = 10). Minimal certificates over positive z reach the maximum m (every block fixed) for some automata at every
+  m ≤ 5 (m = 5: 2 of 4 non-trivial automata). EL's alphabet alone does not give bounded certificates for concatenations.
+- `check_blockcert-group-B.py 6 9 40 2 only`: L_g·L_g with L_g = {u : Π g(u_i, u_{n−1−i}) = 1 in S₃}, over 40 random
+  B (|B| = 2, d = 6). The best B's worst certificate at m = 2..9 is 0, 0, 0, 0, 0, 3, 0, 1 (not monotone), and the
+  worst B always needs m. **Inconclusive:** small m cannot separate "bounded on a good B" from "unbounded on every B".
+  Note: for aligned prefixes the EL alphabet makes Π constant, so at block counts m ≡ 0 (mod 2·ord) the cut c = 0
+  already makes every word positive. Section 2 of the paper may choose m in such a residue class (ω(m) is still
+  unbounded), so constancy along a sublattice of m is enough there.
+
+## 4. The class hierarchy, and the exact open lemma
+
+ELIN ⊂ LIN ⊂ finite-index CFL ⊂ CFL (finite index = bounded substitution depth over linear languages; D₁ has infinite
+index). Theorem EL settles the first level. Each next level adds one feature:
+- **LIN:** asynchronous consumption, so the offset between the two read heads drifts like a counter (as in
+  {0^k 1^{2k}}). This is the paper's counter, now with mirror comparisons attached.
+- **Finite index:** substitution, so cuts at arbitrary offsets (§3.2).
+- **CFL:** unbounded nesting, so stack contents at block boundaries carry unbounded information (paper §7).
+
+**Open lemma (Offset lemma, ELIN case).** For every finite list of even-linear languages there are B (|B| ≥ 2) and K
+such that, for every z ∈ B^m and every offset cut, membership of the prefix and the suffix of φ(z) at that cut has a
+certificate of size ≤ K. Together with EL and the paper's Section 2 it would give Theorem 3, hence Q ∉ Bool, for
+finite unions of concatenations of even-linear languages, the class that contains NonSq. I could neither prove it
+nor refute it. §3.3 is the evidence so far, and it is inconclusive.
+
+**Check against Prop. 12 and the NonSq battery.** Theorem EL is consistent with Prop. 12(1) (an ELIN L ⊇ Q contains
+proper powers) and 12(2) (u^j ∈ L for all j). The §3.1 certificates for NonSq/NonPow_p are consistent with 12(2):
+these languages contain u^j for infinitely many j (odd j, or j coprime to p). Nothing here contradicts the
+unconditional example after Prop. 12 (Q ∪ {v² : v ∈ Q}), which is not claimed to be CF.
