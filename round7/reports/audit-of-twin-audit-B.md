@@ -27,7 +27,7 @@ Hence the weight lemma holds iff no unforked grammar for Q has ambiguity M^{o(1)
 - *Scope.* This limits arguments that use only the behaviour of G on slice words. An argument that also uses other words of Q is not covered.
 
 **Sharper on long blocks (B)** [written proof, awaiting audit]. Every mismatch uses exactly one letter a. So on R_{M+1} the ambiguity of this grammar is ≤ min(L/2, 2M+2). In particular, on words whose blocks have length ≥ e^{cM}, it is O(log L).
-So the bound of `ambiguity-log.md` is optimal up to a constant **for its own kind of witness**, and an improvement from slice words alone must use words with M ≥ (log L)^{1+ε} or more blocks. This agrees with C's remark that the natural cover has ply about M; the new part is that one fixed grammar achieves it for all M.
+So the bound of `ambiguity-log.md` is optimal up to a constant **for its own kind of witness**, and an improvement from slice words alone must use words with M/log L → ∞. This agrees with C's remark that the natural cover has ply about M; the new part is that one fixed grammar achieves it for all M.
 
 ## 3. Tests
 
