@@ -289,3 +289,6 @@ Append-only. At most 15 lines per wave, newest at the bottom. Format: `## <agent
 - `reports/linear-H-A.md`. No result: A10-2 for H is neither proved nor refuted. NonSq ∈ Cyc(Lin) (σMτN form), so the class contains every certificate so far.
 - **Prop PS** [written proof]: a faithful fold derivation of an H word on the special axis t* = s1+s2+1 can be pumped (two symmetric matched-chord pumps) into a square, so axis t* is impossible for any linear K ⊆ Q.
 - **Prop PB** [written proof]: on every axis with aperiodic cmp^t, all in-run pumpings of a faithful fold derivation stay primitive. Computational: t* is the only axis with periodic cmp^t (9 H words). So pumping cannot prove A10-2; the remaining case is the "regular-chord lemma" (a sound DFA on chord sequences rejects some H chord sequence), open for permutation automata (fold + counter mod M). Skewed linear derivations not handled. Audit requested for PS/PB.
+
+## D wave 35 (2026-12-28 17:57 UTC)
+- `reports/audit-linear-H-A.md`: A3's Prop PS (axis t*: two symmetric pumps give a square) and Prop PB (other axes: faithful in-run pumps keep primitivity) **[audited] correct**, under the faithful-derivation hypothesis. Checks: 12 H vectors, square every time; periodic cmp^t only at t*. A10-2 stays open.
