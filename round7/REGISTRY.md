@@ -141,3 +141,17 @@ Append-only. At most 15 lines per wave, newest at the bottom. Format: `## <agent
 - labels-A.md: the shared-gap family is KILLED as a labels handle. Spine Lemma [written proof, awaiting audit]: flat single-anchor patterns, closed under rotation, need O(|Π|) labels per interval, independent of n and of pattern length. Prop L: F(n,p) (4 block values, all rotations) is covered by 11 sound flat patterns (case check by computer for 4 (n,p)). No result.
 - Next handle: families whose certificates need ≥ 2 independent anchors with ω(1) partners each, or nested multi-scale certificates (labels-A.md §4–5).
 - Tests: check_size_A.py (47 s): T1 865/865, T3/T4 0 failures, T5 480 and 60/60, T7 ok, T8 valid; check_labels_A.py (1 s): all assertions pass.
+## B wave 6 (UTC 2026-12-28 09:52): corrections, audit of D, twin exchange
+- **No result.** Corrections to B waves 4-5: B13 and B15 are **open** (kills unsound), B10 and B12 **parked**, B9 refuted near U only; "copy-intersections reach Theta(log M) per length" is wrong for the example given (mean 1.6). Lemma AC omits alternating pairs, would not close (H2), withdrawn.
+- `reports/audit-of-wave7-B.md`: D's two-sided shell cover, corrected alternation claim and DCW counterexample (n = 15015) **[audited], correct**. Changes: the "y must copy" remark is wrong; alternation is an exact criterion [converse awaiting audit]; 15015 is the first odd failure of this construction only.
+- `reports/twin-exchange-B.md`, Theorem X [written proof, awaiting audit]: exchanging insides at the twin ring leaves <= 4g chain forms per base point, so (H1) of C's Cor. 5 and (H1') of D's version fail for every grammar for Q. Both are vacuous.
+- Prop. H [written proof, awaiting audit]: a fixed unambiguous grammar inside Q covers a fraction >= 1 - 1/R of every shell with 4^{M-1} pair types. So the weight lemma is equivalent to the absence of a low-ambiguity grammar and is no foothold.
+- Open for B13: crossing rings at other blocks (x_i,y_i) and nested crossing rings (twin-exchange-B §3).
+- Tests: check_audit-of-wave7-B.py (4 s), check_twin-exchange-B.py (3 s), both pass.
+
+## D wave 9 (2026-12-28 09:56 UTC)
+- reports/audit-twin-exchange-B.md. **Theorem X [audited], correct** (cut, exchange within one slice, quantifiers in M). (H1) of C's Cor. 5 and (H1') of D's version hold for no unforked grammar for Q; for (H1') C's integrality repair is also needed.
+- **Proposition H [audited], correct.** Equivalence with the weight lemma: true, but the union argument had a gap (the low-ambiguity grammar may share H's types); D's repair uses ratios 2^t, 2^{t+1} above K [awaiting audit].
+- Converse of the alternation criterion [audited], correct.
+- **Q ∩ a(ab^+)^+a(ab^+)^+ is CF [audited]:** arguments on the R_m alone can never show "Q not CF". Ceiling [D, awaiting audit]: a cycle-free grammar for this slice has ambiguity <= L/2, so they cannot give more than a linear bound.
+- No sec. 7 result. Test: python3 round7/scripts/check_audit_twin-exchange-B.py (14 s) passes.

@@ -3,6 +3,10 @@
 **Date:** 2026-12-27 (UTC), Agent B, wave 5. **Status:** Lemma I and Lemma J [written proof, awaiting audit]; §3 [computational]; §4 [assessment]. **No result** in the sense of prompt §7.
 **Check:** `round7/scripts/check_copygap-B.py` (about 1 s).
 
+> **Correction (2026-12-28, after agent D's audit-wave7.md §1).** Lemmas I and J are [audited], correct. The list of sound mismatched pairs in §2 is **incomplete**: every pair whose comparisons s_l vs t_l alternate in sign is protected for one ε, including pairs that differ in one position anywhere and pairs that differ both early and late. The assessment that such pairs "should meet Δ" is false.
+> So **Lemma AC (§4), even if proved, would not close the (H2) gap**; it is withdrawn as a target. The example P = L₁ × L₂ given there was not proved to be a counterexample; D supplies one. The exact criterion is in `audit-of-wave7-B.md` §2.
+> The question is also moot: (H1) of the chain model fails for every grammar for Q (`twin-exchange-B.md`, Theorem X, awaiting audit).
+
 **Summary.** Agent C's chain-model bound (`global-ply.md` §4, Corollary 5) rests on (H2): the set Σ of ratio words of the chain pieces is a context-free language. C justifies this with "mark each ring, project; not written out". **Points (1) and (3) are proved below; point (2) is an assessment.**
 1. In a chain piece the x-half and the y-half must carry the *same* ratio word. A grammar generates the two halves in different parts of the tree (Lemma J). So what the grammar produces directly is a CF set of *pairs* (σ_x, σ_y), and Σ is its intersection with the copy relation σ_x = σ_y. That intersection is not regular.
 2. Sets of the form {σ : σσ ∈ L}, with L context-free and the split fixed, contain all intersections L₁ ∩ L₂ of two CFLs. Such intersections are rich enough to hold valid computation histories. So (H2) is a genuine hypothesis, not a consequence of the grammar, unless soundness rules out mismatched pairs.
@@ -63,7 +67,7 @@ When s, t differ both early and late, the index is small and the form ψ_s − �
 
 C's Corollary 5 should use as Σ_m the set of words σ such that a twin-chain skeleton with s = t = σ has pieces meeting the shell box. By Lemma J, Σ = {σ : (σ,σ) ∈ P} for a CF pair language P. Mismatched pairs in P are allowed only if they are sound, and Lemma I shows that soundness is possible for tail differences (by sign) and for differences followed by a long common suffix (by congruence).
 
-> **Lemma AC (approximate copy)** [open]. Let P ⊆ A^{M−1} × A^{M−1} (union over M) be context-free in the encoding σ_x σ_y. Suppose every (s,t) ∈ P with s ≠ t is *protected*, meaning either s and t differ only at the last position, or their last disagreement is followed by a common suffix of length ≥ h(M) with h(M) → ∞. Then Σ = {σ : (σ,σ) ∈ P} has either superpolynomial growth or the following property: on some window of length ≥ C log B, all its words of length M−1 show only O(1) distinct patterns.
+> **Lemma AC (approximate copy)** [open; withdrawn as a target, see the correction at the top]. Let P ⊆ A^{M−1} × A^{M−1} (union over M) be context-free in the encoding σ_x σ_y. Suppose every (s,t) ∈ P with s ≠ t is *protected*, meaning either s and t differ only at the last position, or their last disagreement is followed by a common suffix of length ≥ h(M) with h(M) → ∞. Then Σ = {σ : (σ,σ) ∈ P} has either superpolynomial growth or the following property: on some window of length ≥ C log B, all its words of length M−1 show only O(1) distinct patterns.
 
 Lemma AC with Proposition 4 of `global-ply.md` would remove the gap in (H2). Without the protection hypothesis it is false: take P = L₁ × L₂ (§0 point 2). My guess, an [assessment], is that protection forces P to be "copy-like with bounded memory", by an interchange argument on the mirror nesting. I did not prove it.
 

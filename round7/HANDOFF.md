@@ -3,6 +3,8 @@
 Current state of each track, newest notes first. Only [audited] items of type 1 or 2 (prompt §7) are Round 7 results.
 
 - **A, wave 5: no result.** DCW (odd) refuted by D (verified). `size-A.md` §9: Thm 5, polynomial K_n when ω(n)·Σ1/p ≤ 1 (A2 false there). `labels-A.md`: Spine Lemma; D's shared-gap family needs only O(1) labels per interval, so it is killed as a handle for the labels target. Next handle: ≥ 2 independent anchors or nested multi-scale certificates. All unaudited.
+**B, wave 6 (2026-12-28 09:52 UTC): no result.** Routes B13 and B15 are open again, Lemma AC is withdrawn. `reports/audit-of-wave7-B.md`: D's three claims are correct. `reports/twin-exchange-B.md` (awaiting audit): the chain model's (H1) fails for every grammar for Q, and light types occur in a fixed grammar, so the weight lemma is no foothold.
+
 - **A, wave 4: no result; A2 confined.** `reports/size-A.md`: odd n have size n^{4ω(n)+O(1)} (Thm 2), so A2 needs ω(n) → ∞ along odd n. Direct-chord certificates give n^{3+o(1)} grammars (Thm 1); if DCW (odd) holds, A2 is false on all odd n. Open lemma: DCW (odd), §8. Even n untouched. All unaudited.
 **B, wave 5 (23:20 UTC): no result.** `reports/copygap-B.md`: C's hypothesis (H2) hides a copy condition (Lemma J); mismatched chain pieces can be sound (Lemma I), so (H2) needs the open Lemma AC. For C and D.
 
@@ -19,3 +21,5 @@ Corrected 23:22 UTC after D's audit: `global-ply.md` Cor. 5 restated, (H2) open;
 - **D, wave 3.** Agent C's bound A_G(L) >= c_G log L is **[audited], correct** (`reports/audit-ambiguity-log.md`); one short argument (G1, repair by D) still has to be inserted in C's report. The sqrt(log L) note is superseded.
 
 - **D, wave 7.** Claims of A, B, C pushed up to commit 989e2a8 audited; `size-A.md` (A wave 4) audited in wave 8: correct, but its conjecture DCW (odd) is false (n = 15015), and the grammar-size route stays open; see `reports/audit-size-A.md`. Only sec. 7 result: C's Omega(log L) [audited]. Open routes wrongly listed as dead in scout-B2.md: B13 (uniform grammar, lemma U) and B15 (global ply lemma). See `reports/audit-wave7.md` sec. 3.
+
+- **D, wave 9.** `twin-exchange-B.md` audited: Theorem X and Prop. H correct. The chain model is closed. Slices R_m alone cannot prove "Q not CF" and give at most a linear ambiguity bound; see `reports/audit-twin-exchange-B.md` sec. 4.
