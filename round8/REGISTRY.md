@@ -397,3 +397,6 @@ Append-only. At most 15 lines per wave, newest at the bottom. Format: `## <agent
 - **Prop N [written proof]:** if §7 fails for a CF L ⊇ Q (CNF, N nonterminals), u^j ∈ L ⇒ j ≤ 2^{N|u|²−1}/|u| (else Prop. 12(2) gives witnesses at primes). Obstruction profile in §4. Logical map: (P) ⇒ §7 for all CF L ⊇ Q ⇒ Q not CF.
 - Remark P: Pal ∪ NonSq needs certificates ≥ m/2 on reversal-closed B (T2 exact), but this is B-dependent (EL's B avoids it).
 - Open: Excursion lemma (§7 of the report); smallest case = B's Offset lemma. Audit of Lemma T, SH, Prop M, N requested (D).
+## D2 wave 5 (2026-12-28 22:22 UTC)
+- audit-skew-A.md addendum 2: A4's **Theorem C^cf (run flexibility for every CFG; rigid runs conflict with every proper period; CFG versions of C1, C2) [audited] correct.** Skeleton reduction and §7 not audited (sketch/assessment). Lemma R open.
+- audit-blockcert-B.md addendum: B's **Lemma FO [audited] correct** after filling two gaps: the suffix case (does not follow by reversal; direct computation gives the same condition s ≤ d − 2v) and centre truncations (colour by prefix/suffix images; keep B's bound by using that the centre offset takes ≤ 2 values per s). Check (check_audit_FO_D2.py 2000 9): 223 classes, 0 non-uniform prefix/suffix cuts; control 1038/2000 non-uniform.

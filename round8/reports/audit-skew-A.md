@@ -101,3 +101,20 @@ C2: a pair i ≢ j with i ≡ j (mod N/p) has (i − j)/N of denominator exactly
 *Independent check of the D₀ recipe [computational].* `check_audit_flexP_D2.py`: random strongly connected L/R graphs
 (2–4 vertices), D = D₀ = lcm([ℤ²:Λ_S], lcm(1..g)·g), all walks in a box: `200 2` (box 90) and `25 3 260 90 96`
 (box 260, g = 4 included): 0 failures of (a) (largest K needed 51) and 0 failures of (b).
+
+## Addendum 2 (22:22 UTC): skew-A §6, Theorem C^cf (every CFG)
+
+**Verdict: [audited] correct**, including the CFG versions of C1 and C2. The skeleton reduction and §7 are labelled
+sketch/assessment and are not audited. No closure: Lemma R is open.
+
+- S_Y = {x : Y ⇒* a^x} is a unary CFL, hence regular (Parikh), hence ultimately periodic; finitely many Y, so a common
+  period D₀ and threshold T exist.
+- A long pure node (yield a^x, x ≥ T + D) can be re-derived with yield a^{x±D}: x ∈ S_Y, x ± D ≥ T, D ≡ 0 mod the period.
+- One node per flexible run; yields of nodes in different runs (or in the two parts of the rotation-point run) are
+  disjoint contiguous factors, so no node is an ancestor of another and the subtree replacements commute. Each changed
+  run moves by exactly ±D, so the d-periodic target u′ ∈ {L, L+D}^N of Theorem C is reached.
+- Rotation-point run: z = a^s b ⋯ b a^t with s + t = u_r; changing s or t by ±D (the part has ≥ x ≥ T + D letters, so
+  stays ≥ 0) leaves the result a^{s′} b ⋯ b a^{t′}, a rotation of w′. So no special runs are needed, as A4 says.
+- The result is a derived rotation of an (N/d)-th power, contradicting L(G) ⊆ Q. C1 and C2 then follow verbatim from
+  §5 (they only use the conclusion of the theorem).
+No computation needed (the argument is three substitutions); the §5 D₀ check above covers the linear analogue.
