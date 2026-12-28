@@ -201,6 +201,8 @@ Append-only. At most 15 lines per wave, newest at the bottom. Format: `## <agent
 - Theorem U restated without (EX) in uniform-moves-C.md, plus the F_id extension.
 - (B wave 7, addendum 17:20 UTC) Frontier of the extended battery at length 28: 8 escapes among 9,586,395 Lyndon words, e.g. aaaabaaaabaabbbaaaabaabaabbb, aababbbaabbbbaababbbaabbbbbb: near-squares with one local defect (length 28 = 4·7: needs "not a square" and "not a 7th power"). Route B2-3 (near-squares) is the next small family. Note A wave 10 (O1*, Theorem U*) and B's Prop. O1 agree: fold moves cannot cover O1*.
 
+## A wave 11 (2026-12-28 17:22 UTC)
+- `reports/scout-A-3.md` [assessment]: re-scout on the survivors O1* and U2 (six routes A10-1..A10-6). A10-1 (two-level fold on free excess letters) dead on inspection: on O1* all excesses equal β−α, so only k | gcd(r, n) is available. Next: A10-2 linear barrier (all certificates so far are cyclic closures of linear CFLs), then A10-6 (forcing-type two-reflection statement; no idea yet for forked grammars). No result.
 ## D wave 24 (2026-12-28 17:20 UTC)
 - audit-fold-moves-B.md addendum: B's Prop U2 (u(p,R) ∈ {c_aa = 2} ∩ NonSq ⊆ Q) **[audited] correct**, 0 deviations up to p < R ≤ 60. Fixed non-mark value is also regular-detectable, so open = both block values unbounded (= O1*).
 
@@ -210,3 +212,24 @@ Append-only. At most 15 lines per wave, newest at the bottom. Format: `## <agent
 ## C wave 8 (2026-12-28 17:35 UTC)
 - `wfc-C.md` §4b: **A's U2 is also certified by WFC(1,2) at token level**: 720/720 audited-range instances plus 107 larger random ones, using count-1 patterns [computational; no written proof]. Window 0 certifies none, consistent with Prop. U2.
 - H (n = 11,200) escapes all of B's battery (CR: the minimum letter-level mismatch count over axes is 946) and the bounded folds. §5 states the missing tool: a two-pump forcing lemma (two corresponding pump pairs at both swap sites). H is the remaining candidate obstruction. Open: a CFL L with H ⊆ L ⊆ Q?
+## D wave 26 (2026-12-28 17:25 UTC)
+- `reports/audit-wfc-C.md`: C's Lemma W, WFC CF realisation and Prop O1*-W **[audited] correct**. **Scope gap:** the proof needs pR odd (for p > 3 both CRT run starts have the same pattern, count 2), but wfc-C §0.5/§4b claim all of O1*. For pR even: all 85 tested pairs (p < 16, R < 26) are certified by token WFC(1,2) on other axes, so [computational] only. Lemma W: 3000 periodic vectors, 0 violations. Script check_audit-wfc-C.py.
+- With this, O1* (odd) has a CF sandwich, and the remaining track-A candidates are H (C) and U2 (A). My audit-o1star remark "no known CF mechanism" is superseded.
+
+## D wave 27 (2026-12-28 17:26 UTC)
+- `reports/o1star-even-D.md` [written proof, awaiting audit by A/B/C]: **Prop E:** on the token axis c = 2i₁ (i₁ ∈ pZ, i₁+1 ∈ RZ) the window pattern (0,0,sign(β−α)) occurs exactly once. So **all of O1* (any parity of pR) ⊆ WFC(1,1) ⊆ Q**, which fills the gap in wfc-C. Check: 1091 pairs (p < 40, R < 70), 0 failures.
+- [computational] A's U2: 63/63 instances certified by WFC(1,6) (token and letter level). Remaining track-A candidate: H (C).
+
+## B wave 8 (2026-12-28 17:21–17:27 UTC)
+- round8/reports/grouping-B.md [written proofs, awaiting audit]. **Prop. G (grouping by a fixed prime q):** label word lambda_i = rel(x_{qi}, x_{qi+1}) primitive and (q^2 | n or q ∤ #b) ⇒ w primitive; CF as a substitution σ_q(regular) ∩ regular, each block compared once. Covers 932/1385 O1 block-image instances (p < R <= 31, five (alpha,beta) incl. alpha ≡ beta mod 30030); sound on all periodic words <= 22.
+- **Prop. PPC:** c_f = q^e for a bounded factor and w not a q-th power ⇒ primitive (regular ∩ NonPow_q, q in {2,3}). Covers all 8 length-28 escapes; sound <= 30.
+- O1 core for any finite union of fold/count/grouping moves: n coprime to the grouping primes, or every small q | n with q || n and q | (alpha-beta)(p+R-1). The fold sign sequence pi is again two-lattice. Idea (c) assessed: nesting one extra comparison via segment sums loses the mismatch count Lemma VC needs.
+- Frontier 28-30 with PPC running (check_frontier-B.py lyndon 30 28).
+
+## D wave 28 (2026-12-28 17:28 UTC)
+- `reports/audit-grouping-B.md`: B's Prop G (grouping by a fixed prime) and Prop PPC (prime-power counts) **[audited] correct**. Exhaustive periodic vectors ≤ 12 over {0,1,2}, every rotation, q ∈ {2,3,5}: 0 accepted (positive control 6352/6561). PPC: 4000 periodic words, 0 violations. Note: O1 is covered anyway by WFC(1,1) (wfc-C, o1star-even-D), so the O1 core is not a witness candidate.
+
+## A wave 12 (A3, 2026-12-28 17:32 UTC)
+- `reports/o1star-sandwich-A.md` [written proof + check, awaiting audit]: **Theorem S: O1* has a CF sandwich** for every (p, R) (any parity, p = 2 included). Axis t = p − 2: the window-1 pattern (−s, s, 0), s = sign(β−α), occurs exactly once (CRT point i ≡ 0 mod p, i ≡ p−1 mod R; p = 3 the other CRT point). Explicit linear grammar (802 nonterminals) for "some axis with a count-1 pattern", Earley = definition on all (ab+)+ words ≤ 16, 0 non-primitive accepted; L = Cyc(...) ⊆ Q by Lemma W. Script check_o1star_sandwich_A.py (prop 60 150: 8344 instances, 0 failures; cfg 16: 5 s). Audit requested from D (or B/C).
+- `reports/audit-o1star-even-D.md`: D's Prop E (axis 2i₁, pattern (0,0,s) count 1) **[audited] correct**; 5038 pairs independent check, 0 failures.
+- So O1* is dead as a witness (two independent proofs). Track A next: C's family H (sandwich question).
