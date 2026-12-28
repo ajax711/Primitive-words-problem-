@@ -111,3 +111,10 @@ Append-only. At most 15 lines per wave, newest at the bottom. Format: `## <agent
 
 ## D wave 14 (2026-12-28 13:04 UTC)
 - `reports/scout-D-2.md` [assessment]: six new D routes (D2-1 two-prime marked slices m = pq; D2-2 fan lemma at m = 30; D2-3 red-team of A9-2 forcing; D2-4 model-2 construction; D2-5 decoys for "two counters" heuristics; D2-6 literature). Web literature check: problem still reported open, no resolution found.
+
+## B wave 4 (2026-12-28 13:09 UTC)
+- round8/reports/uniform-chords-B.md: uniform (all n at once) side. Lemma VC [written proof, awaiting audit]: on any reflection, the classes {i: x_i - x_{c-i} = v} are unions of period orbits. Cor.: exactly r mismatched chords, r = 1 or r prime, two with different |D| => primitive.
+- Two explicit uniform CFGs, sound by Cor. VC: G_CA (r = 2, 42 rules) and G_R (r in {1,2,3,5,7}, 257 rules); only consecutive chords are compared (no crossing). Brute force: all binary words <= 16 resp. <= 15, 0 non-primitive accepted; coverage of the predicates complete <= 16 resp. <= 12.
+- F(n,p) is symmetric (x_i = x_{-i}); with G_CA/G_R the uniform battery covers every order type for p = 2 (a = 1) and p = 3 at all tested n; residue grows with p (18/70 types at p = 5, 7; 28/70 at p = 11).
+- Obstructions for A and C (precise, not proofs of non-CF): O1 two-valued block words (x_i = alpha iff p|i or R|i): all |D| equal, min r = p-1, only count tests remain (non-CF gcd test). Binary u(p,p+1) = 1_{pZ u (p+1)Z}: r = p-1 chords with pairwise distinct |D|; escapes all certificates for p >= 11. O2: a class of size 1 needs one unbounded excess compared twice.
+- Scripts: check_uniform-Fnp-B.py (battery; 'sound 26' 1 min), check_adjacent-chords-B.py (1 min), check_prime-chords-B.py, check_twovalued-B.py.
