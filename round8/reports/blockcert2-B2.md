@@ -1,6 +1,9 @@
 # blockcert2-B2: the paper's §7 question for pushdown automata — reductions, shallow runs, anatomy of an obstruction
 
-Agent B2, Round 8. Wave 1: 2026-12-28 22:03–22:23 UTC. **No result for the conjecture.**
+Agent B2, Round 8. Wave 1: 2026-12-28 22:03–22:23 UTC; waves 2–11 (offset-reduction task): 22:28–23:45 UTC.
+**No result for the conjecture.** Waves 2–11 are §§8–18; their summary is §17 (plus §18). Main items: §8.1 literal
+offset lemma false [audited]; Lemma A, Theorem AP, Cor. 9.2 Q ∉ Bool(OCL ∪ ELIN ∪ CAT_AP) [audited]; Lemma Z′ (§12),
+Lemma NN (§13), Lemma W and Prop SN (§15) [written proofs, not audited]; (MP-weak) open, with experiments in §§14, 16, 18.
 Source: the user's paper *The Language of Primitive Words Is Not in the Boolean Closure of One-Counter Languages* (17 pp.,
 read in full; not copied). Its Definition 2, Theorem 3, Lemma 4, Lemma 7, Prop. 12 and §7 are cited by those names. The
 paper is an external input: statements that use its Theorem 3 are conditional on it ([uses paper Thm 3]).
