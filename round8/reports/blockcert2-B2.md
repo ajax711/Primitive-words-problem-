@@ -417,3 +417,38 @@ that cut*. So the depth-1 group offset lemma on B_* is equivalent to:
 over {X₀, X₁} on which every positive answer has a bounded certificate.
 §10.1 proves (MP) when 𝔅 contains the all-background configuration. The failures in §10.2 are exactly the cases where
 it does not.
+
+## 13. Wave 7 (22:57–23:10 UTC): no alphabet neutralises a bilinear group fold; free ends are trivial
+
+**13.1 Free-end ∃-cuts are trivial.** For L = E·Σ* or Σ*·E·Σ* or E·Σ*·E′ (E, E′ arbitrary nonempty), take blocks that
+begin with a fixed u ∈ E (and end with a fixed u′ ∈ E′), with distinct middles. Then L ⊇ φ(B^m) for all m ≥ 2:
+every positive answer has the empty certificate. So the offset problem only concerns *exact* concatenations (every
+letter covered by a fold whose ends are tied to the cut or to the word's ends), which is the family of §10.
+Experiment (`check_exists-cut-B2.py 40 12 12 1 3`, witnesses required to span ≥ 3 blocks; S₃-valued one-sided folds):
+random 2-block alphabets give finite W (constant positive) in 36/40, all-negative in 3/40 (T outside the reachable
+coset), mixed in 1/40, and that mixed automaton becomes finite on 30/30 other random alphabets (d = 12, 16, 20; tmp run).
+The run alphabet: mixed in 24/40.
+
+**13.2 Lemma NN (no fully neutral alphabet) [written proof; check].** Let G be abelian, g : {0,1}² → G, and
+γ = g(1,1) − g(1,0) − g(0,1) + g(0,0). Let B ⊆ {0,1}^d with |B| ≥ 2. For X, Y, Z ∈ B and 0 ≤ s < d put
+Γ(X; Y, Z; s) = Σ_{t<d} g(X_t, W_{s+t}), W = (YZ)^R: the contribution of one block X to a fold at an offset where X is
+mirrored against the junction of Y and Z. Call B *fully neutral* if Γ depends only on s. If B is fully neutral, then γ = 0.
+*Proof.* Write g(a,b) = g₀₀ + aα + bβ + abγ for a, b ∈ {0,1}. Let X₀ ≠ X₁ ∈ B, Δ = X₀ − X₁ ∈ {−1,0,1}^d, and identify
+words with polynomials, X(x) = Σ X_t x^t. Changing Z from X₀ to X₁ changes Γ by
+β·(a sum of Δ-entries depending only on s) + γ·[x^{d−1−s}](X·Δ). The pairs with W in Z^R are those with
+t + j = d − 1 − s, j the index in Z. The second difference in X (X₀ minus X₁) kills the α and β terms, so full
+neutrality gives γ·[x^u](Δ²) = 0 for u = d − 1 − s ∈ [0, d − 1]. Changing Y instead gives the same for u = 2d − 1 − s ∈
+[d, 2d − 1] (the pairs in Y^R satisfy t + j = 2d − 1 − s). So γ·Δ(x)² = 0 coefficientwise. If q is the largest index with
+Δ_q ≠ 0, then [x^{2q}]Δ² = Δ_q² = 1. Hence γ = 0. ∎
+For non-abelian G, the same applies to every homomorphic image of ⟨g⟩ in an abelian group: full neutrality forces
+χ(γ) = 0 for every such χ. (Perfect groups are not covered.)
+*Check* (`check_neutral-B2.py 2 12`, `3 10`): for g = [a = b = 1], no fully neutral pair X₀ ≠ X₁ exists for d ≤ 12
+(Z₂) or d ≤ 10 (Z₃), as the lemma says.
+**Meaning.** Full neutrality is the strongest form of the offset lemma (every block's contribution at every offset is
+independent of all block identities). Lemma NN shows it is impossible whenever the fold has a bilinear (mirrored-pair)
+component, e.g. the canonical family. So for every B there are offsets at which the fold of B^m is a genuine B-level
+group fold (self-similarity, as in §8). Combined with Prop RC (audited), a positive answer witnessed *only* at such
+offsets needs certificates ≥ ⌊j/2⌋. Bounded certificates therefore hold exactly when witnesses can always be rerouted to
+neutral offsets: that is (MP), and it cannot be obtained from the alphabet alone. It must come from ∃-cut saturation,
+as in §10.1. This rules out every "neutral block design" approach to the offset lemma, including comma-free codes and
+long markers: those are the alphabet-alone approach.
