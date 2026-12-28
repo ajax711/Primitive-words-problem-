@@ -298,3 +298,10 @@ Append-only. At most 15 lines per wave, newest at the bottom. Format: `## <agent
 
 ## D wave 36 (2026-12-28 18:02 UTC)
 - `reports/audit-f30-C.md`: **correction to hfamily-C §4.5.** F_m = Q ∩ (a⁺b)^m = σρ(K_m ∩ (ab⁺)^m) is CF for every fixed m, by all-counts [audited] plus closure under regular intersection, reversal and letter swap (brute check m ≤ 6: 0 mismatches). So F₃₀ is CF and the §4.5 negative route is closed. C's F₃₀ computations stay valid but are redundant. Still open with 3 primes: marked slices with unbounded segments (sd3-D).
+
+## B wave 8d (2026-12-28 17:52–18:03 UTC)
+- **Correction to wave 8c:** the near-square misses are NOT all near-squares of O1-core words. Corrected analysis in grouping-B.md §9.
+- New CF moves [written proofs, awaiting audit]: **G4** (Prop. G with any CF label language C ⊆ primitive and the regular side condition; labels rel or clipped differences) and **U1** (a fold axis where exactly one chord has |D| = v, v bounded; Lemma VC). Sound on all periodic words <= 22 and 200,000 random periodic gap vectors (0 accepted).
+- Near-squares X b^k X b^{k+1} of O1 block words (p < R <= 19, 7 value pairs, k <= 11; 6,132 words): all covered except **NS1 = {n0 even, |alpha−beta| = 1, k >= 4}** (1,012 words). The old battery certifies small NS1 members; first escape found: (p,R,alpha,beta,k) = (4,5,4,5,8), length 233.
+- NS1 obstruction: grouping (q | n implies q | n0, so lambda is a near-square that bounded labels cannot see), U1 (the bounded D-value repeats), and the symmetry fold (r = 2 with |D| = k, k+1 on the innermost and outermost chords: the a^m b^k a^m b^{k+1} crossing of Prop. O1).
+- Frontier with PPC: **0 escapes at length 29** (18,512,790 Lyndon words). Length 30 is running.

@@ -163,3 +163,40 @@ identified step:
 - counts: Prop. C0 (no semilinear coprime set follows the quadratic counts);
 - U2 lift: Lemma ADJ (all-adjacency classification is not CF);
 - disjoint-pair grouping: needs a fixed prime q | n (Prop. G, G′).
+
+## 9. Near-squares X b^k X b^{k+1} of block words (the "near-square move") [proofs written; checks below]
+
+Gap vector y = (x with last entry +k, x with last entry +k+1), n = 2n₀. Two new CF moves:
+
+**Prop. G4 (grouping with a CF label language).** In Prop. G the label language C may be any CF set of primitive
+words over the finite label alphabet, provided the side condition is regular, i.e. condition (2) "q² | n or
+q ∤ #b". CF languages are closed under substitution of CF languages into a CFL and under intersection with
+regular sets. The proof of Prop. G uses only "λ primitive". Labels may be rel(x_{qi}, x_{qi+1}) or the clipped
+difference max(−K, min(K, x_{qi} − x_{qi+1})), since a bounded remainder after matching is finite information.
+Implemented C: a factor of length ≤ 4 occurring once, or a factor count in {2, 4, 8} plus not a square, or a
+count in {3, 9} plus not a cube (Prop. PPC on λ).
+
+**Prop. U1 (unique bounded difference).** Some fold axis c and some fixed v ≥ 1 such that exactly one chord
+{i, c − i} has |x_i − x_{c−i}| = v. Sound: the class V_v = {i : D_i = v} is a union of period orbits (Lemma VC,
+audited) and has exactly one element. CF: each chord is checked locally ("D = ±v" or "D ≠ ±v", each a nested
+comparison with a bounded remainder), and one chord is marked.
+
+**Tests** (`check_grouping-B.py`): soundness, all periodic words ≤ 22 and 200,000 random periodic gap vectors:
+see the REGISTRY entry for the counts. Coverage on near-squares of O1 block words with p < R ≤ 19,
+7 value pairs and k = 0..11 (6,132 words): U1 ∪ G2 ∪ G3 ∪ G4 covers **all but 1,012**, and the escapes are exactly
+the instances with **n₀ even, |α − β| = 1 and k ≥ 4**. Mechanism:
+- n₀ odd: q = 2 divides n, and #b = 2|X|_b + 2k + 1 is odd, so G4 applies whenever λ passes C. It always did.
+- |α − β| ≥ 2 or k ≤ 3: U1 on the axis through the two special blocks (D = −1 on that chord, ±(α − β) elsewhere),
+  or on the symmetry axis of X.
+
+**Residual family NS₁** = near-squares of O1 block words with n₀ even, |α − β| = 1, k ≥ 4. Why each move fails:
+- grouping: every q | n divides n₀, so the shift by n₀ preserves the groups and λ = μμ′ where μ′ differs from μ only at the
+  special pair, which bounded labels cannot see once k ≥ K.
+- U1: every bounded difference value occurs on many chords (|α − β| = 1 equals the special difference c′ − c).
+- the symmetry-axis fold of X has exactly r = 2 mismatched chords with |D| = k and k + 1, so Cor VC applies. But the two
+  chords are the innermost and outermost ones, and comparing their D crosses all the matched unbounded chords
+  in between. This is the a^m b^k a^m b^{k+1} pattern of Prop. O1.
+The old battery (GB, RGB, CRM, VCP) certifies the small members (p ≤ 3 or R ≤ 7 tested, k ≤ 8). The first escape found
+is (p, R, α, β, k) = (4, 5, 4, 5, 8) at length 233. NS₁ is a second fold-resistant family. Like O1 it has two
+interleaved lattices plus a near-copy. Any move that handles it must compare two unbounded differences that are
+n/2 apart.

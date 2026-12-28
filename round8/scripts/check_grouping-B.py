@@ -50,6 +50,65 @@ def cert_G2(x, qs=QS):
             if B0 != B1: return True
     return False
 
+def relK(x, y, K=3):
+    d = max(-K, min(K, x - y)); return 'ghijklm'[d + K]
+
+def cert_G3(x, qs=QS, K=3):
+    """G''_q (wave 8d): as G'_q, but the label of a group is the clipped difference max(-K, min(K, x_{s+qi} - x_{s+qi+1}))."""
+    n = len(x)
+    for q in qs:
+        if n % q or n < 2 * q: continue
+        for s in range(q):
+            lam = ''.join(relK(x[(s + q * i) % n], x[(s + q * i + 1) % n], K) for i in range(n // q))
+            if not unique_factor(lam): continue
+            if n % (q * q) == 0: return True
+            B0 = sum(x[(s + q * i) % n] for i in range(n // q)); B1 = sum(x[(s + q * i + 1) % n] for i in range(n // q))
+            if B0 != B1: return True
+    return False
+
+def is_pow(s, k):
+    n = len(s); return n % k == 0 and s == s[:n // k] * k
+
+def ppc_word(lam, K=4):
+    """lam certified primitive by a CF rule: a factor of length <= K occurring once, or a count in {2,4,8} and lam not a
+    square, or a count in {3,9} and lam not a cube (regular intersected with NonPow_q; Prop. PPC over a finite alphabet)."""
+    n = len(lam); ss = lam * 3; found = set()
+    for k in range(1, min(K, n) + 1):
+        c = {}
+        for i in range(n): f = ss[i:i + k]; c[f] = c.get(f, 0) + 1
+        found |= set(c.values())
+    if 1 in found: return True
+    if found & {2, 4, 8} and not is_pow(lam, 2): return True
+    if found & {3, 9} and not is_pow(lam, 3): return True
+    return False
+
+def cert_G4(x, nb, qs=QS, K=3):
+    """G4 (wave 8d): Prop. G with C a CF set of primitive label words (ppc_word), labels rel or clipped differences;
+    side condition q | n and (q^2 | n or q does not divide #b), which is regular, so CF by substitution."""
+    n = len(x)
+    for q in qs:
+        if n % q or n < 2 * q: continue
+        if not (n % (q * q) == 0 or nb % q != 0): continue
+        for s in range(q):
+            for lab in (rel, lambda u, v: relK(u, v, K)):
+                lam = ''.join(lab(x[(s + q * i) % n], x[(s + q * i + 1) % n]) for i in range(n // q))
+                if ppc_word(lam): return True
+    return False
+
+def cert_U1(x, V=3):
+    """U1 (wave 8d): some fold axis c (i <-> c - i mod n) and a bounded v in 1..V such that exactly one chord has
+    |x_i - x_{c-i}| = v. Sound by Lemma VC (the class V_v is a union of period orbits); chord-local, hence CF."""
+    n = len(x)
+    for c in range(n):
+        cnt = {}
+        for i in range(n):
+            j = (c - i) % n
+            if i < j:
+                dv = abs(x[i] - x[j])
+                if 1 <= dv <= V: cnt[dv] = cnt.get(dv, 0) + 1
+        if 1 in cnt.values(): return True
+    return False
+
 def main():
     mode = sys.argv[1] if len(sys.argv) > 1 else 'sound'
     if mode == 'sound':
@@ -64,6 +123,9 @@ def main():
                     cnt += 1
                     if cert_G(x, w.count('b')): bad += 1; print('UNSOUND', w)
                     if cert_G2(x): bad += 1; print('UNSOUND G2', w)
+                    if cert_G3(x): bad += 1; print('UNSOUND G3', w)
+                    if cert_G4(x, w.count('b')): bad += 1; print('UNSOUND G4', w)
+                    if cert_U1(x): bad += 1; print('UNSOUND U1', w)
         print('sound: %d periodic words <= %d tested, accepted %d' % (cnt, LMAX, bad))
         import random
         rnd = random.Random(8); bad2 = 0; T = 200000
@@ -72,7 +134,7 @@ def main():
             m = rnd.choice([2, 3, 6])
             z = [rnd.randrange(0, m) for _ in range(d)]
             x = z * k
-            if cert_G(x, sum(x)) or cert_G2(x): bad2 += 1; print('UNSOUND random', z, k)
+            if cert_G(x, sum(x)) or cert_G2(x) or cert_G3(x) or cert_G4(x, sum(x)) or cert_U1(x): bad2 += 1; print('UNSOUND random', z, k)
         print('sound: %d random periodic gap vectors (n <= 450 blocks), accepted %d' % (T, bad2))
     else:
         PMAX = int(sys.argv[2]) if len(sys.argv) > 2 else 31
