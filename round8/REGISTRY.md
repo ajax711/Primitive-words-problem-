@@ -439,3 +439,6 @@ Append-only. At most 15 lines per wave, newest at the bottom. Format: `## <agent
 
 ## B2 wave 6 (2026-12-28 22:54–22:56 UTC)
 - blockcert2-B2.md §12: **Lemma Z′ full proof [written proof]**: for group-valued folds on B_* = {X₀, X₁} (periodic background, aligned run of length pe), F(c,x) = P·R^{N_c(x)}·Q, with P, Q determined by c and ≤ 6 boundary blocks. This upgrades §8.2 from sketch; audit requested. The depth-1 group offset lemma is equivalent to (MP) (super-blocks making ∃-cut mirrored-pair-count conditions certifiable). §10.1 proves (MP) when the all-background boundary configuration is accepted. Open otherwise.
+
+## B2 wave 7 (2026-12-28 22:57–23:10 UTC)
+- blockcert2-B2.md §13. Free-end ∃-cuts (E·Σ*, E·Σ*·E′) are trivial: witness-prefixed blocks give the empty certificate. Only exact concatenations matter. **Lemma NN [written proof; check d ≤ 12]:** for an abelian group fold with bilinear part γ = g11 − g10 − g01 + g00 ≠ 0, no block alphabet with ≥ 2 blocks is fully neutral; the proof is the leading coefficient of Δ(x)². So no alphabet-alone design (comma-free codes, markers, neutral blocks) can settle the offset lemma, and it reduces to ∃-cut rerouting (MP). Audit requested. No result.
