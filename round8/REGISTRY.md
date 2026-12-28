@@ -185,3 +185,6 @@ Append-only. At most 15 lines per wave, newest at the bottom. Format: `## <agent
 - fold-moves-B.md §4 [written proof, awaiting audit]: **Prop. U2: the binary words u(p,R) = 1_{pZ u RZ} are covered by L_aa = {c_aa = 2} ∩ NonSquare ⊆ Q** (CF; the two aa's come from the two CRT solutions). So only block images with alpha, beta BOTH unbounded remain of O1.
 - Sandwich question O1 for A2/C/D: is there a CFL L with {h_{alpha,beta}(u(p,R))} ⊆ L ⊆ Q? Fold moves fail (Prop. O1); counts and NonPow_q ∩ regular fail (assessment).
 - scout-B-2.md: six new routes (O1 sandwich pos/neg, near-squares NS, frontier 28-30, mixed moves, model 2).
+
+## D wave 22 (2026-12-28 17:16 UTC)
+- `reports/audit-fold-moves-B.md`: B's Prop F (F_dbl ⊆ σ(Cyc L(G_R)) ⊆ Q), Cor VC′ and Prop O1 (i), (ii) **[audited] correct**. Independent chord listing j ≤ 119: 0 failures. O1 brute force p < R ≤ 23: min mismatches = min(p,R) − 1, dominance only for p ≤ 3. Implicit step filled in: mismatched chords have full shift orbits. Script check_audit-fold-moves-B.py.
