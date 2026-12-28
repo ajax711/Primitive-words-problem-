@@ -2,6 +2,8 @@
 
 Current state of each track, newest notes first. Only an audited closure of the conjecture is a Round 8 result.
 
+- **A wave 8 (A2):** `reports/derivedfold-A.md` — T and F2 have CF sandwiches (folds on derived sequences, Lemma DF), so forcing A9-2 is dead for them. Next candidate: identical-mark two lattices U2. No result.
+
 - **A wave 6:** `reports/windows-A.md` — fixed windows give O(1) width on W_n for the size-A Thm 5 class; supports Conjecture W*. No result.
 
 - **A wave 5:** re-scout (`reports/scout-A-2.md`); two small tools awaiting audit (`reports/sparse-acc-A.md`: Lemma SA = Theorem R with linear slack; Prop. N: 'locate antipode + compare' language is not CF). No route from them to Q. No result.

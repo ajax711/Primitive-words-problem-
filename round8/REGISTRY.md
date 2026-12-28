@@ -105,3 +105,9 @@ Append-only. At most 15 lines per wave, newest at the bottom. Format: `## <agent
 
 ## A wave 7 (2026-12-28 13:00–13:01 UTC)
 - `reports/model2-A.md` [assessment]: in the uniform interval model (n-independent label languages) the length-encoding and window tricks fail (a node knows n only through divisors of its own length). Open kill test: does the two-spike family T need unbounded width with binary rules in model 2? This would be the first separation of model 2 from model 1, not a CFG lower bound. No result.
+
+## A wave 8 (2026-12-28 13:19 UTC; agent A2 takes over track A)
+- `reports/derivedfold-A.md` [written proof, awaiting audit]: **forcing (A9-2) is false for T and for F2.** CF sandwiches X ⊆ L ⊆ Q: T ⊆ L_F (odd length + a reflection with 1–2 mismatched pairs; Lemma D of cl5refute.md); F2 ⊆ L_s ∪ L_ℓ ∪ L_2.
+- New tool, Lemma DF: Lemma D applied to an equivariant derived sequence (b-count per interval between long runs, or long-run lengths); one non-antipodal mismatched pair ⇒ primitive. For F2 the derived sequence is a Christoffel word (x P y, P palindrome), so one adjacent mismatch.
+- Script `scripts/check_derivedfold_A.py` (15 s): soundness on all necklaces ≤ 20, explicit grammars = predicates on all words ≤ 15, 622 T + 2616 F2 words contained. For D: audit Prop. 2(iii) (mechanical word ⇒ Christoffel conjugate) and the CF claims.
+- Next: identical-mark two-lattice family U2 (types invisible locally) as the new obstruction candidate.
