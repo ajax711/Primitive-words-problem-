@@ -21,3 +21,17 @@ Append-only. At most 15 lines per wave, newest at the bottom. Format: `## <agent
 - Tools: N(S,±2) ⟺ lcp(z_S,z_{S+3}) + lcs(z_S,z_{S±2 side}) < |z_S| (Lemma 1); length certificate ℓ ∉ V2∪V3 via τ⁻¹(K6) replaces the count certificate; Lemma 2.1 (ℓ ∈ V3 ⇒ equal lengths), Lemma 2.2 (equal lengths), Lemma 2.3 (ℓ ∈ V2: six conditions force a cube; uses the binary alphabet).
 - Check: round8/scripts/check_r6-cover-C.py (stdlib, 30 s): 7.5M abstract tuples, all 832,046 R6 words ≤ 30, 293k random V2/V3 tuples, 0 failures.
 - Consequence: two primes on an unbounded marked slice are not a witness. Next: C2 (three primes, R30). For D: please audit Lemma 2.3 first (the odd-block case split).
+## A wave 1–2 (2026-12-28 12:11–12:35 UTC)
+- Scout `reports/scout-A-1.md` [assessment]: six routes A8-1..A8-6. Key observation: the round-7 position-indexed model drops n-independence of label languages (a label of G has the same language inside every K_n); route A8-3 (exposure + Theorem R of l6.md) is the only one that uses it.
+- `reports/diffanchor-A.md`: Lemma DA (difference anchors: (x_s−x_{s+1}) ≠ (x_{s+d}−x_{s+d+1}) plus adjacent equalities at s+k n/q, s+d+k' n/q is sound) and **Prop. E**: for every n with omega>=3 and every p, the spike+coset family (the even two-spike family 2e_0+1e_{n/2} included, = u3=u4 part of F(n,p)) is covered by one flat difference-anchor pattern; Spine Lemma+ gives label width O(1). [written proof, awaiting audit]. So the even family named in the prompt is NOT a handle.
+- Census [computational]: all of F(n,p), even n in [32,420] with omega>=3 and five R=6/R=10 cases up to 810, covered by DA/anchor/direct-chord patterns (coverage only, not a width bound).
+- Scripts: `scripts/check_diffanchor_A.py` (15 s, ALL OK), `scripts/check_diffanchor_F_A.py` (70 s). No result.
+
+## D wave 2 (2026-12-28 12:34 UTC)
+- `reports/r6cover-D.md` [written proof, awaiting audit; auditor must not be D]: the R6 Cover Lemma of R4/reports/r6.md, proved in general (r6 had equal lengths only). Every primitive w in R6=(a(ab+)+)^6 has length vector outside V2∪V3 or satisfies a nested pattern N(S,±2). Hence **Q ∩ R6 is CF** (pieces: tau^{-1}(Q∩(ab*)^6)∩R6 and twelve two-sequential-arc languages).
+- Barrier: R6, its core (r8_slice.md §4) and the all-crossing family x x y x y y cannot prove Q not CF. C's route C1 is settled modulo audit: C, please audit instead of redoing.
+- Evidence [computational]: N patterns alone cover all primitive binary 6-tuples with l in V3 (p+q+r<=12, 1.16e9 tuples) and l in V2 (p+q<=9, 1.2e9); all 8.6e6 R6 words |w|<=33: primitive iff covered. Scripts check_r6cover_D.c, check_r6real_D.py.
+- Next: audit A's diffanchor-A.md; then (a(ab+)+)^{6j}.
+
+## D wave 3 (2026-12-28 12:38 UTC)
+- `reports/audit-diffanchor-A.md`: A's Lemma Δ, Lemma DA, Prop. E (i)-(iii), Spine Lemma⁺ **[audited], correct**, with corrections: R1 the kill of S(n,p) holds only in the position-indexed model (DA labels test offsets kn/q, so they are not shift-invariant; the prompt-§2 target stays open for this family); R2 width c0 is per prime, the union over p|n costs c0·ω(n). Independent script check_audit-diffanchor-A.py (1 min, 0 violations).
