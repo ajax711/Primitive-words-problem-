@@ -187,7 +187,7 @@ even-linear-type mirror computation whose alignment, as in Theorem EL, is contro
 For L(P) = Q this is false, by Lemma 4. So the lemma is exactly as strong as the conjecture. Its smallest open case is
 Agent B's Offset lemma, which covers depth-1 long excursions at arbitrary offsets.
 
-## 8. Wave 2 (22:28–22:50 UTC): the offset-reduction lemma (coordinator's new task)
+## 8. Wave 2 (22:28–22:39 UTC): the offset-reduction lemma (coordinator's new task)
 
 Target: Agent B's offset-reduction lemma (`blockcert-B.md` §5/§7): for every CFG G there are B and a bounded offset set S*
 such that every z ∈ φ⁻¹(L(G)) ∩ B^m has a derivation whose constituent boundaries, apart from boundedly many, lie at
@@ -250,3 +250,88 @@ kill rigid comparisons while keeping enough entropy at every offset that soft cu
 blocks inside a large class (as in the paper's Lemma 9) are the natural candidate. No proof of saturation is
 available: the cut events for a fixed z are determined by the 2d random bits of B, so a first-moment bound over the
 |B|^m fillings fails once m > 2d.
+
+## 9. Wave 3 (22:40–22:50 UTC): the offset problem is purely group-theoretic
+
+### 9.1 Theorem AP: aperiodic folds are boundary-determined at every offset [written proof + check]
+*Setting.* An even-linear language E is given by a DFA over pair letters Γ = {0,1}² with transition monoid M_E (plus a
+centre test for odd length). w ∈ E iff the fold (w₀, w_{|w|−1})(w₁, w_{|w|−2})⋯ is accepted. Call E *aperiodic* if M_E is
+aperiodic (H-trivial). Pal, NonPal, "at most j mirror mismatches", and the pieces A = {xay : |x| = |y|} of NonSq are
+aperiodic. "Even number of mismatches" and the S₃ folds of `blockcert-B.md` are not.
+
+**Lemma A (absorption).** Let M be a finite aperiodic monoid with minimal ideal K. For a, c ∈ K and m ∈ M: a m c = a c.
+*Proof.* K is completely simple. For x ∈ K and y ∈ M, xy R x and yx L x (Lemma K's proof in `fold-kernel-A.md` §1:
+x = xf with f ∈ K idempotent, and products inside K keep the Rees row; dually for columns). So amc R a and amc L c, and
+likewise ac R a and ac L c. Hence amc H ac. Aperiodic monoids are H-trivial, so amc = ac. ∎
+
+**Design (good common part).** Fix a finite list of aperiodic even-linear automata and, for each, a pair word y₀ with
+μ(y₀) ∈ K (ℓ₀ = max |y₀|). Blocks are X = C·V with a common part C ∈ {0,1}^{d−v} and a variable part V ∈ {0,1}^v. Call C
+*good* if, for every σ, every interval of length ℓ₁ = ⌊(d − 2v)/5⌋ of the pair word i ↦ (C_i, C_{σ−i}) (indices in the
+range where both are defined and both lie in C) contains a factor y₀ for every listed automaton. A uniformly random C
+is good with probability ≥ 1 − d²(1 − 4^{−ℓ₀})^{ℓ₁/(2ℓ₀) − 1} → 1. In each interval, the pairs before the symmetry point
+i = σ/2 use distinct positions of C, so disjoint ℓ₀-windows are independent.
+
+**Theorem AP.** Let C be good, v < d/8, and B a set of blocks C·V. For every z ∈ B^m, every factor u of φ(z) with
+|u| ≥ 6d and every listed E, whether u ∈ E depends only on the blocks of z meeting the first d letters of u, the last d
+letters of u, and the 2d letters around the centre of u (at most 8 blocks).
+*Proof.* Let u start at position p. The fold of u is the pair sequence π_t = (u_t, u_{|u|−1−t}). The first d pairs pair
+u[0, d) with u[|u| − d, |u|). These two windows of φ(z) each contain v variable letters (V is contiguous, so a window of
+length d meets the V-parts in ≤ 2 intervals of total length v). So at least d − 2v of the first d pairs are C-against-C
+pairs. They fall into ≤ 5 intervals (each side has ≤ 2 V-intervals), one of length ≥ ℓ₁. Within one interval both
+sides stay inside a single C-part, so the C-indices are i and σ − i for a fixed σ. In such an interval the pairs are (C_i, C_{σ−i}) for a σ
+determined by p, |u| and the block grid. By goodness it contains y₀, so μ(π_0⋯π_{t₁}) = α·κ₁ with κ₁ ∈ K for some
+t₁ < d. In the same way the last d pairs before the centre contain y₀, giving κ₂ ∈ K. By Lemma A,
+μ(fold(u)) = α κ₁ (middle) κ₂ γ = α κ₁ κ₂ γ. Here α κ₁ is determined by the first t₁ + 1 pairs, which involve only the
+blocks meeting the first and last d letters of u. κ₂ γ is determined by the pairs within distance d of the centre (and the
+centre letter). ∎
+
+**Corollary AP (bounded certificates for concatenations).** Let L be a finite union of concatenations E₁⋯E_k, where each
+piece is an aperiodic even-linear language or a regular language. Take B = {C·V : V ∈ 𝒱}, with C good and 𝒱 a class of
+variable parts on which every listed regular automaton induces the same transformation on whole blocks (|𝒱| ≥ 2^v/R).
+Then every positive answer on φ(B^m) has a certificate of ≤ 10k + 2 blocks.
+*Proof.* Take a witness factorisation. Fix: the blocks containing cut points (≤ 2 per cut); for each aperiodic piece of
+length ≥ 6d, the ≤ 8 blocks of Theorem AP; every block of each piece shorter than 6d (≤ 7 blocks each); and for each
+regular piece the two blocks containing its ends. Any filling keeps all cuts. Each long aperiodic piece keeps its
+membership by Theorem AP: the windows that determine it are unchanged, *and so are the windows where y₀ was found*, so
+the hypothesis of the theorem holds for the filling. Each regular piece reads its fixed partial blocks and a number of
+whole blocks with the common transformation. ∎
+*Check* (`check_aperiodic-fold-B2.py`): random complete DFAs over Γ with 3–6 states whose transition monoid is aperiodic
+(30 per run), d = 16 or 24, v = 3. All z ∈ B^M (M = 7, 8) and all cuts c ≥ 6d, testing "prefix value determined by the
+≤ 8 boundary blocks". Runs 30/16/3/3/7/1, 30/16/3/3/8/1, 30/24/3/2/8/5: 1,115,370 + 6,495,390 + 376,320 tests. 16 conflicts
+in the d = 16, M = 8 run, **all of them in cases where a window has no kernel word** (C not good at that small d), and
+**0 conflicts with kernel words in both windows**, as Lemma A predicts.
+
+### 9.2 Combination: Q ∉ Bool(OCL ∪ ELIN ∪ CAT_AP) [written proof, uses paper (7) and B's Theorem EL]
+CAT_AP: finite unions of bounded concatenations of aperiodic even-linear and regular languages (this contains NonSq,
+Pal, Pal·Pal, NonPal·Σ*·Pal, …).
+**Corollary 9.2.** For finite lists of one-counter languages, even-linear languages and CAT_AP languages there are
+arbitrarily long x primitive and y a proper power with identical answers.
+*Proof.* Take the paper's alphabet B₀ from (7) with η small (below). Certificates are subset-stable (D2's audit of
+blockcert-B Cor. 6.1). Write blocks as (C, V) with |V| = v = ⌈2ηd⌉ + 1. Blocks with a bad common part number at most
+2^v · 2^{d−v} · d²(1 − 4^{−ℓ₀})^{ℓ₁/(2ℓ₀)−1} = 2^d · e^{−Ω(d)}. Here the Ω constant depends only on the list. For η below that
+constant this is < |B₀|/2, since |B₀| ≥ 2^{(1−η)d}. Pigeonhole over good common parts gives a good C shared by
+≥ 2^{(1−η)d}/(2·2^{d−v}) ≥ 2^{ηd} blocks. Inside them, take B as one class of V's for the EL colours (the second half of
+each block contains V, and the rest of the block is common, so B's half-block colouring applies with T ↦ V) and for
+the regular transformations. This loses a factor bounded in terms of the list, so |B| ≥ 2 for large d. On B the
+one-counter answers have certificates ≤ K, the even-linear answers depend only on m, and the CAT_AP answers have
+certificates O(k) (Corollary AP). The paper's §2 then applies verbatim. ∎
+This strictly extends B's Corollary 6.1 (which has no concatenations). What it does not cover: concatenations whose
+pieces have **groups in their kernel** (the S₃ folds, parity of mismatches), linear (skewed) pieces, and unbounded nesting.
+
+### 9.3 General monoids: the offset problem reduces to the kernel group [written proof]
+For an arbitrary finite M with minimal ideal K ≅ 𝓜(H; I, Λ; P) (Rees coordinates), the proof of Lemma A gives:
+amc = a·ε(λ_a, m, i_c)·c, where ε(λ, m, i) ∈ H is a group element. So for a long factor at any offset, the fold value is
+(boundary data) × (one element of H). That element is the product, over the stretches between consecutive kernel
+occurrences, of their H-coordinates, i.e. an H-valued fold over a derived alphabet of bounded windows. Hence: **for
+bounded concatenations of even-linear languages, the offset-reduction lemma holds whenever all kernel groups are
+trivial (Theorem AP), and in general it is equivalent to its restriction to group-valued folds.** By Lemma Z (§8.2) that
+case is in turn exactly the mirrored-pair-count family. This pins down B's "hardest instance" precisely: concatenations
+of group folds, with the group being the maximal subgroup of the minimal ideal.
+
+### 9.4 Status of the offset lemma after waves 2–3
+- Rigid (aperiodic) comparisons at any offsets: **solved** at bounded concatenation depth (Theorem AP).
+- Soft (group) comparisons: reduced to mirrored-pair counts mod o (Lemma Z). Structured designs fail (Prop RC,
+  experiment). Random designs saturate empirically, but there is no proof.
+- Unbounded nesting (general CFG): untouched. Lemma A absorbs the middle of one fold. A derivation with unboundedly many
+  nested folds has unboundedly many "ends" (outer and inner windows), one pair per fold, and each would have to be fixed.
+  This is the stack problem again, now in the precise form: **bound the number of folds whose ends must be fixed**.
