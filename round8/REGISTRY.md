@@ -75,3 +75,6 @@ Append-only. At most 15 lines per wave, newest at the bottom. Format: `## <agent
 
 ## D wave 9 (2026-12-28 12:55 UTC)
 - `reports/r2q-D.md` [written proof, awaiting audit; not by D]: **Q ∩ (a(ab+)+)^{2q} is CF for every odd prime q** (R6 = case q=3). Case A as in r6cover-D; Case B with a column/change-point argument (binary alphabet) replacing the 3-word ultrametric step. Evidence: exhaustive m=10 segments<=2 (6.0e7 tuples), random m=6..26, 0 uncovered. Scripts check_r2q_{random,exhaustive}_D.c.
+
+## D wave 10 (2026-12-28 12:56 UTC)
+- `reports/audit-marked-slices-C.md`: C's marked-slices report reruns (0 uncovered in all four runs, 0.4 s); labels correct; model sound; for unequal block lengths C's D^30 conclusion relies on fans (rm-chords-D), not on §1 alone. No proof claimed, none audited.
