@@ -453,7 +453,7 @@ neutral offsets: that is (MP), and it cannot be obtained from the alphabet alone
 as in §10.1. This rules out every "neutral block design" approach to the offset lemma, including comma-free codes and
 long markers: those are the alphabet-alone approach.
 
-## 14. Wave 8 (23:03–23:20 UTC): certificate complexity of exact concatenations (experiment)
+## 14. Wave 8 (23:03–23:17 UTC): certificate complexity of exact concatenations (experiment)
 
 Experiment for the remaining instance. L = E₁·E₂ with S₃-valued folds (g₁ = (2,4,2,3), T₁ = {2}; g₂ = (5,3,2,3), T₂ = {4},
 permutation indices in lexicographic order, pairs 00, 01, 10, 11). The cut is free, but both pieces are tied to the word's
@@ -475,3 +475,53 @@ empirical support for (MP) with |B| = 2** in the tested range, and the paper's r
 brute force. Note that §7 itself (as opposed to the Boolean-closure extension) needs only *one* primitive witness with a
 certificate of size ≤ ω(m), not C1 bounded. In the Boolean-closure application (Cor. 9.2 style) C1 is the relevant
 quantity.
+
+## 15. Wave 9 (23:17–23:35 UTC): weak certificates suffice; most offsets neutral for every monoid
+
+**15.1 Lemma W (the paper's §2 needs only weak certificates) [written proof].** Let L₁, …, L_r ⊆ {0,1}*, B a block
+alphabet, and ans(z) = {i : φ(z) ∈ L_i}. Suppose that for some m with ω(m) ≥ rK:
+(W_K) some z* ∈ B^m with |ans(z*)| maximal over B^m has, for each i ∈ ans(z*), a certificate for φ(z*) ∈ L_i of size ≤ K.
+Then for this m there are z, z′ ∈ B^m with ans(z) = ans(z′), φ(z) primitive and φ(z′) a proper power (for d large, as in
+the paper).
+*Proof.* This is the paper's proof of Theorem 1 from Theorem 3 (lines 82–89), which uses certificates only for the
+positive answers of one maximising z. Let S be the union of the certificates (|S| ≤ rK). Every filling z′ agreeing with
+z* on S has ans(z′) ⊇ ans(z*), hence = ans(z*) by maximality. Lemma 4 gives a proper-power filling, and the paper's
+counting of binary images gives a primitive one (or take z* if φ(z*) is primitive). ∎
+So Theorem 3's "every positive answer has a bounded certificate" (C1 bounded, §14) is more than needed. What is needed is
+(W_K): *one maximal answer pattern realised with bounded certificates*. In particular, Prop RC and Lemma NN, which are
+statements about all positives, do not obstruct (W). The sufficient form used below: (W′_K) for every z ∈ B^m there is z′
+with ans(z′) ⊇ ans(z) whose answers are all certified by ≤ K blocks.
+
+**15.2 Prop SN (support-class alphabets: most offsets neutral for every finite monoid) [written proof; check].**
+Let g_i : {0,1}² → M_i (i ≤ r) be fold maps into finite monoids, 0 < s < d/2, and B ⊆ {X ∈ {0,1}^d : supp X ⊆ [0,s)} with
+α_i(X) = Π_{t=0}^{s−1} g_i(X_t, 0) and β_i(X) = Π_{t=s−1}^{0} g_i(0, X_t) constant on B for every i. Pigeonhole gives such B
+with |B| ≥ 2^s / Π_i |M_i|². Call a cut c ≥ 4d *neutral* if (c − 1) mod d ∈ [2s − 1, d − 1] (d − 2s + 1 residues). Then for
+every z ∈ B^m and every neutral c, F_i(c, φ(z)) = Π_{t<⌊c/2⌋} g_i(w_t, w_{c−1−t}) depends only on c and the blocks meeting
+position c − 1 and the window [⌊c/2⌋ − d, ⌊c/2⌋ + d].
+*Proof.* Position t is a support position iff t mod d < s. If t and c − 1 − t were both support positions, with
+t ≡ a and c − 1 − t ≡ u (mod d), a, u < s, then (c − 1) mod d ≡ a + u ∈ [0, 2s − 2], so c would not be neutral. Hence each
+pair is g(w_t, 0) (t a support position), g(0, w_{c−1−t}) (its mirror a support position), or g(0, 0). The type of each t
+is determined by c. For a block K whose support [Kd, Kd + s) lies inside [0, ⌊c/2⌋), the t's of that support are
+consecutive and carry only that block's letters, so they contribute exactly α(x_K) as one contiguous factor. Likewise,
+a block whose mirrored support lies inside [0, ⌊c/2⌋) contributes β(x_K) (letters in descending order). Both are constant
+on B. Only runs cut by t = ⌊c/2⌋ (blocks near the centre) or by the end c − 1 (the block containing c − 1) are partial,
+and they depend on those blocks. All other factors and their positions are determined by c. ∎
+*Check* (`check_support-class-B2.py`; d = 24, s = 6, m = 12, 2–3 random S₃ folds at once, 3000 random fillings): two blocks of
+one class: 630,000 + 945,000 (fold, neutral cut) tests, **0 conflicts**. Control with two blocks from different classes:
+377,891 and 312,342 conflicts.
+**Corollary SN.** For finite unions of bounded concatenations E₁⋯E_k (each piece even-linear over any finite monoid,
+or regular; for regular pieces add "same whole-block transformation" to the class), every factorisation whose pieces are
+all neutral (for a piece [p, q): (p + q − 1) mod d ∈ [2s − 1, d − 1]) is certified by ≤ 4k + 2 blocks. Lemma NN says
+non-neutral offsets cannot be eliminated. Theorem AP eliminates them only in the aperiodic case.
+
+**15.3 What remains, in its weakest form.** By Lemma W and Cor. SN, Q ∉ Bool(F) for a finite family F of fold
+concatenations follows from
+**(MP-weak)** there is a support-class (or similar) alphabet B such that every answer pattern realisable on B^m is
+also realisable with all witnesses neutral.
+It is *not* automatic. On SN alphabets neutral fold values involve no g(1,1) factor, so L_odd = E_odd·E_odd (odd numbers
+of mirrored 1–1 pairs in both pieces) has no neutral witness, while it does have positives. But the design may depend
+on the family. For L_odd, take d odd and blocks whose middle letter is 1, with the rest of the support in [0, d/3). At
+aligned cuts every pair of mirrored blocks contributes exactly one mirrored 1–1 pair, so neutral witnesses exist with
+the right parity. Whether one design serves every finite family simultaneously (and whether it can sit inside the
+paper's OCL alphabet, which needs log|B| ≥ (1 − η)d while SN gives log|B| ≈ s < d/2) is the open question. Note that
+EL in `blockcert-B.md` is the half-support case of exactly this construction.
