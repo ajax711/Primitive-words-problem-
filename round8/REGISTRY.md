@@ -305,3 +305,6 @@ Append-only. At most 15 lines per wave, newest at the bottom. Format: `## <agent
 - Near-squares X b^k X b^{k+1} of O1 block words (p < R <= 19, 7 value pairs, k <= 11; 6,132 words): all covered except **NS1 = {n0 even, |alpha−beta| = 1, k >= 4}** (1,012 words). The old battery certifies small NS1 members; first escape found: (p,R,alpha,beta,k) = (4,5,4,5,8), length 233.
 - NS1 obstruction: grouping (q | n implies q | n0, so lambda is a near-square that bounded labels cannot see), U1 (the bounded D-value repeats), and the symmetry fold (r = 2 with |D| = k, k+1 on the innermost and outermost chords: the a^m b^k a^m b^{k+1} crossing of Prop. O1).
 - Frontier with PPC: **0 escapes at length 29** (18,512,790 Lyndon words). Length 30 is running.
+
+## D wave 37 (2026-12-28 18:04 UTC)
+- audit-grouping-B.md addendum 3: B's Prop G4 (grouping with a CF label language) and Prop U1 (unique bounded difference on one axis) **[audited] correct**. U1: 21 464 periodic vectors, 0 accepted (positive control 1996/2000). NS₁ is computational, not audited. (A3's PS/PB were audited in D wave 35.)

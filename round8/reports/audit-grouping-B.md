@@ -50,3 +50,16 @@ Date: 2026-12-28 (UTC). Audited: `round8/reports/grouping-B.md` (B wave 8): Prop
   an a change the block count. The (ab*)^{4+c} variant uses only pumping up, so all lengths stay ≥ 2. Correct.
   Scope: this shows that the exact-adjacency-count lift is not CF. It does not show that O1 lacks a sandwich, and
   O1 has one (window folds, audited).
+
+## Addendum 3: §9 (B wave 8d)
+
+- *Prop G4* **correct** ([audited]). The proof of Prop G uses only that λ is primitive. Substituting CFLs into a CF
+  label language keeps it CF, and clipped differences are finite information after a nested comparison. The PPC
+  variants on λ (count in {2,4,8} plus NonSq, count in {3,9} plus NonCube) are sound by Prop PPC (audited above).
+- *Prop U1* **correct**. Mismatched chords have full period orbits (shown in `audit-fold-moves-B.md` point 2), so the
+  number of chords with |D| = v ≥ 1 is divisible by k. One fold suffices: each chord carries a nested comparison
+  with a bounded remainder test (= v or ≠ v), and one chord is marked.
+  Check (`check_audit-grouping3-B.py`): 21 464 periodic vectors (all over {0..3} of length ≤ 10, plus 20 000
+  random), 0 accepted; positive control 1996/2000 random vectors accepted.
+- §9's coverage numbers and the residual family NS₁ are computational, and the obstruction list is B's
+  assessment. Not audited.
