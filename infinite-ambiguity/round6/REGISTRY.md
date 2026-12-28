@@ -1184,3 +1184,6 @@ Theorem N1.
 
 ## Joint obstruction
 - [written proof] [Joint obstruction](reports/joint-obstruction.md) combines the preceding results. A single primitive word forces large stack cost, complex paths and many distinct period sets, even while matching a power on finite lists of counter, bounded-count and approximately straight path tests. Written proof awaiting review. Run `python3 scripts/check_joint_obstruction.py`. No contradiction yet when all resources are available.
+
+## Logarithmic record count
+- [written proof] [Log records](reports/log-records.md) strengthens the Round 7 logarithmic ambiguity conclusion to distinct global period sets on one word, even if the grammar has exponential ambiguity. A bounded lexicographic improvement argument removes all overcounting within each record. Written proof awaiting review. Run `python3 scripts/check_log_records.py`.
