@@ -336,7 +336,7 @@ of group folds, with the group being the maximal subgroup of the minimal ideal.
   nested folds has unboundedly many "ends" (outer and inner windows), one pair per fold, and each would have to be fixed.
   This is the stack problem again, now in the precise form: **bound the number of folds whose ends must be fixed**.
 
-## 10. Wave 4 (22:50–23:10 UTC): group kernels at depth 1, design experiments
+## 10. Wave 4 (22:48–22:51 UTC): group kernels at depth 1, design experiments
 
 **10.1 The canonical family is constant on a background-1 alphabet [written proof].** Let L* = {x : ∃ c, N_pre(c) ≡ α and
 N_suf(c) ≡ β (mod o)}, where N_pre(c) (resp. N_suf) is the number of mirrored 1–1 pairs of the prefix x[0,c) (resp. of
@@ -354,3 +354,21 @@ variant 1: Y₀ = X₁^D, Y₁ = X₁^A X₀^6 X₁^{D−A−6}; variant 2 adds 
 the unique negative word (v1 inspection, `tmp` debug run), so positivity in the other fillings comes from super-bad
 offsets. A correct design must make the reachable (β, residue) pairs available at super-good offsets in every
 filling. I did not find one, and random blocks (which saturate) have no proof.
+
+## 11. Wave 5 (22:51–23:00 UTC): one alphabet for rigid and soft folds
+
+**Lemma Z′ (periodic background) [proof as Lemma Z; check].** Replace the zero background by a p-periodic word C (random
+content of one period). Put X₀ = C|_{[0,d)} and X₁ = X₀ with a p-aligned run 1^{pe} inserted at a (e the group exponent,
+d a multiple of 2pe). A run against background contributes (cyclic product over one period)^e = 1. So Lemma Z holds
+verbatim, with run length pe and 2(pe − 1) bad residues. *Check* (`check_runalphabet-B2.py 6 7 3 2`, `4 7 4 3`; S₃,
+p = 2, 3): 148,224 + 147,968 (word, cut) pairs, 0 conflicts, 0 form violations.
+**Consequence.** A random period of length p ≫ ℓ₀4^{ℓ₀} log p is good in the sense of §9.1, so the same two-block alphabet
+B_* = {X₀, X₁} makes (i) every aperiodic even-linear piece boundary-determined at every offset (Theorem AP, with
+V = the run region) and (ii) every group-valued piece uniform at every offset outside 2(pe − 1) bad residues, where it
+is a mirrored-pair count (Lemma Z′). For abelian groups, a large class works instead of a single run: all V with the
+same number of ones in each residue class mod p have identical full-window interactions with C. A full-window
+interaction is Σ_t f(V_t, C_{σ−t}) = const + Σ_r n_r(V)·Δ(C_{σ−r}). This leaves only the V–V interactions at bad
+offsets. In every variant, the residue is the same object: **∃-cut combinations of mirrored-pair counts at a bounded
+set of bad offsets**. Making them uniform needs Θ(v) group conditions on v free bits (B's §8 count), and the
+background-sweep argument (§10.1) needs boundary data that the fillings control. This is the precise remaining
+instance of the offset lemma at concatenation depth 1.

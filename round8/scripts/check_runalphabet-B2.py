@@ -5,7 +5,9 @@ For a word phi(x) (x in {0,1}^m) and a prefix cut c, F(c, x) = prod_{t < c/2} g(
 centre letter of an odd prefix is ignored). Claim: F(c, x) depends only on (c, beta, N), where beta = bits of the
 blocks within distance 1 of the cut block and of the centre block, and N = #{k < k' : x_k = x_k' = 1, runs of k and k'
 overlap partially (0 < r < e) under t -> c-1-t}; moreover F = U * h^N * V with h depending only on c mod d.
-Usage: python3 check_runalphabet-B2.py TRIALS M SEED   e.g. 30 9 1
+Variant (Lemma Z'): optional 4th argument PER > 0 replaces the zero background by a random PER-periodic background C
+(X0 = C, X1 = C with a run 1^(PER*e) at a multiple of PER).
+Usage: python3 check_runalphabet-B2.py TRIALS M SEED [PER]   e.g. 30 9 1   or   6 7 3 2
 """
 import sys, random, itertools
 from itertools import permutations
@@ -14,11 +16,18 @@ def mul(p, q): return tuple(p[q[i]] for i in range(3))
 ID = (0, 1, 2)
 def main():
     trials, M, seed = map(int, sys.argv[1:4]); rng = random.Random(seed)
+    per = int(sys.argv[4]) if len(sys.argv) > 4 else 0
     e, d, a = 6, 24, 3
+    if per:
+        e, d, a = 6 * per, 24 * per, 2 * per
     bad = 0; checked = 0; formbad = 0
     for _ in range(trials):
         g = {(x, y): rng.choice(P) for x in (0, 1) for y in (0, 1)}
-        X = ['0' * d, '0' * a + '1' * e + '0' * (d - a - e)]
+        if per:
+            Cp = ''.join(rng.choice('01') for _ in range(per)) * (d // per)
+            X = [Cp, Cp[:a] + '1' * e + Cp[a + e:]]
+        else:
+            X = ['0' * d, '0' * a + '1' * e + '0' * (d - a - e)]
         table = {}
         for x in itertools.product((0, 1), repeat=M):
             w = ''.join(X[b] for b in x)
