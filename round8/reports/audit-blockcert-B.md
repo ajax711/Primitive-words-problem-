@@ -65,7 +65,7 @@ S* = {0, 1, 3, 4}, colouring as in Filled 1–2 (without the centre letter), lar
 m ≤ 3 and every cut jd + s, s ∈ S*, prefix and suffix: 223 automata with a class of size ≥ 2, 0 non-uniform. Control
 (two random V with the same P): non-uniform in 1038 of 2000.
 
-## Addendum 2 (22:27 UTC): §6 Corollary 6.1, Q ∉ Bool(OCL ∪ ELIN)
+## Addendum 2 (22:23 UTC): §6 Corollary 6.1, Q ∉ Bool(OCL ∪ ELIN)
 
 **Verdict: [audited] correct, relative to the paper's Theorem 3 in its strengthened form (7)**, which I did not
 re-prove. I read the paper's Definition 2, Theorem 3, Lemma 4 (with its forest proof, which I checked: a p-edge has
