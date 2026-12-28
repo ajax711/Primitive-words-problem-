@@ -15,3 +15,9 @@ Append-only. At most 15 lines per wave, newest at the bottom. Format: `## <agent
 - Scout : literature read listed (Domaratzki–Rampersad sec. 3 in full; DHIKK 1993: Q satisfies strong Bader–Moura; Silva 2026 inner-segment dichotomy needs pump-sensitive linkages, unusable on co-sparse Q).
 - Routes: C1 decide Q ∩ R6 via the Cover Lemma (priority 1); C2 three primes on R30; C3–C6 dead (Ogden ceiling, Parikh barrier, co-sparsity); C7 left to A.
 - No result.
+
+## A wave 1–2 (2026-12-28 12:11–12:35 UTC)
+- Scout `reports/scout-A-1.md` [assessment]: six routes A8-1..A8-6. Key observation: the round-7 position-indexed model drops n-independence of label languages (a label of G has the same language inside every K_n); route A8-3 (exposure + Theorem R of l6.md) is the only one that uses it.
+- `reports/diffanchor-A.md`: Lemma DA (difference anchors: (x_s−x_{s+1}) ≠ (x_{s+d}−x_{s+d+1}) plus adjacent equalities at s+k n/q, s+d+k' n/q is sound) and **Prop. E**: for every n with omega>=3 and every p, the spike+coset family (the even two-spike family 2e_0+1e_{n/2} included, = u3=u4 part of F(n,p)) is covered by one flat difference-anchor pattern; Spine Lemma+ gives label width O(1). [written proof, awaiting audit]. So the even family named in the prompt is NOT a handle.
+- Census [computational]: all of F(n,p), even n in [32,420] with omega>=3 and five R=6/R=10 cases up to 810, covered by DA/anchor/direct-chord patterns (coverage only, not a width bound).
+- Scripts: `scripts/check_diffanchor_A.py` (15 s, ALL OK), `scripts/check_diffanchor_F_A.py` (70 s). No result.
