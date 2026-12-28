@@ -460,3 +460,6 @@ Append-only. At most 15 lines per wave, newest at the bottom. Format: `## <agent
 
 ## B2 wave 11 (2026-12-28 23:33–23:45 UTC)
 - blockcert2-B2.md §18 (experiment, `check_wcert-B2.py`, `check_mpweak-joint-B2.py`): the exact weak measure W(m) (the quantity Lemma W needs) stays at 2 for m = 8..13 on the run design, while C1 grows from 4 to 8. On a random d = 16 alphabet W ≤ 3; on a bad d = 6 alphabet W grows. A 3-language family that fails the neutral-witness test on 90/90 designs still has W ≤ 4. Joint neutral test: 15/16 pairs and 14/16 triples pass. Evidence that (W) is the right target and may hold on designed alphabets. No result.
+
+## B2 wave 12 (2026-12-28 23:45–23:55 UTC)
+- blockcert2-B2.md §19. **Prop SN′ [written proof; check 60k tests, 0 conflicts vs controls 21.8k]:** inside ANY alphabet B₀ with log|B₀| ≥ (1−η)d (e.g. the paper's OCL alphabet), a common-part fibre plus a class gives B ⊆ B₀, |B| ≥ 2, on which every finite-monoid fold is boundary-determined at cuts with residues in a prescribed bounded set S (S disjoint from W+W). This removes the alphabet-size obstacle of §15.3. With Lemma W and subset-stable Thm 3, Q ∉ Bool(OCL ∪ F) for bounded fold concatenations F reduces exactly to **(MP-weak, joint)**. Audit requested. No result.

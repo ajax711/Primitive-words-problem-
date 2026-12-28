@@ -582,3 +582,32 @@ non-neutral witnesses can also have small certificates.
 structured run design W(m) = 2 for m = 8…13 while C1 doubles. Bad alphabets stay bad (W grows on the d = 6 alphabet).
 This is evidence (|B| = 2, m ≤ 13) that the right target for fold concatenations is (W), and that (W) may hold on
 designed alphabets. It proves nothing.
+
+## 19. Wave 12 (23:45–23:55 UTC): neutral residues inside any large alphabet (Prop SN′)
+
+§15.3 asked whether SN-type alphabets can sit inside the paper's OCL alphabet B₀ (log|B₀| ≥ (1 − η)d). They can, for
+any bounded set of residues.
+**Prop SN′ [written proof; check].** Let g_i : {0,1}² → M_i (i ≤ r) be fold maps into finite monoids, B₀ ⊆ {0,1}^d with
+|B₀| ≥ 2^{(1−η)d}, W = [0, v) a window, and S ⊆ ℤ_d a set of residues disjoint from (W + W) mod d. Suppose
+2^{v − ηd} > Π_i |M_i|^{2|S|}. Then there is B ⊆ B₀ with |B| ≥ 2 such that, for every z ∈ B^m and every cut c ≥ 4d with
+(c − 1) mod d ∈ S, each F_i(c, φ(z)) depends only on c and the blocks within distance d of the positions 0, c − 1 and ⌊c/2⌋.
+*Proof.* Pigeonhole on the restriction to the complement of W gives a common part C shared by ≥ 2^{v − ηd} blocks of B₀.
+Write X = V ⊕ C (V the letters in W). Fix ρ ∈ S and a cut with (c − 1) mod d = ρ. If t is a W-position (t mod d ∈ W),
+its mirror c − 1 − t has residue (ρ − t) mod d ∉ W, since ρ ∉ W + W. So W-positions are never paired with W-positions.
+Every pair is therefore C-with-C (letters determined by c), V_K-with-C, or C-with-V_K. The W-positions of block K are
+consecutive in t and are paired with C-letters C_{(ρ−t) mod d}. They form one contiguous factor
+α_{i,ρ}(V_K) = Π_{t∈W} g_i(V_t, C_{(ρ−t) mod d}). The mirrored W-positions of block K form one contiguous factor
+β_{i,ρ}(V_K) = Π_{u∈W, descending} g_i(C_{(ρ−u) mod d}, V_u). Choose B inside the C-fibre as one class of
+(α_{i,ρ}, β_{i,ρ})_{i ≤ r, ρ ∈ S}. There are ≤ Π|M_i|^{2|S|} classes, so some class has ≥ 2 elements. Then all factors are
+constant on B or determined by c. The order of the factors is determined by c. Only factors cut at t = 0, t = ⌊c/2⌋ or
+at c − 1 depend on their blocks. ∎
+Certificates are subset-stable, so the paper's Theorem 3 certificates for one-counter languages stay valid on B ⊆ B₀.
+*Check* (`check_SNprime-B2.py 32 8 20 3000 14 1` and `… 24 … 2`; d = 32, v = 8, C-fibre of density 1/8): class
+alphabets 30,000 + 30,000 (cut, filling) tests, **0 conflicts**. Controls (two classes) 12,209 and 9,601 conflicts.
+**Consequence.** Combining Lemma W, Theorem 3 (subset-stable) and Prop SN′: Q ∉ Bool(OCL ∪ F), for a finite family F of
+bounded fold concatenations, follows from the joint form of (MP-weak):
+**(MP-weak, joint)** for the families OCL-list ∪ F there are residue sets S (bounded) and B as in SN′ such that, at
+infinitely many m with ω(m) large, some maximiser of the joint answer set realises each of its F-answers by a
+factorisation whose cuts have residues in S (or the answer is constant on B^m).
+This is the exact open step left by this report for the offset-reduction route at bounded concatenation depth.
+Unbounded nesting (general CFGs) is a separate, further step.
