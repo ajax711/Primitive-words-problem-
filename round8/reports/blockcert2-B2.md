@@ -554,3 +554,23 @@ the large-alphabet regime are untested. **This is empirical support for (MP-weak
 - The paper's method needs only weak certificates (Lemma W). The remaining step is (MP-weak) (§15.3). §16 gives
   empirical support for single languages. Joint families and compatibility with the paper's large OCL alphabet are
   open.
+
+## 18. Wave 11 (23:33–23:45 UTC): the weak measure W(m) stays small where C1 grows (experiment)
+
+W(m) = min over maximising fillings z of max over i ∈ ans(z) of the least certificate of φ(z) ∈ L_i, computed exactly.
+By Lemma W, (W_K) at m is W(m) ≤ K. Script `check_wcert-B2.py` (exact, numpy) on top of `sens_exact_B2.c` (DUMP option;
+also fixed: word buffer enlarged to 4096 letters; earlier runs had n ≤ 432 < 512, so they are unaffected).
+| language / family | alphabet | m | W(m) | C1(m) |
+|---|---|---|---|---|
+| §14 language | run design 0^24, 0³1⁶0^15 | 8 … 13 | **2, 2, 2, 2, 2, 2** | 4, 5, 7, 6, 8, 8 |
+| §14 language | random d = 16 | 8 … 13 | 2, 2, 3, 2, 3, 3 | 4, 4, 5, 4, 6, 5 |
+| §14 language | bad d = 6 {101000, 110011} | 6 … 13 | 5, 3, 6, 5, 7, 5, 8, 7 | 6, 6, 8, 8, 10, 10, 12, 12 |
+| 3-language family (shared g₁ = (1,5,0,3), g₂ = (2,5,0,3); targets (3,5), (3,3), (5,3)) | 3 SN designs, d = 48 | 6 … 11 | ≤ 4 (all designs), ≤ 2–3 (designs 1, 2) | up to 7 |
+The joint neutral-witness test (`check_mpweak-joint-B2.py`, a sufficient condition) passes for 15/16 random pairs and
+14/16 random triples of languages sharing fold maps (d = 48). Unshared families at d = 96 are all constant, which makes
+that test uninformative. The family in the table fails the neutral test on 90/90 designs, but its exact W(m) is small:
+non-neutral witnesses can also have small certificates.
+**Reading.** The growth of C1 seen in §14 does not show up in the quantity the paper's method actually needs: on the
+structured run design W(m) = 2 for m = 8…13 while C1 doubles. Bad alphabets stay bad (W grows on the d = 6 alphabet).
+This is evidence (|B| = 2, m ≤ 13) that the right target for fold concatenations is (W), and that (W) may hold on
+designed alphabets. It proves nothing.

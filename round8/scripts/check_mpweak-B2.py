@@ -2,7 +2,7 @@
 Block = V (window [0,8), two V's of one (alpha, beta) class for both folds) + C (window [20,24)) + zeros, d = 48.
 Neutral residues: complement of (R_V + R_V) u (R_V + R_C) mod d. For m = 6..9 the design satisfies (W) for L if, for
 every m, either no filling is positive, or all are, or some positive filling has a witness neutral for both pieces
-(then Cor. SN gives it a bounded certificate). Requires the compiled C checker (sens_exact_B2.c) as ./sens_exact_B2.
+(then Cor. SN gives it a bounded certificate). Requires the compiled C checker (gcc -O2 -o sens_exact_B2 sens_exact_B2.c; path via env SENS or next to this script).
 Optional environment variable CWIN="20,32" places common windows (length 4) at several offsets.
 Usage: python3 check_mpweak-B2.py LANGS DESIGNS SEED [G1 T1 G2 T2]   (optional fixed language, e.g. 2442 3 5443 2)"""
 import random, itertools, subprocess, sys, os
@@ -14,7 +14,7 @@ def prod(seq):
     return x
 def main():
     nl, nd, seed = map(int, sys.argv[1:4]); rng = random.Random(seed)
-    exe = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'sens_exact_B2')
+    exe = os.environ.get('SENS', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'sens_exact_B2'))
     d, vw, cw = 48, 8, 4
     cws = [int(a) for a in os.environ.get('CWIN', '20').split(',')]
     cpos = [x for c0 in cws for x in range(c0, c0 + cw)]

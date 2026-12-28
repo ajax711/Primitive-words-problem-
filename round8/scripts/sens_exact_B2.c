@@ -4,6 +4,8 @@
    Usage: sens_exact_B2 G1 T1 G2 T2 X0 X1 MMIN MMAX [NEUTRAL]
    NEUTRAL (optional, wave 10): a 0/1 string of length d; residue r = (p+q-1) mod d is neutral for a piece [p,q) if NEUTRAL[r]=1.
    Then also prints how many positives have a witness cut that is neutral for both pieces.
+   DUMP (optional 10th argument, wave 11): if present, also prints per m a line "F <m> <flags>", flags[z] = 0 (negative),
+   1 (positive, no neutral witness), 2 (positive with a neutral witness).
    G = four permutation indices (0..5) for pairs 00,01,10,11; T = one index; permutations in lexicographic order. */
 #include <stdio.h>
 #include <stdlib.h>
@@ -18,15 +20,15 @@ int main(int argc,char**argv){
   for(int p=0;p<6;p++)for(int q=0;q<6;q++){ /* x then y: (x*y)[i] = y[x[i]] as in the Python */
     int r[3]; for(int i=0;i<3;i++) r[i]=perm[q][perm[p][i]]; mt[p][q]=idx(r[0],r[1],r[2]);}
   for(int m=mmin;m<=mmax;m++){
-    int n=m*d; long N=1L<<m; char*pos=malloc(N); char w[512]; int pre[512],suf[512];
-    long npos=0,nneu=0;
+    int n=m*d; long N=1L<<m; char*pos=malloc(N); char w[4096]; int pre[4097],suf[4097]; if(n>4096){fprintf(stderr,"word too long\n");return 1;}
+    long npos=0,nneu=0; char*fl=malloc(N+1); fl[N]=0;
     for(long z=0;z<N;z++){
       for(int k=0;k<m;k++) memcpy(w+k*d,((z>>k)&1)?X1:X0,d);
       for(int c=0;c<=n;c++){int x=0; for(int t=0;t<c/2;t++) x=mt[x][g1[2*(w[t]-'0')+(w[c-1-t]-'0')]]; pre[c]=x;}
       for(int c=0;c<=n;c++){int x=0; for(int t=0;t<c/2;t++) x=mt[x][g2[2*(w[n-1-t]-'0')+(w[n-c+t]-'0')]]; suf[c]=x;}
       int ok=0; for(int c=1;c<n&&!ok;c++) if(pre[c]==T1&&suf[n-c]==T2) ok=1;
-      pos[z]=ok; npos+=ok;
-      if(neu&&ok){int okn=0; for(int c=1;c<n&&!okn;c++) if(pre[c]==T1&&suf[n-c]==T2&&neu[(c-1)%d]=='1'&&neu[(c+n-1)%d]=='1') okn=1; nneu+=okn;}}
+      pos[z]=ok; npos+=ok; fl[z]=ok?'1':'0';
+      if(neu&&ok){int okn=0; for(int c=1;c<n&&!okn;c++) if(pre[c]==T1&&suf[n-c]==T2&&neu[(c-1)%d]=='1'&&neu[(c+n-1)%d]=='1') okn=1; nneu+=okn; if(okn) fl[z]='2';}}
     int ms=-1; long cnt=0;
     for(long z=0;z<N;z++) if(pos[z]){int s=0; for(int k=0;k<m;k++) if(!pos[z^(1L<<k)]) s++; if(s>ms){ms=s;cnt=0;} if(s==ms)cnt++;}
     int c1=-1;
@@ -39,5 +41,6 @@ int main(int argc,char**argv){
       for(long z=0;z<N;z++) if(pos[z]&&best[z]>c1) c1=best[z];
       free(best);free(allpos);}
     printf("m=%d positives=%ld/%ld max-sensitivity=%d (attained by %ld) C1=%d",m,npos,N,ms,cnt,c1);
-    if(neu) printf(" neutral-witnessed=%ld",nneu); printf("\n"); fflush(stdout); free(pos);}
+    if(neu) printf(" neutral-witnessed=%ld",nneu); printf("\n");
+    if(argc>10) printf("F %d %s\n",m,fl); free(fl); fflush(stdout); free(pos);}
   return 0;}
