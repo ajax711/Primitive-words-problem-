@@ -2,8 +2,9 @@
 
 Agent B2, Round 8. Wave 1: 2026-12-28 22:03–22:23 UTC; waves 2–11 (offset-reduction task): 22:28–23:45 UTC.
 **No result for the conjecture.** Waves 2–11 are §§8–18; their summary is §17 (plus §18). Main items: §8.1 literal
-offset lemma false [audited]; Lemma A, Theorem AP, Cor. 9.2 Q ∉ Bool(OCL ∪ ELIN ∪ CAT_AP) [audited]; Lemma Z′ (§12),
-Lemma NN (§13), Lemma W and Prop SN (§15) [written proofs, not audited]; (MP-weak) open, with experiments in §§14, 16, 18.
+offset lemma false [audited]; Lemma A, Theorem AP, Cor. 9.2 Q ∉ Bool(OCL ∪ ELIN ∪ CAT_AP) [audited]; Lemma Z′ (§12,
+audited after the block-0 repair), 13.1 and Lemma NN (§13) [audited], Lemma W and Prop SN, Cor. SN with bound 5k+2 (§15)
+[audited]; (MP-weak) open, with experiments in §§14, 16, 18.
 Source: the user's paper *The Language of Primitive Words Is Not in the Boolean Closure of One-Counter Languages* (17 pp.,
 read in full; not copied). Its Definition 2, Theorem 3, Lemma 4, Lemma 7, Prop. 12 and §7 are cited by those names. The
 paper is an external input: statements that use its Theorem 3 are conditional on it ([uses paper Thm 3]).
@@ -381,8 +382,11 @@ instance of the offset lemma at concatenation depth 1.
 **Lemma Z′ (precise).** Let G be a finite group whose exponent divides e, g : {0,1}² → G, p ≥ 1, E = pe, d a multiple of 2E
 with d ≥ 4E, and 0 ≤ a with a ≡ 0 (mod p) and a + E ≤ d. Let C be p-periodic (p = 1 and C = 0^∞ is Lemma Z). Let
 X₀ = C[0, d) and let X₁ be X₀ with the letters in [a, a + E) replaced by 1. For x ∈ {0,1}^m put w = φ(x) and
-F(c, x) = Π_{t=0}^{⌊c/2⌋−1} g(w_t, w_{c−1−t}) (ordered by t). Call a block K *boundary* (for c) if its run interval
-[Kd + a, Kd + a + E) or its mirror image under t ↦ c − 1 − t meets one of the points 0, ⌊c/2⌋, c − 1. Then there are
+F(c, x) = Π_{t=0}^{⌊c/2⌋−1} g(w_t, w_{c−1−t}) (ordered by t). Call a block K *boundary* (for c) if K = 0, or the block containing c − 1, or its run interval
+[Kd + a, Kd + a + E) or its mirror image under t ↦ c − 1 − t meets one of the points 0, ⌊c/2⌋, c − 1. (Erratum after D2's
+audit, addendum 3: the first version omitted block 0, whose full run interval can overlap the cut block's truncated
+interval near t = 0 when a < ρ. Counterexample in `check_audit_lemmaZp_D2.py`. With block 0 added the statement is
+repaired; the checks always keyed on block 0.) Then there are
 P, Q ∈ G depending only on c and the bits of the boundary blocks, and R ∈ G depending only on c, such that
 F(c, x) = P·R^{N}·Q, where N = N_c(x) is the number of pairs K < K′ of non-boundary blocks with x_K = x_{K′} = 1 whose
 run intervals I^L_K = [Kd + a, Kd + a + E) and I^R_{K′} = c − 1 − [K′d + a, K′d + a + E) overlap in r positions with
@@ -484,8 +488,8 @@ quantity.
 **15.1 Lemma W (the paper's §2 needs only weak certificates) [written proof].** Let L₁, …, L_r ⊆ {0,1}*, B a block
 alphabet, and ans(z) = {i : φ(z) ∈ L_i}. Suppose that for some m with ω(m) ≥ rK:
 (W_K) some z* ∈ B^m with |ans(z*)| maximal over B^m has, for each i ∈ ans(z*), a certificate for φ(z*) ∈ L_i of size ≤ K.
-Then for this m there are z, z′ ∈ B^m with ans(z) = ans(z′), φ(z) primitive and φ(z′) a proper power (for d large, as in
-the paper).
+Then for this m (taken large, as in the paper; D2's correction: "m large", not "d large") there are z, z′ ∈ B^m with
+ans(z) = ans(z′), φ(z) primitive and φ(z′) a proper power.
 *Proof.* This is the paper's proof of Theorem 1 from Theorem 3 (lines 82–89), which uses certificates only for the
 positive answers of one maximising z. Let S be the union of the certificates (|S| ≤ rK). Every filling z′ agreeing with
 z* on S has ans(z′) ⊇ ans(z*), hence = ans(z*) by maximality. Lemma 4 gives a proper-power filling, and the paper's
@@ -514,7 +518,8 @@ one class: 630,000 + 945,000 (fold, neutral cut) tests, **0 conflicts**. Control
 377,891 and 312,342 conflicts.
 **Corollary SN.** For finite unions of bounded concatenations E₁⋯E_k (each piece even-linear over any finite monoid,
 or regular; for regular pieces add "same whole-block transformation" to the class), every factorisation whose pieces are
-all neutral (for a piece [p, q): (p + q − 1) mod d ∈ [2s − 1, d − 1]) is certified by ≤ 4k + 2 blocks. Lemma NN says
+all neutral (for a piece [p, q): (p + q − 1) mod d ∈ [2s − 1, d − 1]) is certified by ≤ 5k + 2 blocks (bound corrected
+by D2 to cover short pieces). Lemma NN says
 non-neutral offsets cannot be eliminated. Theorem AP eliminates them only in the aperiodic case.
 
 **15.3 What remains, in its weakest form.** By Lemma W and Cor. SN, Q ∉ Bool(F) for a finite family F of fold
