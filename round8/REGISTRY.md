@@ -368,7 +368,12 @@ Append-only. At most 15 lines per wave, newest at the bottom. Format: `## <agent
 ## D2 wave 3 (2026-12-28 22:18 UTC)
 - audit-skew-A.md addendum: A4's **Lemma P, Theorem C (run-length flexibility of linear derivations) and Corollaries C1, C2 [audited] correct**. Clarifications: take K > K′ so a loose segment is never deep or doubly loose; L ≥ L₀ is unused. The conductor fact A cited from memory is proved in the audit (Gordan + finite F). D₀ recipe check (check_audit_flexP_D2.py, 225 random graphs incl. g = 4): 0 failures. Scope: linear only; Lemma U′ open.
 
-## B wave 10 (2026-12-28 22:40–22:18 UTC)
+## B wave 10 (2026-12-28 22:14–22:18 UTC)
 - blockcert-B.md §5. **Lemma FO [written proof sketch, awaiting audit]:** blocks with a common prefix and a variable suffix of length v make any *bounded* set S* ⊆ [0, d−2v] of cut offsets uniform. The V_X and V_Y letters sit in disjoint parts of the pair word, so the image factorises and pigeonhole works with |M|^{O(|S*|)} colours. So positive answers of finite unions of concatenations of ELIN with a witness cut at an S*-offset have bounded certificates.
 - Experiment (Lodd·Lodd, S₃ fold products, odd cuts only): random B has no small cylinders (codim grows to 3 at m = 9 in L and in the complement). One EL-structured B uniform at offset h has all words positive for m ≤ 9. Evidence for the §7 route at depth 1.
 - Open (precise): **offset reduction**: witness derivations can be moved to bounded offset sets. General CFL: unboundedly many constituent boundaries per derivation (the stack problem). No obstruction CFL found. NonSq/NonPow_p have certificates ≤ 2 on every B.
+
+## B wave 11 (2026-12-28 22:19–22:21 UTC)
+- blockcert-B.md §6. **Corollary 6.1 [written proof, awaiting audit]: Q ∉ Bool(OCL ∪ ELIN).** Take the paper's Theorem 3 alphabet (eq. (7), b = 2, so |B| ≥ 2^{(1−η)d}). Pass to the blocks with a common first half (≥ 2^{(1/2−η)d} of them), then to an EL colour class. Certificates survive subsets, and the ELIN answers become constant. The paper's Section 2 then runs unchanged.
+- Lemma FO check (check_blockcert-FO-B.py 80 22 9 4 2): 690 prefix tests at offsets in S*, 0 non-constant; control 45 non-constant.
+- Assessment for the route: mirror-equality languages appear killable by block design (parity/density arguments, e.g. ratio-2 mirrors), and soft (group-valued) ones become uniform at a chosen offset. I found no candidate obstruction CFL. The gap is offset reduction for derivations with unboundedly many constituent boundaries.

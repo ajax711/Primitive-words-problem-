@@ -8,6 +8,8 @@ Script: `round8/scripts/check_blockcert-EL-B.py`.
 
 ## 0. Summary
 
+(Update, wave 10: §5 Lemma FO handles bounded offset sets; §6 Corollary 6.1 gives Q ∉ Bool(OCL ∪ ELIN) by combining Theorem EL with the paper's Theorem 3.)
+
 1. **Theorem EL [written proof + brute-force check, awaiting audit].** For every finite list of *even-linear* languages
    (grammars A → aBb | a | ε, i.e. L = fold⁻¹(regular)), there is a block alphabet B, with |B| ≥ 2^{h}/|M|² and block
    length d = 2h, on which **membership depends only on the block count m**. So every answer has the empty
@@ -142,6 +144,11 @@ has ≥ 2^v / |M|^{O(|S*|)} members. On it, membership of every prefix or suffix
 depends only on the cut position (the partial block at the cut lies in P since s ≤ d − 2v). For s = 0 this is
 Theorem EL again (with P in place of H).
 
+*Check* (`check_blockcert-FO-B.py 80 22 9 4 2`): 46 random automata with a ≥ 2-element colour class, d = 22, v = 9, S* = {0} ∪ two
+random offsets ≤ d − 2v, three blocks, all z ∈ B^j for j ≤ 4: **0 of 690 prefix tests non-constant**. Control (three V's
+ignoring colours): 45 non-constant. Diagnostic: suffixes with the cut block fixed were also constant in every test. The
+sketch does not claim this; a mirrored colouring would be needed for a proof.
+
 **Consequence.** For a finite union of concatenations of even-linear languages, every positive answer that has
 *some* witness cut at an offset in S* has a bounded certificate: fix the cut block(s). Membership through S*-cuts
 is length-determined. Positive answers whose every witness cut lies outside S* are the gap. S* can be any bounded set
@@ -163,3 +170,29 @@ bounded depth) this would give Theorem 3 for finite-index CFLs. For general CFLs
 many constituent boundaries into one derivation, which is the stack problem of the paper's §7. I have neither a proof
 nor a counterexample. The natural counterexample shape (a language that needs witness cuts at prescribed bad
 offsets) is a length-residue condition, which Lemma FO absorbs.
+
+## 6. Combining with the paper: Q ∉ Bool(OCL ∪ ELIN) [written proof, awaiting audit]
+
+**Corollary 6.1.** For every finite list of one-counter languages L₁..L_r and even-linear languages E₁..E_s there are
+arbitrarily large n and words x, y ∈ {0,1}^n with x primitive, y a proper power, and identical membership in all r + s
+languages. In particular Q ∉ Bool(OCL ∪ ELIN). This strengthens Theorem 1 of the paper, because Pal ∈ ELIN is not in
+Bool(OCL) [the last claim is an assessment, not checked].
+
+*Proof.*
+1. Apply the paper's strengthened Theorem 3, §5.1 eq. (7), with b = 2. This gives a block alphabet B for the
+   one-counter list, with d a large power of 2 (so d = 2h is even), log₂|B| ≥ (1 − η)d, and certificates of size ≤ K
+   for every positive answer.
+2. Certificates survive passing to a subset B′ ⊆ B. Definition 2 quantifies over fillings from the alphabet, and fewer
+   fillings make the condition weaker.
+3. By pigeonhole on first halves, some H ∈ {0,1}^h is the first half of ≥ |B|/2^h ≥ 2^{(1/2 − η)d} blocks.
+4. Colour their second halves as in Theorem EL, using the product monoid of E₁..E_s. A class B′ has
+   |B′| ≥ 2^{(1/2 − η)d}/|M|² ≥ 2 for large d.
+5. On B′ the one-counter answers have bounded certificates, and the even-linear answers depend only on m (Theorem EL).
+   Run the paper's Section 2 with k = rK. Choose z ∈ B′^m maximising the positive one-counter answers, and fix their
+   certificates (≤ k blocks). All fillings then have the same one-counter answers, and they have the same even-linear
+   answers because those depend only on m. Lemma 4 gives a proper-power filling once ω(m) > k.
+6. The counting in Section 2 (dm|B′|^{⌈m/2⌉} < |B′|^{m−k}) gives a primitive filling. ∎
+
+The same argument works for any class X whose members are *constant* on φ(B′^m) for some B′ inside every large block
+alphabet that has a common first half. So the real target is a class where neither constancy nor bounded certificates
+are known: concatenations with offsets (§3, §5).
