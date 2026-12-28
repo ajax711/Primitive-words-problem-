@@ -15,5 +15,6 @@ what is proved, the barriers, the open targets and the corrections. Open it in a
 | `finite_ambiguity_LICS_paper/` | LIPIcs manuscript of the finite-ambiguity theorem, with research notes | Draft |
 | `infinite-ambiguity/` | Can an infinitely ambiguous grammar generate Q? Codex investigation (Nov 17–18) and Claude rounds 4–5 (Nov 18) | Open |
 | `polynomial-ambiguity/` | Is Q polynomially ambiguous? Claude campaign (Nov 18–19); Theorem P (ambiguity Ω(√(log L / log log L))) | Open |
+| `round7/` | Broad route search (Dec 27–28): audited bound A_G(L) = Ω(log L) for every cycle-free CFG for Q | Q CF: open |
 
 Agent transcripts were not saved in the repository; the agent reports are.

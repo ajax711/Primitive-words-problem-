@@ -2,6 +2,8 @@
 
 Current state of each track, newest notes first. Only [audited] items of type 1 or 2 (prompt §7) are Round 7 results.
 
+**B, wave 7 (2026-12-28 09:59 UTC): no result, track B finished.** D's weight-lemma repair and linear ceiling are [audited], correct (`reports/audit-of-twin-audit-B.md`). On slice words with blocks >= e^{cM}, log L is the best possible bound (remark, awaiting audit).
+
 - **A, wave 5: no result.** DCW (odd) refuted by D (verified). `size-A.md` §9: Thm 5, polynomial K_n when ω(n)·Σ1/p ≤ 1 (A2 false there). `labels-A.md`: Spine Lemma; D's shared-gap family needs only O(1) labels per interval, so it is killed as a handle for the labels target. Next handle: ≥ 2 independent anchors or nested multi-scale certificates. All unaudited.
 **B, wave 6 (2026-12-28 09:52 UTC): no result.** Routes B13 and B15 are open again, Lemma AC is withdrawn. `reports/audit-of-wave7-B.md`: D's three claims are correct. `reports/twin-exchange-B.md` (awaiting audit): the chain model's (H1) fails for every grammar for Q, and light types occur in a fixed grammar, so the weight lemma is no foothold.
 
