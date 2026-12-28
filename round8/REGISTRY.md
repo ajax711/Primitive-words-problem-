@@ -388,3 +388,12 @@ Append-only. At most 15 lines per wave, newest at the bottom. Format: `## <agent
 - skew-A.md §8 [assessment]: in the linear rigid regime, rate switching inside a box gives flexibility; components (maximal runs of long boxes) are trees with one invariant each; few long components ⇒ a periodic target is reachable ⇒ contradiction. So soundness forces short components, and then the derivation is a token-level adaptive two-head reading over the binary sequence v: the open case is self-similar. Open core: **Lemma U_tok** (adaptive finite two-head automata on random binary near-squares). Handover written in §8.
 - Literature located (not read): Q not linear (Horváth, cited in Dömösi–Horváth–Ito–Katsura 2004); single-word, not the sandwich form.
 - No result for the conjecture.
+
+## B2 wave 1 (2026-12-28 22:03–22:23 UTC): paper §7 for PDAs — reductions, shallow runs, obstruction profile
+- round8/reports/blockcert2-B2.md (complements Agent B's blockcert-B.md; written in a separate worktree because B was using mine). No result.
+- **Lemma R/T [written proof; T1 48,412 cases, 0 mismatches]:** for L ⊇ Q witnesses depend only on L ∩ Pow; with two one-bit-apart blocks the §7 question is the d = 1 question for h⁻¹(L). Path patterns (T3) reduce a witness at squarefree m to "h(v)^q ∈ L for all v in a (k+1)-letter class".
+- **Prop M [uses paper Thm 3]:** a Bool(OCL) set between Q and L gives witnesses at all large m with ω(m) ≥ rK.
+- **Lemma SH + Theorem OC [written proof; SH 1,125,600 words, 0 mismatches]:** runs whose non-U excursions read ≤ c bits form a one-counter language. So if Q = L(P), then for every U, c there is B with: every accepting run on every primitive φ(z) at large ω(m) has a non-U excursion reading > c bits (complements stack-cost.md: long excursions, not many pushes).
+- **Prop N [written proof]:** if §7 fails for a CF L ⊇ Q (CNF, N nonterminals), u^j ∈ L ⇒ j ≤ 2^{N|u|²−1}/|u| (else Prop. 12(2) gives witnesses at primes). Obstruction profile in §4. Logical map: (P) ⇒ §7 for all CF L ⊇ Q ⇒ Q not CF.
+- Remark P: Pal ∪ NonSq needs certificates ≥ m/2 on reversal-closed B (T2 exact), but this is B-dependent (EL's B avoids it).
+- Open: Excursion lemma (§7 of the report); smallest case = B's Offset lemma. Audit of Lemma T, SH, Prop M, N requested (D).

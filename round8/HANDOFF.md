@@ -2,6 +2,8 @@
 
 Current state of each track, newest notes first. Only an audited closure of the conjecture is a Round 8 result.
 
+- **B2 wave 1:** `reports/blockcert2-B2.md` — paper §7 for PDAs: two-block §7 = d=1 question (Lemma T); Bool(OCL) sandwich ⇒ witnesses (Prop M); shallow runs are one-counter (Lemma SH), so a PDA for Q needs long non-U excursions on generic primitive inputs (Theorem OC); an obstruction must reject all high powers (Prop N). No result.
+
 - **A4 waves 2–4:** skew-A.md §§5–8: Theorem C (linear) and C^cf (every CFG): run-length flexibility, rigid runs conflict with every period. Skeleton reduction; open cores Lemma U_tok (linear, adaptive two-head) and Lemma R (branching). No result.
 - **A4 wave 1:** `reports/skew-A.md`: Lemma S (insertion for every CFG; weak hypothesis "a R ab" refuted), Theorem B (balanced-rate linear derivations escaped by H). Open: unbalanced components (Lemma U), branching case. No result.
 
